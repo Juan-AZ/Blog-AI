@@ -12,6 +12,7 @@ import { listPosts, listPages, publishedPosts, normalizeMediaPath } from '../lib
 import { renderMarkdown, extractImageSources, readingStats } from '../lib/markdown.js';
 import { processResponsive, makeOgImage, srcsetOf } from '../lib/images.js';
 import { renderInfographicSvg } from '../lib/infographic.js';
+import { buildCoverSvg } from '../lib/cover.js';
 import { slugify } from '../lib/slug.js';
 import { toIsoWithOffset } from '../lib/time.js';
 import { truncate } from '../lib/html.js';
@@ -129,8 +130,9 @@ async function buildBrandAssets(site, dist) {
   await sharp(buf).resize(32, 32).png().toFile(path.join(assets, 'favicon-32.png'));
   // Los navegadores aceptan PNG servido como /favicon.ico; evita 404 en cada visita.
   await sharp(buf).resize(32, 32).png().toFile(path.join(dist, 'favicon.ico'));
-  const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/><text x="80" y="300" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="88" font-weight="800" fill="#fff">${site.name.replace(/[<>&"']/g, '')}</text><text x="80" y="380" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="34" fill="#e0e7ff">${truncate(site.tagline, 60).replace(/[<>&"']/g, '')}</text></svg>`;
-  await sharp(Buffer.from(ogSvg)).jpeg({ quality: 85, mozjpeg: true }).toFile(path.join(assets, 'og-default.jpg'));
+  // Imagen social por defecto con el mismo estándar visual que las portadas (red neuronal).
+  const ogSvg = buildCoverSvg({ title: site.tagline || site.name, categorySlug: 'inteligencia-artificial', categoryName: site.name, siteName: site.name, seed: 'og-default', motif: 'brain' });
+  await sharp(Buffer.from(ogSvg)).resize(1200, 630, { fit: 'cover', position: 'centre' }).jpeg({ quality: 85, mozjpeg: true }).toFile(path.join(assets, 'og-default.jpg'));
   const manifest = {
     name: site.name,
     short_name: site.name.slice(0, 12),
@@ -280,7 +282,7 @@ export async function build(options = {}) {
 
     let infographic = null;
     if (post.infographic) {
-      const svg = renderInfographicSvg(post.infographic, site.categories[post.category]?.color);
+      const svg = renderInfographicSvg(post.infographic, site.categories[post.category]?.color, post.category, site.name);
       const file = `${post.slug}-${shortHash(svg, 8)}.svg`;
       await writeFileAtomic(path.join(infographicDir, file), svg);
       const dims = /viewBox="0 0 (\d+) (\d+)"/.exec(svg);
