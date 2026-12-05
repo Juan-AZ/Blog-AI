@@ -50,3 +50,12 @@ Todo cambio automático queda en el historial del panel. Para congelarlo todo: `
 2. Poner el código en `config/site.json` → `analytics.goatcounter.code`.
 3. Crear una clave de API con permiso de lectura de estadísticas y guardarla como secreto
    `GOATCOUNTER_TOKEN` en GitHub (Settings → Secrets and variables → Actions).
+
+## Diario de decisiones
+
+Cada paso del sistema queda anotado con su motivo en `data/journal/AAAA-MM-DD-<proceso>.json` (un
+fichero por día y proceso, para que dos tareas nunca choquen) y se ve en /panel/ → «Diario de decisiones»:
+recogida (cuántas noticias y temas, y los siguientes en la lista), tema elegido (fuentes, recencia,
+puesto, sección y su peso), tema descartado (y por qué), artículo redactado (hora programada y por qué
+esa franja, titular A/B), actualización, publicación, redes y cada cambio automático con los datos que lo
+justifican. El redactor añade `editorial_note` (por qué importa la noticia). Se guardan 90 días.

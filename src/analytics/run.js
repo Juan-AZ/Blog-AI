@@ -10,6 +10,7 @@ import { analyticsSettings, readDecisions, saveAnalytics } from './state.js';
 import { createClient, fetchRaw } from './goatcounter.js';
 import { buildReport, decideExperiments } from './report.js';
 import { collectSocialMetrics } from './social-metrics.js';
+import { journal, readJournal } from '../lib/journal.js';
 
 const log = createLogger('analytics');
 
@@ -53,6 +54,22 @@ export async function runAnalytics({ now = new Date(), dryRun = false } = {}) {
     return { report, decisions };
   }
   await saveAnalytics({ report, decisions: raw ? decisions : null });
+  // Diario: cada cambio automático con su motivo, y un resumen del análisis del día.
+  const changes = raw ? decisions.history.filter((h) => h.at === now.toISOString()) : [];
+  const entries = changes.map((h) => ({ type: 'experimento', title: h.change, reason: h.reason, details: h.details }));
+  if (raw) {
+    const t = report.totals;
+    const topChannel = (report.channels || [])[0];
+    const topArticle = (report.articles || []).find((a) => a.views > 0);
+    entries.push({
+      type: 'analisis',
+      title: `Ayer ${t.yesterday} visitas · ${t.views7} en 7 días`,
+      reason: changes.length ? `Se han hecho ${changes.length} cambio(s) automático(s) según los datos.` : 'Sin cambios: los datos no justifican mover nada todavía.',
+      details: [topChannel ? `Origen principal: ${topChannel.label} (${topChannel.share} %)` : '', topArticle ? `Lo más leído: «${topArticle.title}» (${topArticle.views} visitas)` : '', ...(report.notes || [])].filter(Boolean),
+    });
+  }
+  await journal('estadisticas', entries, { now, timezone: site.timezone });
+  await readJournal({ now, prune: true }); // borra entradas de más de 90 días
   log.info(`Informe guardado${raw ? ` (${report.totals.views} visitas en ${report.periodDays} días)` : ' (sin datos de visitas)'}.`);
   return { report, decisions };
 }

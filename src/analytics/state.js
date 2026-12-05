@@ -47,7 +47,12 @@ export function sanitizeDecisions(input) {
     categoryWeights: weights,
     writerTips: Array.isArray(d.writerTips) ? d.writerTips.filter((t) => typeof t === 'string').slice(0, 8).map((t) => t.slice(0, 300)) : [],
     publishHourStats: d.publishHourStats && typeof d.publishHourStats === 'object' ? d.publishHourStats : {},
-    history: Array.isArray(d.history) ? d.history.filter((h) => h && typeof h.change === 'string').slice(-40) : [],
+    history: Array.isArray(d.history)
+      ? d.history
+          .filter((h) => h && typeof h.change === 'string')
+          .slice(-40)
+          .map((h) => ({ at: h.at, change: h.change.slice(0, 300), reason: typeof h.reason === 'string' ? h.reason.slice(0, 600) : '', details: Array.isArray(h.details) ? h.details.filter((x) => typeof x === 'string').slice(0, 8) : [] }))
+      : [],
   };
 }
 

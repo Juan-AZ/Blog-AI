@@ -305,7 +305,7 @@ export function decideExperiments(report, previous, site, { now = new Date(), po
     categoryWeights: { ...(previous.categoryWeights || {}) },
     history: [...(previous.history || [])],
   };
-  const log = (change) => decisions.history.push({ at: now.toISOString(), change });
+  const log = (change, reason = '', details = []) => decisions.history.push({ at: now.toISOString(), change, reason, details });
   if (!enabled || !report?.totals) return decisions;
   const enoughTraffic = report.totals.views >= (Number(cfg.minViews) || 100);
 
@@ -346,7 +346,7 @@ export function decideExperiments(report, previous, site, { now = new Date(), po
       const reason = exploit.length
         ? `Mejores franjas por visitas en los 2 primeros días: ${exploit.map((s) => `${s} (${round(ranked.find((r) => r.slot === s).mean, 1)} de media)`).join(', ')}; ${explore || '-'} se prueba para comparar.`
         : `Aún no hay datos suficientes (mínimo ${minSamples} artículos por franja y ${Number(cfg.minViews) || 100} visitas): se mantienen ${keep.join(', ')} y se prueba ${explore || '-'}.`;
-      if (slots.join(',') !== (previous.publishSlots || []).join(',')) log(`Horas de publicación: ${(previous.publishSlots || []).join(', ') || 'las de site.json'} → ${slots.join(', ')}`);
+      if (slots.join(',') !== (previous.publishSlots || []).join(',')) log(`Horas de publicación: ${(previous.publishSlots || []).join(', ') || 'las de site.json'} → ${slots.join(', ')}`, reason, candidates.filter((c) => stats[c].n).map((c) => `${c}: ${stats[c].n} artículos, ${round(stats[c].views / stats[c].n, 1)} visitas de media en sus 2 primeros días`));
       decisions.publishSlots = slots;
       decisions.publishSlotsReason = reason;
       decisions.publishHourStats = Object.fromEntries(candidates.map((c) => [c, { articles: stats[c].n, avgViews: stats[c].n ? round(stats[c].views / stats[c].n, 1) : null }]));
@@ -372,10 +372,10 @@ export function decideExperiments(report, previous, site, { now = new Date(), po
       if (n >= minClicks && z >= 1.96) {
         const winner = b > a ? 'b' : 'a';
         decisions.headlines[post.slug] = { status: 'decided', winner, a, b, startedAt, decidedAt: now.toISOString(), reason: `Gana el titular ${winner.toUpperCase()} (${a} clics A frente a ${b} B).` };
-        log(`Titular de «${post.title.slice(0, 60)}»: gana ${winner.toUpperCase()} (${a}/${b} clics)`);
+        log(`Titular de «${post.title.slice(0, 60)}»: gana ${winner.toUpperCase()} (${a}/${b} clics)`, `Con ${n} clics, la diferencia es demasiado grande para ser casualidad (z = ${round(z, 2)}): desde ahora la portada usa el ganador.`, [`A: «${post.title}» (${a} clics)`, `B: «${post.titleAlt}» (${b} clics)`]);
       } else if (ageDays >= maxDays) {
         decisions.headlines[post.slug] = { status: 'decided', winner: 'a', a, b, startedAt, decidedAt: now.toISOString(), reason: `Sin diferencia clara en ${maxDays} días (${a}/${b} clics): se queda el original.` };
-        log(`Titular de «${post.title.slice(0, 60)}»: sin diferencia, se queda el original`);
+        log(`Titular de «${post.title.slice(0, 60)}»: sin diferencia, se queda el original`, `Tras ${maxDays} días y ${n} clics no hay un ganador claro.`, [`A: «${post.title}» (${a} clics)`, `B: «${post.titleAlt}» (${b} clics)`]);
       } else {
         decisions.headlines[post.slug] = { status: 'running', winner: 'a', a, b, startedAt, decidedAt: null, reason: `En prueba: ${a} clics A, ${b} B (se decide con ${minClicks}+ clics y diferencia clara).` };
       }
@@ -398,7 +398,7 @@ export function decideExperiments(report, previous, site, { now = new Date(), po
       weights[slug] = round(w, 2);
     }
     const before = JSON.stringify(previous.categoryWeights || {});
-    if (before !== JSON.stringify(weights) && Object.values(weights).some((w) => w !== 1)) log(`Peso de categorías: ${Object.entries(weights).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+    if (before !== JSON.stringify(weights) && Object.values(weights).some((w) => w !== 1)) log(`Peso de categorías: ${Object.entries(weights).map(([k, v]) => `${k} ${v}`).join(', ')}`, `Las secciones con más visitas por artículo reciben algo más de temas (media global ${round(globalMean, 1)} visitas en los 2 primeros días).`, cats.map((c) => `${c.label}: ${c.avgViews} de media en ${c.articles} artículos`));
     decisions.categoryWeights = weights;
   }
 
