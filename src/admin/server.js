@@ -439,7 +439,7 @@ export function createAdminServer(options = {}) {
         if (file) {
           input.cover = { src: await storeUpload(file.buffer, input.slug), alt: body.coverAlt || input.title, caption: body.coverCaption || '', credit: body.coverCredit || '' };
         } else if (body.regenerateCover === '1') {
-          const cover = await createCover({ slug: input.slug, title: input.title, categorySlug: input.category, alt: body.coverAlt }, site);
+          const cover = await createCover({ slug: input.slug, title: input.title, categorySlug: input.category, alt: body.coverAlt, tags: input.tags || [] }, site);
           input.cover = { ...cover, caption: body.coverCaption || '', credit: body.coverCredit || cover.credit };
         } else if (input.cover?.src) {
           normalizeMediaPath(input.cover.src);

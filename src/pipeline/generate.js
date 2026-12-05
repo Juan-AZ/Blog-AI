@@ -67,7 +67,10 @@ export async function saveArticleForTopic(topic, art, site, { now = new Date(), 
   validateArticle(art, Object.keys(site.categories));
   const existingSlugs = new Set((await listPosts()).map((p) => p.slug));
   const slug = uniqueSlug(slugify(art.slug || art.title), existingSlugs);
-  const cover = await createCover({ slug, title: art.title, categorySlug: art.category, imagePrompt: art.image_prompt || '', alt: art.cover_alt || art.title }, site);
+  const cover = await createCover(
+    { slug, title: art.title, categorySlug: art.category, imagePrompt: art.image_prompt || '', alt: art.cover_alt || art.title, tags: art.tags || [], motif: typeof art.cover_motif === 'string' ? art.cover_motif : '' },
+    site,
+  );
 
   const slot = nextFreeSlot(site, takenSlots, now);
   const autoPublish = site.generation.autoPublish !== false;

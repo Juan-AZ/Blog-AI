@@ -223,7 +223,7 @@ Si más adelante se activa la API de Claude (`ANTHROPIC_API_KEY`), estas son las
 | Equilibrado | `claude-sonnet-5-5` + investigación web | ~0,05–0,10 $ | ~5–9 $ |
 | Máxima calidad | `claude-opus-5-5` + investigación web, esfuerzo alto | ~0,30–0,50 $ | ~30–45 $ |
 
-- **Gratis:** GitHub Pages, GitHub Actions (con este volumen), portadas de plantilla, IndexNow y la publicación en X dentro del plan gratuito de su API.
+- **Gratis:** GitHub Pages, GitHub Actions (con este volumen), portadas ilustradas generadas por código (16 dibujos temáticos propios), IndexNow y la publicación en X dentro del plan gratuito de su API.
 - **Desactivado por defecto:** guiones de YouTube (`video.enabled`), portadas con IA (`COVER_PROVIDER=openai`) e investigación web (`generation.webResearch` o `CLAUDE_WEB_RESEARCH=true`).
 - La Batch API no compensa a este volumen: el ahorro sería de céntimos y retrasaría la publicación.
 

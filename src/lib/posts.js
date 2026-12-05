@@ -116,6 +116,8 @@ export function normalizePost(input, site) {
         credit: str(input.cover.credit, 120, 'cover.credit'),
       }
     : null;
+  // Motivo de la ilustración automática (opcional): se guarda para poder regenerar la portada igual.
+  if (cover && typeof input.cover.motif === 'string' && /^[a-z]{2,20}$/.test(input.cover.motif)) cover.motif = input.cover.motif;
   if (cover && !cover.src) throw new Error('La portada necesita una imagen');
   if (cover && !cover.alt) cover.alt = title;
 

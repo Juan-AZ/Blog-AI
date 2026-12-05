@@ -5,6 +5,7 @@
 // Paso 2: redacción de un artículo ORIGINAL en español con salida estructurada (JSON Schema).
 // El material de las fuentes se trata siempre como datos, nunca como instrucciones.
 
+import { MOTIF_NAMES } from '../lib/cover-motifs.js';
 import Anthropic from '@anthropic-ai/sdk';
 import { createLogger } from '../lib/log.js';
 
@@ -34,7 +35,7 @@ export function articleSchema(categorySlugs) {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['title', 'slug', 'excerpt', 'seo_title', 'seo_description', 'category', 'tags', 'body_markdown', 'faq', 'infographic', 'image_prompt', 'cover_alt', 'social', 'sources_used'],
+    required: ['title', 'slug', 'excerpt', 'seo_title', 'seo_description', 'category', 'tags', 'body_markdown', 'faq', 'infographic', 'image_prompt', 'cover_motif', 'cover_alt', 'social', 'sources_used'],
     properties: {
       title: { type: 'string', description: 'Titular original en español, 55-95 caracteres, sin clickbait.' },
       slug: { type: 'string', description: 'Slug en minúsculas con guiones, 3-8 palabras clave, sin tildes.' },
@@ -65,6 +66,12 @@ export function articleSchema(categorySlugs) {
         },
       },
       image_prompt: { type: 'string', description: 'Descripción en inglés de una ilustración editorial para la portada, sin texto ni logos ni personas reales.' },
+      cover_motif: {
+        type: 'string',
+        enum: MOTIF_NAMES,
+        description:
+          'Dibujo de la portada que mejor representa la noticia: brain (IA en general), chip, wafer (semiconductores), battery, robot, car, charger (recarga), factory, chart (datos/estudios), money (cifras económicas), law (regulación/UE/tribunales), sign (tráfico/etiquetas/ZBE), chat (chatbots/asistentes), brake (frenos/mecánica), music, shield (seguridad/fraude).',
+      },
       cover_alt: { type: 'string', description: 'Texto alternativo de la portada en español.' },
       social: {
         type: 'object',
