@@ -98,5 +98,7 @@ export function analyticsSettings(site) {
     apiBase: `${origin}/api/v0`,
     dashboard: origin,
     vitalsSample: Number.isFinite(vitals) ? Math.max(0, Math.min(1, vitals)) : 0.25,
+    // Recuento básico agregado (sin almacenamiento) antes de que el visitante elija. false = nada sin consentimiento.
+    basicWithoutConsent: a.basicWithoutConsent !== false,
   };
 }

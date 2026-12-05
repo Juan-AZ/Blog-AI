@@ -113,7 +113,7 @@ const COMMANDS = {
   },
   async analytics(flags) {
     const { runAnalytics } = await import('./analytics/run.js');
-    await runAnalytics({ dryRun: Boolean(flags['dry-run']) });
+    await runAnalytics({ dryRun: Boolean(flags['dry-run']), force: Boolean(flags.force) });
   },
   async 'video-script'(flags) {
     const { generateVideoScript } = await import('./video/script.js');

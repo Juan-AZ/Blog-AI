@@ -207,7 +207,7 @@ ${raw(p.body)}
 <div class="cols">
 <div><h2>${site.name}</h2><p>${site.tagline}</p></div>
 <div><h2>Secciones</h2><ul>${Object.entries(site.categories).map(([slug, c]) => html`<li><a href="/categoria/${slug}/">${c.name}</a></li>`)}</ul></div>
-<div><h2>Información</h2><ul>${ctx.pages.map((pg) => html`<li><a href="/${pg.slug}/">${pg.title}</a></li>`)}<li><a href="/feed.xml">RSS</a></li></ul></div>
+<div><h2>Información</h2><ul>${ctx.pages.map((pg) => html`<li><a href="/${pg.slug}/">${pg.title}</a></li>`)}<li><a href="/feed.xml">RSS</a></li>${ctx.analytics?.endpoint ? html`<li><a href="/cookies/" data-cookie-settings>Configurar cookies</a></li>` : ''}</ul></div>
 ${ctx.socialLinks.length ? html`<div><h2>Síguenos</h2><ul>${ctx.socialLinks.map((s) => html`<li><a href="${s.url}" rel="me noopener">${s.name}</a></li>`)}</ul></div>` : ''}
 </div>
 <p class="copy-line">© ${new Date().getFullYear()} ${site.name}. Todos los derechos reservados.</p>
@@ -215,9 +215,33 @@ ${ctx.socialLinks.length ? html`<div><h2>Síguenos</h2><ul>${ctx.socialLinks.map
 ${tabBar(ctx, p.path, p.section)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 ${(p.scripts || []).map((s) => html`<script src="${s}" defer></script>`)}
-${ctx.analytics?.endpoint ? html`<script src="/assets/gt.js" data-gc="${ctx.analytics.endpoint}" data-vitals="${String(ctx.analytics.vitalsSample)}" defer></script>` : ''}
+${ctx.analytics?.endpoint ? html`${cookieBanner()}
+<script src="/assets/consent.js" defer></script>
+<script src="/assets/gt.js" data-gc="${ctx.analytics.endpoint}" data-vitals="${String(ctx.analytics.vitalsSample)}" data-basic="${ctx.analytics.basicWithoutConsent === false ? '0' : '1'}" defer></script>` : ''}
 </body>
 </html>`}`;
+}
+
+/**
+ * Aviso de cookies (oculto hasta que consent.js comprueba si ya hay elección). «Rechazar» y «Aceptar»
+ * tienen el mismo aspecto y la misma posición de peso, como pide la AEPD. Sin JavaScript no se guarda
+ * nada en el navegador, así que no hace falta mostrarlo.
+ */
+export function cookieBanner() {
+  return html`<div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-labelledby="cookie-title" hidden>
+<p id="cookie-title" class="cookie-title">Tu privacidad</p>
+<p>Con tu permiso guardamos en tu navegador un dato anónimo para medir cómo se usa GoTrends (sesiones, visitas que vuelven, lectura) y mejorar la web. No hay publicidad ni seguimiento entre webs. Puedes cambiar de opinión cuando quieras en «Configurar cookies», al pie de la página. <a href="/cookies/">Más información</a></p>
+<div id="cookie-prefs" class="cookie-prefs" hidden>
+<label class="cookie-opt"><input type="checkbox" checked disabled> <span><strong>Necesarias</strong> (siempre activas): recuerdan tu elección de cookies y el tema claro u oscuro.</span></label>
+<label class="cookie-opt"><input type="checkbox" id="cookie-stats"> <span><strong>Estadísticas</strong>: sesiones, usuarios nuevos y recurrentes, tiempo de lectura y clics, de forma agregada y sin identificarte.</span></label>
+<button type="button" class="cookie-btn" data-consent="save">Guardar mi elección</button>
+</div>
+<div class="cookie-actions">
+<button type="button" class="cookie-btn" data-consent="reject">Rechazar</button>
+<button type="button" class="cookie-btn" data-consent="settings">Configurar</button>
+<button type="button" class="cookie-btn" data-consent="accept">Aceptar</button>
+</div>
+</div>`;
 }
 
 export function categoryPill(site, slug) {
@@ -502,7 +526,7 @@ export function statsSection(ctx, report, repoUrl) {
     const titleOf = new Map((report.articles || []).map((x) => [x.slug, x.title]));
     const headlineRows = Object.entries(exp.headlines || {});
     return html`<h2>Estadísticas (últimos ${String(report.periodDays || 30)} días)</h2>
-<p class="panel-note">Informe del ${fmt(report.generatedAt)}. Sin cookies ni datos personales. Datos en directo en <a href="${report.dashboard || a.dashboard}" rel="noopener noreferrer" target="_blank">GoatCounter</a>.</p>
+<p class="panel-note">Informe del ${fmt(report.generatedAt)}. Sin cookies de terceros ni datos personales. Datos en directo en <a href="${report.dashboard || a.dashboard}" rel="noopener noreferrer" target="_blank">GoatCounter</a>.</p>
 ${optout}
 ${(report.notes || []).length ? html`<p class="panel-tip">${report.notes.join(' ')}</p>` : ''}
 <div class="panel-stats">
@@ -513,6 +537,7 @@ ${(report.notes || []).length ? html`<p class="panel-tip">${report.notes.join(' 
 <div><strong>${num(t.shares)}</strong><span>veces compartido por lectores</span></div>
 <div><strong>${num(t.articlesWithVisits)}</strong><span>artículos con visitas</span></div>
 </div>
+${ga4Block(report)}
 <h3>Visitas por día</h3>
 <div class="daybars" role="img" aria-label="Visitas diarias de los últimos ${String(days.length)} días">${days.map((d) => html`<span title="${d.day}: ${num(d.views)} visitas" class="${pct(d.views / maxDay)}"></span>`)}</div>
 <details><summary>Ver tabla de visitas por día</summary>${barTable(days.slice().reverse().map((d) => ({ name: d.day, value: d.views })), { label: 'Día' })}</details>
@@ -600,5 +625,49 @@ ${days.slice(0, 3).map(day)}
 ${days.length > 3 ? html`<details><summary>Ver días anteriores</summary>${days.slice(3).map(day)}</details>` : ''}`;
   } catch {
     return html`<h2>Diario de decisiones</h2><p class="panel-note">No se pudo mostrar el diario.</p>`;
+  }
+}
+
+/** Bloque estilo GA4: usuarios, sesiones, interacción, embudo, fuente/medio, últimas 24 h y consentimiento. */
+export function ga4Block(report) {
+  try {
+    const g = report?.ga4;
+    const h24 = report?.last24h || [];
+    const max24 = Math.max(1, ...h24.map((x) => x.views));
+    const now24 = h24.length ? h24[h24.length - 1].views : 0;
+    const realtime = h24.length
+      ? html`<h3>Últimas 24 horas <small class="panel-note">(se actualiza cada hora · esta hora: ${num(now24)} visitas)</small></h3>
+<div class="daybars hours" role="img" aria-label="Visitas por hora en las últimas 24 horas">${h24.map((x) => html`<span title="${x.day} ${String(x.hour).padStart(2, '0')}:00: ${num(x.views)} visitas" class="${pct(x.views / max24)}"></span>`)}</div>
+<div class="hour-axis"><span>hace 24 h</span><span>hace 12 h</span><span>ahora</span></div>`
+      : '';
+    if (!g || !g.hasData) {
+      return html`${realtime}<h3>Usuarios y sesiones (estilo GA4)</h3><p class="panel-note">Se calculan solo con los visitantes que aceptan las estadísticas en el aviso de cookies. Aún no hay sesiones registradas.${g?.consent?.acceptRate !== null && g?.consent?.acceptRate !== undefined ? ` Aceptan el ${g.consent.acceptRate} % de quienes eligen.` : ''}</p>`;
+    }
+    const funnelMax = Math.max(1, g.funnel[0]?.count || 0);
+    const mins = (s) => (s === null ? '—' : s >= 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s` : `${s} s`);
+    return html`${realtime}
+<h3>Usuarios y sesiones (estilo GA4)</h3>
+<p class="panel-note">Solo visitantes que aceptan las estadísticas en el aviso de cookies${g.consent.acceptRate !== null ? ` (aceptan el ${g.consent.acceptRate} %: ${num(g.consent.accepted)} sí, ${num(g.consent.rejected)} no)` : ''}. Las visitas totales de arriba incluyen a todos.</p>
+<div class="panel-stats">
+<div><strong>${num(g.activeUsersAvgDay)}</strong><span>usuarios activos al día (media 7 días)</span></div>
+<div><strong>${num(g.monthUsers)}</strong><span>usuarios este mes · ${num(g.monthNew)} nuevos, ${num(g.monthReturning)} recurrentes</span></div>
+<div><strong>${num(g.sessions)}</strong><span>sesiones · ${g.newSessionsPct === null ? '—' : `${g.newSessionsPct} %`} de usuarios nuevos</span></div>
+<div><strong>${g.engagementRate === null ? '—' : `${g.engagementRate} %`}</strong><span>tasa de interacción (${num(g.engagedSessions)} sesiones con interacción)</span></div>
+<div><strong>${num(g.pagesPerSession)}</strong><span>páginas por sesión</span></div>
+<div><strong>${mins(g.avgEngagementSeconds)}</strong><span>tiempo medio de lectura por artículo</span></div>
+</div>
+<div class="panel-grid">
+<div><h4>Embudo</h4>${barTable(g.funnel.map((f) => ({ name: f.step, value: f.count, note: `${Math.round((f.count / funnelMax) * 100)} %` })), { label: 'Paso', value: 'Total' })}</div>
+<div><h4>Profundidad de la sesión</h4>${barTable([['1+ páginas', g.depth[1]], ['2+ páginas', g.depth[2]], ['3+ páginas', g.depth[3]], ['5+ páginas', g.depth[5]], ['10+ páginas', g.depth[10]]].map(([name, value]) => ({ name, value })), { label: 'Páginas vistas', value: 'Sesiones' })}</div>
+</div>
+<h4>Fuente / medio de las sesiones</h4>
+<div class="panel-table"><table><thead><tr><th>Fuente / medio</th><th>Sesiones</th><th>Usuarios nuevos</th><th>Con interacción</th><th>Tasa de interacción</th></tr></thead>
+<tbody>${g.sourceMedium.map((x) => html`<tr><td>${x.key}</td><td>${num(x.sessions)}</td><td>${num(x.newUsers)}</td><td>${num(x.engaged)}</td><td>${x.engagementRate === null ? '—' : `${x.engagementRate} %`}</td></tr>`)}</tbody></table></div>
+<div class="panel-grid">
+<div><h4>Páginas de entrada</h4>${barTable(g.landingPages.map((x) => ({ name: x.page.replace(/^articulo-/, ''), value: x.count })), { label: 'Entrada', value: 'Sesiones' })}</div>
+<div><h4>Usuarios activos y sesiones por día</h4>${barTable(g.daily.slice(-14).reverse().map((d) => ({ name: d.day, value: d.sessions, note: `${num(d.users)} usuarios` })), { label: 'Día', value: 'Sesiones' })}</div>
+</div>`;
+  } catch {
+    return html`<p class="panel-note">No se pudo mostrar el resumen de usuarios y sesiones.</p>`;
   }
 }

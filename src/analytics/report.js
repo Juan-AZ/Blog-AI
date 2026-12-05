@@ -284,6 +284,8 @@ export function buildReport(raw, posts, site, { now = new Date(), socialMetrics 
     languages: top(raw.languages || [], 6),
     campaigns: top(raw.campaigns || [], 10),
   };
+  report.ga4 = buildGa4(raw, { today, days: raw.days || 30, ev });
+  report.last24h = last24Hours(pages, now, tz);
   report.socialEngagement = socialMetrics;
   if (report.totals.views < 100) report.notes.push('Aún hay pocas visitas: los experimentos siguen explorando y no se sacan conclusiones fuertes.');
   return report;
@@ -422,4 +424,122 @@ export function decideExperiments(report, previous, site, { now = new Date(), po
   decisions.writerTips = tips.slice(0, 6);
   decisions.history = decisions.history.slice(-40);
   return decisions;
+}
+
+/** Visitas por hora de las últimas 24 horas (hora local), a partir de las series horarias de hoy y ayer. */
+export function last24Hours(pages, now = new Date(), tz = 'Europe/Madrid') {
+  const today = localDateKey(now, tz);
+  const yesterday = addDays(today, -1);
+  const hourNow = zonedParts(now, tz).hour;
+  const out = [];
+  for (let k = 23; k >= 0; k -= 1) {
+    let h = hourNow - k;
+    let day = today;
+    if (h < 0) {
+      h += 24;
+      day = yesterday;
+    }
+    const views = sum((pages || []).map((p) => (p.hourlyByDay?.[day]?.[h] || 0)));
+    out.push({ day, hour: h, views });
+  }
+  return out;
+}
+
+const TIME_MID = { t15: 8, t45: 30, t120: 80, t300: 210, t300plus: 420 };
+
+/**
+ * Métricas estilo GA4 a partir de los eventos de sesión y usuario de gt.js (solo visitantes que aceptan).
+ */
+export function buildGa4(raw, { today, days = 30, ev } = {}) {
+  const events = raw?.events || [];
+  const parts = (e) => String(e.path || '').replace(/^\/+/, '').split('/');
+  const by = (kind) => events.filter((e) => parts(e)[0] === kind);
+  const total = (list) => sum(list.map((e) => Number(e.count) || 0));
+  const sessionsEv = by('sesion');
+  const engagedEv = by('sesion-activa');
+  const sessions = total(sessionsEv);
+  const engaged = total(engagedEv);
+  const newSessions = total(sessionsEv.filter((e) => parts(e)[1] === 'nuevo'));
+  const steps = {};
+  for (const e of by('sesion-paso')) steps[parts(e)[1]] = (steps[parts(e)[1]] || 0) + (Number(e.count) || 0);
+  const usersDay = by('usuario-dia');
+  const usersMonth = by('usuario-mes');
+  const monthKey = String(today || '').slice(0, 7);
+  const thisMonth = (e) => Object.entries(e.daily || {}).filter(([d]) => d.startsWith(monthKey)).reduce((a, [, n]) => a + n, 0);
+  const monthNew = sum(usersMonth.filter((e) => parts(e)[1] === 'nuevo').map(thisMonth));
+  const monthReturning = sum(usersMonth.filter((e) => parts(e)[1] === 'recurrente').map(thisMonth));
+
+  // Series diarias de usuarios activos y sesiones.
+  const series = {};
+  for (let i = days - 1; i >= 0; i -= 1) series[addDays(today, -i)] = { users: 0, sessions: 0 };
+  for (const e of usersDay) for (const [d, n] of Object.entries(e.daily || {})) if (series[d]) series[d].users += n;
+  for (const e of sessionsEv) for (const [d, n] of Object.entries(e.daily || {})) if (series[d]) series[d].sessions += n;
+  const daily = Object.entries(series).map(([day, v]) => ({ day, ...v }));
+  const last7 = daily.slice(-7);
+
+  // Fuente / medio y páginas de entrada.
+  const sm = {};
+  for (const e of sessionsEv) {
+    const [, , src = 'direct', med = 'none', landing = ''] = parts(e);
+    const k = `${src} / ${med}`;
+    (sm[k] ||= { key: k, source: src, medium: med, sessions: 0, engaged: 0, newUsers: 0 }).sessions += Number(e.count) || 0;
+    if (parts(e)[1] === 'nuevo') sm[k].newUsers += Number(e.count) || 0;
+    e._landing = landing;
+  }
+  for (const e of engagedEv) {
+    const [, src = 'direct', med = 'none'] = parts(e);
+    const k = `${src} / ${med}`;
+    (sm[k] ||= { key: k, source: src, medium: med, sessions: 0, engaged: 0, newUsers: 0 }).engaged += Number(e.count) || 0;
+  }
+  const landings = {};
+  for (const e of sessionsEv) {
+    const l = e._landing || 'otra';
+    landings[l] = (landings[l] || 0) + (Number(e.count) || 0);
+  }
+
+  // Tiempo de interacción medio por página leída (artículos), con el punto medio de cada tramo.
+  let readCount = 0;
+  let readSeconds = 0;
+  for (const r of Object.values(ev?.reading || {})) {
+    for (const [k, n] of Object.entries(r.time || {})) {
+      readCount += n;
+      readSeconds += n * (TIME_MID[k] || 0);
+    }
+  }
+  const deepReads = sum(Object.values(ev?.reading || {}).map((r) => (r.scroll?.s75 || 0) + (r.scroll?.s100 || 0)));
+  const shares = sum(Object.values(ev?.shares || {}).map((s) => s.total));
+  const consent = {};
+  for (const e of by('consentimiento')) consent[parts(e)[1]] = (consent[parts(e)[1]] || 0) + (Number(e.count) || 0);
+  const choices = (consent.acepta || 0) + (consent.rechaza || 0);
+
+  return {
+    hasData: sessions > 0,
+    sessions,
+    engagedSessions: engaged,
+    engagementRate: sessions ? round((Math.min(engaged, sessions) / sessions) * 100, 0) : null,
+    newSessionsPct: sessions ? round((newSessions / sessions) * 100, 0) : null,
+    activeUsersAvgDay: last7.length ? round(sum(last7.map((d) => d.users)) / last7.length, 1) : 0,
+    activeUsers7: sum(last7.map((d) => d.users)),
+    monthUsers: monthNew + monthReturning,
+    monthNew,
+    monthReturning,
+    // E[páginas] = suma de P(N ≥ k); con los hitos 2, 3, 5 y 10 da una cota inferior razonable.
+    pagesPerSession: sessions ? round(1 + ((steps['2'] || 0) + (steps['3'] || 0) + 2 * (steps['5'] || 0) + 5 * (steps['10'] || 0)) / sessions, 1) : null,
+    depth: { 1: sessions, 2: steps['2'] || 0, 3: steps['3'] || 0, 5: steps['5'] || 0, 10: steps['10'] || 0 },
+    avgEngagementSeconds: readCount ? Math.round(readSeconds / readCount) : null,
+    funnel: [
+      { step: 'Llegan (sesiones)', count: sessions },
+      { step: 'Interactúan (10 s o 2+ páginas)', count: Math.min(engaged, sessions) },
+      { step: 'Leen un artículo casi entero', count: deepReads },
+      { step: 'Siguen a otra página', count: steps['2'] || 0 },
+      { step: 'Comparten', count: shares },
+    ],
+    sourceMedium: Object.values(sm)
+      .map((x) => ({ ...x, engagementRate: x.sessions ? round((Math.min(x.engaged, x.sessions) / x.sessions) * 100, 0) : null }))
+      .sort((a, b) => b.sessions - a.sessions)
+      .slice(0, 15),
+    landingPages: Object.entries(landings).map(([page, count]) => ({ page, count })).sort((a, b) => b.count - a.count).slice(0, 10),
+    daily,
+    consent: { accepted: consent.acepta || 0, rejected: consent.rechaza || 0, acceptRate: choices ? round(((consent.acepta || 0) / choices) * 100, 0) : null },
+  };
 }

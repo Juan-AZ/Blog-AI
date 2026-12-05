@@ -97,11 +97,16 @@ export async function fetchRaw(client, { now = new Date(), days = 30, refsFor = 
     const stats = Array.isArray(h.stats) ? h.stats : [];
     const daily = {};
     const hourly = new Array(24).fill(0);
+    const hourlyByDay = {};
+    const recent = stats.filter((s) => typeof s.day === 'string').map((s) => s.day).sort().slice(-2);
     for (const s of stats) {
       if (typeof s.day === 'string') daily[s.day] = (daily[s.day] || 0) + (Number(s.daily) || 0);
-      if (Array.isArray(s.hourly)) s.hourly.forEach((n, i) => (hourly[i] += Number(n) || 0));
+      if (Array.isArray(s.hourly)) {
+        s.hourly.forEach((n, i) => (hourly[i] += Number(n) || 0));
+        if (recent.includes(s.day)) hourlyByDay[s.day] = s.hourly.map((n) => Number(n) || 0);
+      }
     }
-    const row = { pathId: h.path_id, path: String(h.path || ''), title: String(h.title || ''), count: Number(h.count) || 0, daily, hourly };
+    const row = { pathId: h.path_id, path: String(h.path || ''), title: String(h.title || ''), count: Number(h.count) || 0, daily, hourly, hourlyByDay };
     (h.event ? events : pages).push(row);
   }
   // Referencias por artículo: solo las rutas con más visitas, para no gastar peticiones.

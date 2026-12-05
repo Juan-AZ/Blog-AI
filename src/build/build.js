@@ -475,7 +475,10 @@ export async function build(options = {}) {
   await fs.copyFile(path.join(ASSETS_DIR, 'theme.js'), path.join(dist, 'assets', 'theme.js'));
   await ensureDir(path.join(dist, 'assets', 'fonts'));
   for (const f of ['plus-jakarta-sans.woff2', 'OFL.txt']) await fs.copyFile(path.join(ASSETS_DIR, 'fonts', f), path.join(dist, 'assets', 'fonts', f));
-  if (analytics.enabled) await fs.copyFile(path.join(ASSETS_DIR, 'gt.js'), path.join(dist, 'assets', 'gt.js'));
+  if (analytics.enabled) {
+    await fs.copyFile(path.join(ASSETS_DIR, 'gt.js'), path.join(dist, 'assets', 'gt.js'));
+    await fs.copyFile(path.join(ASSETS_DIR, 'consent.js'), path.join(dist, 'assets', 'consent.js'));
+  }
   await writeFileAtomic(path.join(dist, 'search-index.json'), JSON.stringify(searchIndex));
   await writeFileAtomic(path.join(dist, 'feed.xml'), buildRss(site, posts, { title: site.name, description: site.description, selfPath: '/feed.xml' }, contentById, coverUrl));
   const sitemaps = buildSitemaps(site, { posts, pages, tags: new Map([...tagMap].filter(([, t]) => t.posts.length >= 2)), coverUrl });
