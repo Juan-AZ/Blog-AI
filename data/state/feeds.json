@@ -1,314 +1,363 @@
 {
   "xataka": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "genbeta": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "hipertextual": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
-    "etag": "W/\"a87dddf5dca38641d0975dc08ba843c7\"",
-    "lastModified": "Sat, 05 Dec 2026 09:00:00 GMT",
+    "etag": "W/\"6e93c5974fe908c9f7d9db64fa849415\"",
+    "lastModified": "Sat, 05 Dec 2026 15:00:00 GMT",
     "lastError": null
   },
   "techcrunch-ai": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
-    "etag": "W/\"a8ff8b06ccc4bb71b36aa5b402eb8d48\"",
-    "lastModified": "Sat, 05 Dec 2026 06:51:14 GMT",
+    "etag": "W/\"d1acf0297caf0cf0d64818ff448fb5ed\"",
+    "lastModified": "Sat, 05 Dec 2026 15:18:50 GMT",
     "lastError": null
   },
   "mit-tr-ai": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
-    "lastStatus": 200,
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 304,
     "etag": "W/\"64448dc49dc3ebc9f19d1a9d85691c19\"",
     "lastModified": "Fri, 04 Dec 2026 20:48:31 GMT",
     "lastError": null
   },
   "the-verge-ai": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
-    "etag": "W/\"b6360483683c715d2242acec05cff9db\"",
+    "etag": "W/\"c273ec9ab7a147236433f6f548b74684\"",
     "lastModified": "",
     "lastError": null
   },
   "electrek": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
-    "etag": "W/\"aeacb3796e7d1e73ac0fafb667804a12\"",
-    "lastModified": "Fri, 04 Dec 2026 23:39:39 GMT",
+    "etag": "W/\"ce733d9c1fdcddc2f494cd1abd54f4b6\"",
+    "lastModified": "Sat, 05 Dec 2026 15:14:39 GMT",
     "lastError": null
   },
   "insideevs": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "cleantechnica": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
-    "etag": "\"aa915a82997746b3f6dfcc84724aa9a9\"",
-    "lastModified": "Sat, 05 Dec 2026 04:21:11 GMT",
+    "etag": "\"c0c8d8ff746fd6fbc0081625f6441e7d\"",
+    "lastModified": "Sat, 05 Dec 2026 14:49:40 GMT",
     "lastError": null
   },
   "arstechnica-ai": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
-    "etag": "\"40eeb32a36f069a6480085c169d4260a\"",
-    "lastModified": "Fri, 04 Dec 2026 22:53:15 GMT",
+    "etag": "\"d6df4de2ad5d95b173ac843787379c73\"",
+    "lastModified": "Sat, 05 Dec 2026 12:00:40 GMT",
     "lastError": null
   },
   "forococheselectricos": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
-    "lastStatus": 200,
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 304,
     "etag": "W/\"88b7fb78ab1addefa960fc97d6d5dd77\"",
     "lastModified": "Sat, 05 Dec 2026 10:00:41 GMT",
     "lastError": null
   },
   "openai-news": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "diariomotor": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "motorpasion": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "deepmind-blog": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
-    "etag": "\"YdFHYA\"",
+    "etag": "\"JUDKTA\"",
     "lastModified": "",
     "lastError": null
   },
   "google-ai-blog": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "nvidia-blog": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
-    "lastStatus": 200,
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 304,
     "etag": "\"2d9f3ed841bd1defdef46cf69889d31d-gzip\"",
     "lastModified": "Sat, 05 Dec 2026 01:05:33 GMT",
     "lastError": null
   },
   "huggingface-blog": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
-    "lastStatus": 200,
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 304,
     "etag": "W/\"430e4-vG2SBhQE5uJ3a8bpagxU+kSTGQo\"",
     "lastModified": "",
     "lastError": null
   },
   "gn-ev-es": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "gn-ia-es": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "jon-hernandez": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "gn-ev-en": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "gn-anthropic": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "gn-ia-en": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "dotcsv": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "xavier-mitjana": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "ai-explained": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "javadex": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "dw-tecnologia": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "hipertextual-yt": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "matthew-berman": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "ai-daily-brief": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "wes-roth": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "fireship": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "matt-wolfe": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "theaigrid": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "two-minute-papers": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "todos-electricos": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "vehiculos-electricos-y-mas-alla": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "movilidadelectrica": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "W/\"db724bdd847c976b2f7ef46225552927\"",
     "lastModified": "Sat, 05 Dec 2026 09:00:32 GMT",
     "lastError": null
   },
   "everything-electric": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "testcoches": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "modo-electrico": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "kilometros-electricos": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "electrek-yt": {
-    "lastFetchedAt": "2026-12-05T10:59:55.648Z",
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 200,
+    "etag": "",
+    "lastModified": "",
+    "lastError": null
+  },
+  "marketwatch": {
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 200,
+    "etag": "W/\"1f68-jNNAhbfzzqhQBUwk5Zl0ufFcsqA\"",
+    "lastModified": "",
+    "lastError": null
+  },
+  "techcrunch-fintech": {
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 200,
+    "etag": "W/\"d1acf0297caf0cf0d64818ff448fb5ed\"",
+    "lastModified": "Sat, 05 Dec 2026 15:18:50 GMT",
+    "lastError": null
+  },
+  "coindesk": {
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 200,
+    "etag": "",
+    "lastModified": "",
+    "lastError": null
+  },
+  "cincodias": {
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 200,
+    "etag": "W/\"116d5-mmRfv4OzJKab3op1WPHMokiinNs\"",
+    "lastModified": "",
+    "lastError": null
+  },
+  "gn-fin-es": {
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 200,
+    "etag": "",
+    "lastModified": "",
+    "lastError": null
+  },
+  "gn-fin-en": {
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 200,
+    "etag": "",
+    "lastModified": "",
+    "lastError": null
+  },
+  "gn-cripto-es": {
+    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",

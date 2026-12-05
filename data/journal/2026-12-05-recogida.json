@@ -1,0 +1,93 @@
+[
+  {
+    "at": "2026-12-05T15:44:13.238Z",
+    "type": "recogida",
+    "title": "685 noticias nuevas, 32 temas candidatos",
+    "reason": "Se preparan como máximo 8 temas en esta tanda (límite diario de 3 artículos). Se eligen los que más medios cuentan y más recientes son, sin repetir temas ya publicados.",
+    "details": [
+      "Siguientes en la lista (no elegidos esta vez): «Sierra completes 3 months of work in 2 days with Codex» (1 fuentes); «Denza Z9 GT: ¿Como se maneja en Sevilla?» (1 fuentes); «Why OpenAI and Anthropic Must Release Their Secret Models» (1 fuentes)"
+    ]
+  },
+  {
+    "at": "2026-12-05T15:44:13.238Z",
+    "type": "tema-elegido",
+    "title": "Nvidia retrasa la presentación de su informe trimestral al regulador por las investigaciones sobre Jensen Huang",
+    "reason": "Lo cuentan 2 fuentes distintas; la noticia más reciente es de hace 5 h; es el tema nº 1 de 32 candidatos por relevancia (puntuación 26.6).",
+    "details": [
+      "Sección: Tecnología",
+      "Fuentes: Cinco Días, EL PAÍS"
+    ]
+  },
+  {
+    "at": "2026-12-05T15:44:13.238Z",
+    "type": "tema-elegido",
+    "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+    "reason": "Lo cuentan 1 fuente distinta; la noticia más reciente es de hace 40 h; es el tema nº 2 de 32 candidatos por relevancia (puntuación 6.1).",
+    "details": [
+      "Sección: Tecnología",
+      "Fuentes: NVIDIA Blog"
+    ]
+  },
+  {
+    "at": "2026-12-05T15:44:13.238Z",
+    "type": "tema-elegido",
+    "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+    "reason": "Lo cuentan 1 fuente distinta; la noticia más reciente es de hace 40 h; es el tema nº 3 de 32 candidatos por relevancia (puntuación 6).",
+    "details": [
+      "Sección: Tecnología",
+      "Fuentes: NVIDIA Blog"
+    ]
+  },
+  {
+    "at": "2026-12-05T15:44:13.238Z",
+    "type": "tema-elegido",
+    "title": "OpenAI slapped with a human rights complaint over its climate pollution",
+    "reason": "Lo cuentan 2 fuentes distintas; la noticia más reciente es de hace 1 h; es el tema nº 4 de 32 candidatos por relevancia (puntuación 25.6).",
+    "details": [
+      "Sección: Inteligencia artificial",
+      "Fuentes: The Verge AI, KQED"
+    ]
+  },
+  {
+    "at": "2026-12-05T15:44:13.238Z",
+    "type": "tema-elegido",
+    "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
+    "reason": "Lo cuentan 1 fuente distinta; la noticia más reciente es de hace 46 h; es el tema nº 5 de 32 candidatos por relevancia (puntuación 3).",
+    "details": [
+      "Sección: Tecnología",
+      "Fuentes: NVIDIA Blog"
+    ]
+  },
+  {
+    "at": "2026-12-05T15:44:13.238Z",
+    "type": "tema-elegido",
+    "title": "🤖 Hater no, crítico sí 🤖 #ia #debate #opinion",
+    "reason": "Lo cuentan 1 fuente distinta; la noticia más reciente es de hace 30 h; es el tema nº 6 de 32 candidatos por relevancia (puntuación 13.8).",
+    "details": [
+      "Sección: Inteligencia artificial",
+      "Fuentes: Inteligencia Artificial (Jon Hernández)",
+      "Incluye vídeos de canales de YouTube vigilados"
+    ]
+  },
+  {
+    "at": "2026-12-05T15:44:13.238Z",
+    "type": "tema-elegido",
+    "title": "‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year",
+    "reason": "Lo cuentan 1 fuente distinta; la noticia más reciente es de hace 66 h; es el tema nº 7 de 32 candidatos por relevancia (puntuación -6.9).",
+    "details": [
+      "Sección: Tecnología",
+      "Fuentes: NVIDIA Blog"
+    ]
+  },
+  {
+    "at": "2026-12-05T15:44:13.238Z",
+    "type": "tema-elegido",
+    "title": "🤖 Europa, no tires la toalla 🤖 #ia #europa #mistral",
+    "reason": "Lo cuentan 1 fuente distinta; la noticia más reciente es de hace 31 h; es el tema nº 8 de 32 candidatos por relevancia (puntuación 13.3).",
+    "details": [
+      "Sección: Inteligencia artificial",
+      "Fuentes: Inteligencia Artificial (Jon Hernández)",
+      "Incluye vídeos de canales de YouTube vigilados"
+    ]
+  }
+]
