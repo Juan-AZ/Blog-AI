@@ -87,7 +87,7 @@ jobs:
           fi
       - name: Guardar cambios en el repositorio
         run: |
-          git config user.name "blog-ai-bot"
+          git config user.name "gotrends-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A content data/state data/queue data/briefs
           if git diff --cached --quiet; then
@@ -181,7 +181,7 @@ jobs:
 
       - name: Guardar cambios en el repositorio
         run: |
-          git config user.name "blog-ai-bot"
+          git config user.name "gotrends-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A content data/state
           if git diff --cached --quiet; then

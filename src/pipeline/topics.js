@@ -120,6 +120,70 @@ export function clusterTopics(items, opts) {
 }
 
 /** true si el tema ya se ha cubierto (similitud con titulares recientes de artículos propios). */
+/**
+ * Parecido entre dos titulares (0-1). Además de Jaccard, si comparten al menos 3 palabras
+ * significativas que suponen la mitad o más del titular más corto, se considera el mismo tema
+ * (p. ej. «Nuevo pódcast: el vicepresidente de Google DeepMind revela…» y «El vicepresidente de
+ * Google DeepMind advierte…»).
+ */
+export function titleSimilarity(a, b) {
+  if (!a.length || !b.length) return 0;
+  const setB = new Set(b);
+  let inter = 0;
+  for (const t of a) if (setB.has(t)) inter += 1;
+  const j = inter / (a.length + b.length - inter);
+  const overlap = inter >= 3 ? inter / Math.min(a.length, b.length) : 0;
+  return overlap >= 0.5 ? Math.max(j, overlap) : j;
+}
+
+/** Conjuntos de palabras de un tema: su titular principal y el de cada noticia agrupada. */
+export function topicTokenSets(topic) {
+  const sets = [];
+  if (topic?.title) sets.push(tokenize(topic.title));
+  for (const i of Array.isArray(topic?.items) ? topic.items : []) if (i?.title) sets.push(tokenize(i.title));
+  if (!sets.length && Array.isArray(topic?.tokens)) sets.push(topic.tokens);
+  return sets.filter((t) => t.length);
+}
+
+/** Máximo parecido entre cualquier titular del tema y un texto. */
+export function topicSimilarity(topic, text) {
+  const target = tokenize(text);
+  let best = Array.isArray(topic?.tokens) ? jaccard(topic.tokens, target) : 0;
+  for (const set of topicTokenSets(topic)) best = Math.max(best, titleSimilarity(set, target));
+  return best;
+}
+
 export function isAlreadyCovered(topic, coveredTitles, threshold = 0.3) {
-  return coveredTitles.some((t) => jaccard(topic.tokens, tokenize(t)) >= threshold);
+  return coveredTitles.some((t) => topicSimilarity(topic, t) >= threshold);
+}
+
+/**
+ * Busca un artículo ya existente (publicado o programado) que trate el mismo tema.
+ * Compara el tema con el titular del artículo y con los titulares de sus fuentes (que están en el
+ * mismo idioma que las noticias recogidas). Una URL de fuente compartida cuenta como mismo tema.
+ * @param {{tokens: string[], items: Array<{id?: string, url?: string}>}} topic
+ * @param {Array} posts
+ * @param {number} [threshold]
+ * @returns {{post: object, similarity: number, newItems: Array} | null}
+ */
+export function findRelatedPost(topic, posts, threshold = 0.3) {
+  if (!topic || !Array.isArray(posts)) return null;
+  const items = Array.isArray(topic.items) ? topic.items : [];
+  let best = null;
+  for (const post of posts) {
+    if (!post || !post.slug || !['published', 'scheduled'].includes(post.status)) continue;
+    const sources = Array.isArray(post.sources) ? post.sources : [];
+    const postUrls = new Set(sources.map((s) => s && s.url).filter(Boolean));
+    const postItemIds = new Set(Array.isArray(post.sourceItemIds) ? post.sourceItemIds : []);
+    const sharedUrl = items.some((i) => (i.url && postUrls.has(i.url)) || (i.id && postItemIds.has(i.id)));
+    const texts = [post.title, ...sources.map((s) => s && s.title)].filter(Boolean);
+    let similarity = 0;
+    for (const text of texts) similarity = Math.max(similarity, topicSimilarity(topic, text));
+    if (sharedUrl) similarity = Math.max(similarity, 1);
+    if (similarity >= threshold && (!best || similarity > best.similarity)) {
+      const newItems = items.filter((i) => !(i.url && postUrls.has(i.url)) && !(i.id && postItemIds.has(i.id)));
+      best = { post, similarity, newItems };
+    }
+  }
+  return best;
 }

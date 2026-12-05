@@ -7,7 +7,8 @@
 //   node src/cli.js generate --max=15 --ignore-limit   (tanda grande, sin límite diario)
 //   node src/cli.js seo [--fix]                  (notas SEO; --fix añade enlaces internos)
 //   node src/cli.js briefs                       (lista los encargos pendientes)
-//   node src/cli.js import-article --brief=data/briefs/x.json --article=/tmp/x.json
+//   node src/cli.js import-article --brief=data/briefs/x.json --article=/tmp/x.json [--update=<slug>]
+//   node src/cli.js discard-brief --brief=data/briefs/x.json --reason="tema ya cubierto"
 //   node src/cli.js video-script --slug=mi-articulo
 //   node src/cli.js is-local-hour 8 12   (sale con código 0 si en Madrid es una de esas horas)
 
@@ -57,6 +58,15 @@ const COMMANDS = {
       briefFile: typeof flags.brief === 'string' ? flags.brief : undefined,
       articleFile: typeof flags.article === 'string' ? flags.article : undefined,
       publishNow: Boolean(flags['publish-now']),
+      updateSlug: typeof flags.update === 'string' ? flags.update : undefined,
+      asNew: Boolean(flags['as-new']),
+    });
+  },
+  async 'discard-brief'(flags) {
+    const { discardBrief } = await import('./pipeline/generate.js');
+    await discardBrief({
+      briefFile: typeof flags.brief === 'string' ? flags.brief : undefined,
+      reason: typeof flags.reason === 'string' ? flags.reason : '',
     });
   },
   async covers(flags) {
@@ -79,7 +89,7 @@ const COMMANDS = {
       let current = post;
       if (flags.fix && post.status === 'published') {
         const body = withRelatedLinks(post, posts);
-        if (body !== post.body) current = await savePost({ ...post, body }, site, { previousSlug: post.slug });
+        if (body !== post.body) current = await savePost({ ...post, body }, site, { previousSlug: post.slug, keepUpdatedAt: true });
       }
       const { score, checks } = scoreArticle(current, { siteUrl: site.url });
       total += score;

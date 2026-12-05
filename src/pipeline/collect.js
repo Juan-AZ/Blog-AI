@@ -48,7 +48,7 @@ export async function collect(options = {}) {
   const feedState = await readJson(FEED_STATE_FILE, {});
   const queue = await readJson(QUEUE_FILE, { items: [] });
   const host = new URL(site.url).host;
-  const userAgent = String(defaults.user_agent || 'BlogAI-NewsBot/1.0').replace('TU-DOMINIO', host);
+  const userAgent = String(defaults.user_agent || 'GoTrends-NewsBot/1.0').replace('TU-DOMINIO', host);
 
   const byId = new Map(queue.items.map((i) => [i.id, i]));
   const titleKeys = new Set(queue.items.map((i) => normalizeTitle(i.title)));

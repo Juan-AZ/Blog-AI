@@ -1,15 +1,20 @@
 {
-  "name": "Blog AI",
+  "name": "GoTrends",
   "tagline": "Inteligencia artificial, tecnología avanzada y coches eléctricos, explicados cada día",
   "description": "Noticias y análisis en español sobre inteligencia artificial, tecnología de vanguardia y movilidad eléctrica, elaborados por nuestra redacción.",
   "url": "https://juan-az.github.io/Blog-AI",
   "repository": "Juan-AZ/Blog-AI",
   "language": "es",
   "locale": "es_ES",
+  "contactEmail": "gotrendses@gmail.com",
+  "languages": {
+    "_comment": "Idiomas del sitio. El español vive en la raíz (URLs actuales); un idioma nuevo irá en su prefijo, p. ej. /en/. Ver docs/idiomas.md.",
+    "es": { "locale": "es_ES", "prefix": "" }
+  },
   "timezone": "Europe/Madrid",
   "postsPerPage": 12,
   "publisher": {
-    "name": "Blog AI",
+    "name": "GoTrends",
     "logo": "/assets/logo.png",
     "logoWidth": 512,
     "logoHeight": 512
@@ -17,7 +22,7 @@
   "defaultAuthor": "redaccion",
   "authors": {
     "redaccion": {
-      "name": "Redacción Blog AI",
+      "name": "Redacción GoTrends",
       "bio": "Equipo editorial especializado en inteligencia artificial, tecnología y movilidad eléctrica.",
       "sameAs": []
     }
