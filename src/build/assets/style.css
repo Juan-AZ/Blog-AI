@@ -216,7 +216,7 @@ a.pill:hover{background:var(--accent);color:var(--accent-fg)}
 .panel .bar-cell small{color:var(--muted);white-space:normal}
 .daybars{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--line);margin:.6rem 0}
 .daybars span{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
-.daybars span:hover{background:#312e81}
+.daybars span:hover{opacity:.75}
 .hour-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
 .panel-exp li{margin:.4rem 0}
 #gt-optout[hidden]{display:none}
@@ -241,3 +241,18 @@ a.pill:hover{background:var(--accent);color:var(--accent-fg)}
 .panel .bar.p90{width:54%}.daybars span.p90{height:90%}
 .panel .bar.p95{width:57%}.daybars span.p95{height:95%}
 .panel .bar.p100{width:60%}.daybars span.p100{height:100%}
+/* Diario de decisiones del panel */
+.j-day{margin:1.4rem 0 .4rem;font-size:1.05rem}.j-day::first-letter{text-transform:uppercase}
+.j-day small{color:var(--muted);font-weight:400;font-size:.85rem}
+.journal{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.journal>li{display:grid;grid-template-columns:3.2rem 9.5rem 1fr;gap:.2rem .8rem;padding:.6rem 0 .6rem .8rem;border-bottom:1px solid var(--line)}
+.journal .j-time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9rem}
+.journal .j-type{font-size:.78rem;font-weight:700;border-radius:999px;padding:.1rem .55rem;align-self:start;justify-self:start;background:var(--soft)}
+.journal .j-body p{margin:.2rem 0;font-size:.93rem}
+.journal .j-body ul{margin:.2rem 0 0;padding-left:1.1rem;font-size:.86rem;color:var(--muted)}
+.journal .j-tema-elegido .j-type,.journal .j-articulo-nuevo .j-type,.journal .j-publicado .j-type{background:#d1fae5;color:#065f46}
+.journal .j-tema-descartado .j-type,.journal .j-encargo-descartado .j-type{background:#fef3c7;color:#92400e}
+.journal .j-experimento .j-type,.journal .j-analisis .j-type{background:#e0e7ff;color:#3730a3}
+.journal .j-error .j-type{background:#fee2e2;color:#991b1b}
+@media (max-width:640px){.journal>li{grid-template-columns:3rem 1fr}.journal .j-body{grid-column:1/-1}}
+

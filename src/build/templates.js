@@ -7,6 +7,7 @@ import { srcsetOf } from '../lib/images.js';
 import { slugify } from '../lib/slug.js';
 import { absoluteUrl } from './seo.js';
 import { utmUrl } from '../lib/utm.js';
+import { ENTRY_TYPES } from '../lib/journal.js';
 
 export { utmUrl };
 
@@ -417,7 +418,7 @@ ${latest.length ? html`<h2>Últimas noticias</h2><ul>${latest.map((p) => html`<l
  */
 export function controlPanelBody(ctx, data) {
   const { site } = ctx;
-  const { rows, briefs, avgScore, builtAt, repoUrl, queueSize, report } = data;
+  const { rows, briefs, avgScore, builtAt, repoUrl, queueSize, report, journalEntries = [], published = new Set() } = data;
   const fmt = (iso) => (iso ? `${formatDateEs(iso, site.timezone)} ${new Intl.DateTimeFormat('es-ES', { timeStyle: 'short', timeZone: site.timezone }).format(new Date(iso))}` : '—');
   const grade = (s) => (s >= 85 ? 'good' : s >= 65 ? 'ok' : 'bad');
   const statusLabel = { published: 'Publicado', scheduled: 'Programado', draft: 'Borrador', archived: 'Archivado' };
@@ -433,6 +434,7 @@ export function controlPanelBody(ctx, data) {
 <div><strong class="seo ${grade(avgScore)}">${String(avgScore)}</strong><span>nota SEO media</span></div>
 <div><strong>${String(queueSize)}</strong><span>noticias recogidas</span></div>
 </div>
+${journalSection(ctx, journalEntries, published)}
 ${statsSection(ctx, report, repoUrl)}
 <h2>Acciones</h2>
 <p class="panel-note">Se abren en GitHub con tu cuenta. Nadie más puede usarlas.</p>
@@ -558,5 +560,43 @@ ${(exp.history || []).length ? html`<details><summary>Historial de cambios autom
 <p class="panel-note">Los datos completos están en <a href="${repoUrl}/blob/main/data/analytics/report.json" rel="noopener noreferrer" target="_blank">data/analytics/report.json</a>.</p>`;
   } catch {
     return html`<h2>Estadísticas</h2><p class="panel-note">No se pudo mostrar el informe de estadísticas.</p>`;
+  }
+}
+
+/**
+ * Diario de decisiones: qué ha hecho el sistema y por qué, por días (lo más reciente arriba).
+ * @param {object[]} entries entradas de readJournal (ya ordenadas, más recientes primero)
+ * @param {Set<string>} published slugs publicados (para enlazar solo lo que existe)
+ */
+export function journalSection(ctx, entries, published = new Set()) {
+  try {
+    const tz = ctx.site.timezone || 'Europe/Madrid';
+    const dayKey = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date(iso));
+    const dayLabel = (iso) => new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz }).format(new Date(iso));
+    const time = (iso) => new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: tz }).format(new Date(iso));
+    if (!entries.length) {
+      return html`<h2>Diario de decisiones</h2><p class="panel-note">Aquí aparecerá cada paso del sistema con su motivo: temas elegidos y descartados, artículos, publicaciones y cambios automáticos. La primera entrada llegará con la próxima recogida de noticias.</p>`;
+    }
+    const days = [];
+    for (const e of entries.slice(0, 300)) {
+      const k = dayKey(e.at);
+      if (!days.length || days[days.length - 1].key !== k) days.push({ key: k, label: dayLabel(e.at), items: [] });
+      days[days.length - 1].items.push(e);
+    }
+    const counts = entries.reduce((acc, e) => ({ ...acc, [e.type]: (acc[e.type] || 0) + 1 }), {});
+    const item = (e) => html`<li class="j-${e.type}">
+<span class="j-time">${time(e.at)}</span>
+<span class="j-type">${ENTRY_TYPES[e.type] || e.type}</span>
+<div class="j-body"><strong>${e.slug && published.has(e.slug) ? html`<a href="/${e.slug}/">${e.title}</a>` : e.title}</strong>
+${e.reason ? html`<p>${e.reason}</p>` : ''}
+${e.details?.length ? html`<ul>${e.details.map((d) => html`<li>${d}</li>`)}</ul>` : ''}</div>
+</li>`;
+    const day = (d) => html`<h3 class="j-day">${d.label} <small>${String(d.items.length)} entradas</small></h3><ol class="journal">${d.items.map(item)}</ol>`;
+    return html`<h2>Diario de decisiones</h2>
+<p class="panel-note">Todo lo que hace el sistema y por qué, en los últimos 30 días: ${String(counts['tema-elegido'] || 0)} temas elegidos, ${String((counts['tema-descartado'] || 0) + (counts['encargo-descartado'] || 0))} descartados, ${String(counts['articulo-nuevo'] || 0)} artículos, ${String(counts['articulo-actualizado'] || 0)} actualizaciones, ${String(counts.publicado || 0)} publicaciones y ${String(counts.experimento || 0)} cambios automáticos.</p>
+${days.slice(0, 3).map(day)}
+${days.length > 3 ? html`<details><summary>Ver días anteriores</summary>${days.slice(3).map(day)}</details>` : ''}`;
+  } catch {
+    return html`<h2>Diario de decisiones</h2><p class="panel-note">No se pudo mostrar el diario.</p>`;
   }
 }

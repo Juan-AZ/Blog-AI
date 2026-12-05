@@ -22,6 +22,7 @@ import * as T from './templates.js';
 import * as SEO from './seo.js';
 import { buildRss, buildSitemaps, buildNewsSitemap, buildRobots, buildCsp, buildHeadersFile } from './feeds.js';
 import { analyticsSettings, readReport } from '../analytics/state.js';
+import { readJournal } from '../lib/journal.js';
 
 const log = createLogger('build');
 const ASSETS_DIR = path.join(PATHS.root, 'src', 'build', 'assets');
@@ -90,7 +91,9 @@ async function writeControlPanel(dist, ctx, site, allPosts, now) {
     const repo = process.env.GITHUB_REPOSITORY || site.repository || '';
     const repoUrl = /^[\w.-]+\/[\w.-]+$/.test(repo) ? `https://github.com/${repo}` : 'https://github.com';
     const report = await readReport();
-    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize, report }));
+    const journalEntries = await readJournal({ days: 30, now });
+    const published = new Set(allPosts.filter((p) => p.status === 'published').map((p) => p.slug));
+    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize, report, journalEntries, published }));
     await writePage(dist, '/panel/', T.layout(ctx, { path: '/panel/', title: 'Panel de control', description: '', noindex: true, body }));
   } catch (err) {
     log.warn(`No se pudo generar el panel de control: ${err.message}`);

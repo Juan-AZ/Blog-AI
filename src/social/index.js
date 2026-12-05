@@ -8,6 +8,7 @@ import { createLogger } from '../lib/log.js';
 import { twitter } from './twitter.js';
 import { bluesky, telegram, facebook, instagram, linkedin, tiktok, youtube } from './others.js';
 import { utmUrl } from '../lib/utm.js';
+import { journal } from '../lib/journal.js';
 
 const log = createLogger('social');
 export const ADAPTERS = [twitter, bluesky, telegram, facebook, instagram, linkedin, tiktok, youtube];
@@ -53,16 +54,25 @@ export async function publishSocial(options = {}) {
         const res = await adapter.publish(post, url, { imageUrl });
         social[adapter.name] = { status: 'done', id: res.id || '', url: res.url || '', at: now.toISOString(), attempts: (st.attempts || 0) + 1 };
         log.info(`${adapter.label}: publicado ${post.slug} ${res.url || ''}`);
-        results.push({ slug: post.slug, network: adapter.name, ok: true });
+        results.push({ slug: post.slug, network: adapter.name, ok: true, title: post.title, label: adapter.label, url: res.url || '' });
       } catch (err) {
         social[adapter.name] = { status: 'error', error: String(err.message).slice(0, 300), at: now.toISOString(), attempts: (st.attempts || 0) + 1 };
         log.error(`${adapter.label}: error con ${post.slug}: ${err.message}`);
-        results.push({ slug: post.slug, network: adapter.name, ok: false, error: err.message });
+        results.push({ slug: post.slug, network: adapter.name, ok: false, error: err.message, title: post.title, label: adapter.label });
       }
       changed = true;
     }
     if (changed) await savePost({ ...post, social }, site, { previousSlug: post.slug, keepUpdatedAt: true });
   }
+  await journal(
+    'redes',
+    results.map((r) =>
+      r.ok
+        ? { type: 'redes', title: r.title, slug: r.slug, reason: `Publicado en ${r.label} con enlace marcado (UTM) para medir las visitas que trae.`, details: r.url ? [r.url] : [] }
+        : { type: 'error', title: r.title, slug: r.slug, reason: `No se pudo publicar en ${r.label}: ${String(r.error).slice(0, 200)}` },
+    ),
+    { now, timezone: site.timezone },
+  );
   return { results };
 }
 
