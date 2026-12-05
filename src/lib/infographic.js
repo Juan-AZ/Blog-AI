@@ -21,7 +21,7 @@ function formatNumber(value) {
  * @param {string} siteName nombre del sitio para la firma
  * @returns {string} SVG
  */
-export function renderInfographicSvg(data, color = '#4338ca', categorySlug = '', siteName = 'Blog AI') {
+export function renderInfographicSvg(data, color = '#4338ca', categorySlug = '', siteName = 'GoTrends') {
   const items = (Array.isArray(data?.items) ? data.items : [])
     .filter((i) => i && Number.isFinite(Number(i.value)))
     .slice(0, 12)
