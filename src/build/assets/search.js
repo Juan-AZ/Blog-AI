@@ -10,6 +10,10 @@
   if (!form || !input || !list || !status) return;
 
   var index = null;
+  // El índice está junto a la raíz del sitio, que puede no ser la del dominio
+  // (por ejemplo https://usuario.github.io/Blog-AI/). Se calcula desde la URL de este script.
+  var script = document.currentScript;
+  var indexUrl = script && script.src ? new URL('../search-index.json', script.src).href : '/search-index.json';
 
   function norm(s) {
     return String(s || '')
@@ -20,7 +24,7 @@
 
   function loadIndex() {
     if (index) return Promise.resolve(index);
-    return fetch('/search-index.json', { credentials: 'omit' })
+    return fetch(indexUrl, { credentials: 'omit' })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();

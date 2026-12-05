@@ -24,10 +24,38 @@ const log = createLogger('build');
 const ASSETS_DIR = path.join(PATHS.root, 'src', 'build', 'assets');
 const MEDIA_CACHE = path.join(PATHS.cache, 'media');
 
+// Prefijo de ruta cuando el sitio no vive en la raíz del dominio
+// (por ejemplo https://usuario.github.io/Blog-AI → "/Blog-AI"). Vacío en un dominio propio.
+let BASE_PATH = '';
+
+/** Calcula el prefijo de ruta a partir de site.url ("" si está en la raíz). */
+export function basePathOf(siteUrl) {
+  try {
+    return new URL(siteUrl).pathname.replace(/\/+$/, '');
+  } catch {
+    return '';
+  }
+}
+
+/** Antepone el prefijo a las rutas absolutas del HTML (href, src, action, srcset). */
+export function applyBasePath(htmlText, base = BASE_PATH) {
+  const text = String(htmlText);
+  if (!base) return text;
+  return text
+    .replace(/(\s(?:href|src|action|poster)=")\/(?!\/)/g, `$1${base}/`)
+    .replace(/(\s(?:srcset|imagesrcset)=")([^"]*)"/g, (m, attr, value) => {
+      const fixed = value
+        .split(',')
+        .map((part) => part.replace(/^(\s*)\/(?!\/)/, `$1${base}/`))
+        .join(',');
+      return `${attr}${fixed}"`;
+    });
+}
+
 async function writePage(dist, urlPath, content) {
   const clean = urlPath.replace(/^\/+|\/+$/g, '');
   const file = clean ? safeJoin(dist, clean, 'index.html') : path.join(dist, 'index.html');
-  await writeFileAtomic(file, content);
+  await writeFileAtomic(file, applyBasePath(content));
 }
 
 /** Procesa una imagen de content/media a variantes en caché y devuelve la info pública. */
@@ -72,13 +100,13 @@ async function buildBrandAssets(site, dist) {
     short_name: site.name.slice(0, 12),
     description: site.description,
     lang: site.language || 'es',
-    start_url: '/',
+    start_url: `${BASE_PATH}/`,
     display: 'standalone',
     background_color: '#ffffff',
     theme_color: '#4f46e5',
     icons: [
-      { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/assets/logo.png', sizes: '512x512', type: 'image/png' },
+      { src: `${BASE_PATH}/assets/icon-192.png`, sizes: '192x192', type: 'image/png' },
+      { src: `${BASE_PATH}/assets/logo.png`, sizes: '512x512', type: 'image/png' },
     ],
   };
   await writeFileAtomic(path.join(dist, 'site.webmanifest'), JSON.stringify(manifest));
@@ -117,6 +145,7 @@ export async function build(options = {}) {
   const site = await getSiteConfig();
   const dist = PATHS.dist;
   const siteHost = new URL(site.url).host;
+  BASE_PATH = basePathOf(site.url);
 
   const allPosts = await listPosts();
   const posts = publishedPosts(allPosts, now);
@@ -260,7 +289,7 @@ export async function build(options = {}) {
       }),
     );
     searchIndex.push({
-      u: `/${post.slug}/`,
+      u: `${BASE_PATH}/${post.slug}/`,
       t: post.title,
       e: truncate(post.excerpt || text, 200),
       c: cat?.name || '',
@@ -369,7 +398,7 @@ export async function build(options = {}) {
 
   // 6) Buscador, 404, feeds, sitemaps, robots, cabeceras, IndexNow.
   await writePage(dist, '/buscar/', T.layout(ctx, { path: '/buscar/', title: 'Buscar', description: `Busca en todas las noticias de ${site.name}.`, noindex: true, body: String(T.searchBody()), scripts: ['/assets/search.js'] }));
-  await writeFileAtomic(path.join(dist, '404.html'), T.layout(ctx, { path: '/404.html', title: 'Página no encontrada', description: '', noindex: true, body: String(T.notFoundBody(ctx, posts.slice(0, 5))) }));
+  await writeFileAtomic(path.join(dist, '404.html'), applyBasePath(T.layout(ctx, { path: '/404.html', title: 'Página no encontrada', description: '', noindex: true, body: String(T.notFoundBody(ctx, posts.slice(0, 5))) })));
   await ensureDir(path.join(dist, 'assets'));
   await fs.copyFile(path.join(ASSETS_DIR, 'search.js'), path.join(dist, 'assets', 'search.js'));
   await writeFileAtomic(path.join(dist, 'search-index.json'), JSON.stringify(searchIndex));
@@ -379,7 +408,9 @@ export async function build(options = {}) {
   await writeFileAtomic(path.join(dist, 'news-sitemap.xml'), buildNewsSitemap(site, posts, now));
   await writeFileAtomic(path.join(dist, 'robots.txt'), buildRobots(site));
   await writeFileAtomic(path.join(dist, '_headers'), buildHeadersFile(buildCsp(styleHash)));
-  const indexNowKey = process.env.INDEXNOW_KEY;
+  // GitHub Pages: sin procesado Jekyll (sirve tal cual los ficheros que empiezan por _).
+  await writeFileAtomic(path.join(dist, '.nojekyll'), '');
+  const indexNowKey = process.env.INDEXNOW_KEY || site.indexnow?.key;
   if (indexNowKey && /^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey)) {
     await writeFileAtomic(path.join(dist, `${indexNowKey}.txt`), indexNowKey);
   }

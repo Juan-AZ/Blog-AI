@@ -19,6 +19,7 @@ export const PATHS = {
   media: path.join(ROOT, 'content', 'media'),
   data: path.join(ROOT, 'data'),
   queue: path.join(ROOT, 'data', 'queue'),
+  briefs: path.join(ROOT, 'data', 'briefs'),
   state: path.join(ROOT, 'data', 'state'),
   cache: path.join(ROOT, 'data', 'cache'),
   videos: path.join(ROOT, 'data', 'videos'),

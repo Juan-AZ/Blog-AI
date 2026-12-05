@@ -103,3 +103,27 @@ test('configuración por defecto de coste mínimo', async () => {
   const { generateVideoScript } = await import('../src/video/script.js');
   await assert.rejects(() => generateVideoScript({}), /desactivados/);
 });
+
+test('modo gratuito: sin ANTHROPIC_API_KEY se redacta por encargos', async () => {
+  const { writerMode } = await import('../src/pipeline/generate.js');
+  const site = { generation: {} };
+  assert.equal(writerMode(site, {}), 'session');
+  assert.equal(writerMode(site, { ANTHROPIC_API_KEY: 'x' }), 'api');
+  assert.equal(writerMode({ generation: { writer: 'session' } }, { ANTHROPIC_API_KEY: 'x' }), 'session');
+  assert.equal(writerMode(site, { GENERATION_WRITER: 'api' }), 'api');
+});
+
+test('GitHub Pages: prefijo de ruta en enlaces, imágenes y srcset', async () => {
+  const { applyBasePath, basePathOf } = await import('../src/build/build.js');
+  assert.equal(basePathOf('https://juan-az.github.io/Blog-AI'), '/Blog-AI');
+  assert.equal(basePathOf('https://juan-az.github.io/Blog-AI/'), '/Blog-AI');
+  assert.equal(basePathOf('https://midominio.es'), '');
+  const out = applyBasePath('<a href="/x/">a</a><a href="//cdn.example/y">b</a><a href="https://e.example/">c</a><img src="/m.jpg" srcset="/m-1.webp 480w, /m-2.webp 800w"><form action="/buscar/">', '/Blog-AI');
+  assert.ok(out.includes('href="/Blog-AI/x/"'));
+  assert.ok(out.includes('href="//cdn.example/y"'));
+  assert.ok(out.includes('href="https://e.example/"'));
+  assert.ok(out.includes('src="/Blog-AI/m.jpg"'));
+  assert.ok(out.includes('srcset="/Blog-AI/m-1.webp 480w, /Blog-AI/m-2.webp 800w"'));
+  assert.ok(out.includes('action="/Blog-AI/buscar/"'));
+  assert.equal(applyBasePath('<a href="/x/">', ''), '<a href="/x/">');
+});

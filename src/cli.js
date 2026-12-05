@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // src/cli.js
-// Punto de entrada de las tareas: build, collect, generate, publish, indexnow, social, video-script.
+// Punto de entrada de las tareas: build, collect, generate, briefs, import-article, publish, indexnow, social, video-script.
 // Ejemplos:
 //   node src/cli.js collect --force
 //   node src/cli.js generate --max=2 --dry-run
+//   node src/cli.js briefs                       (lista los encargos pendientes)
+//   node src/cli.js import-article --brief=data/briefs/x.json --article=/tmp/x.json
 //   node src/cli.js video-script --slug=mi-articulo
 //   node src/cli.js is-local-hour 8 12   (sale con código 0 si en Madrid es una de esas horas)
 
@@ -39,6 +41,19 @@ const COMMANDS = {
     const max = flags.max !== undefined ? Number(flags.max) : undefined;
     if (max !== undefined && (!Number.isInteger(max) || max < 0 || max > 20)) throw new Error('--max debe ser un entero entre 0 y 20');
     await generate({ max, dryRun: Boolean(flags['dry-run']) });
+  },
+  async briefs() {
+    const { listBriefs } = await import('./pipeline/generate.js');
+    const briefs = await listBriefs();
+    if (!briefs.length) log.info('No hay encargos pendientes.');
+    for (const { file, brief } of briefs) console.log(`${file}\t${brief.topic?.title || ''}`);
+  },
+  async 'import-article'(flags) {
+    const { importArticle } = await import('./pipeline/generate.js');
+    await importArticle({
+      briefFile: typeof flags.brief === 'string' ? flags.brief : undefined,
+      articleFile: typeof flags.article === 'string' ? flags.article : undefined,
+    });
   },
   async publish() {
     const { publishDue } = await import('./pipeline/publish.js');
