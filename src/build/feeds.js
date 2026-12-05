@@ -126,14 +126,16 @@ Sitemap: ${absoluteUrl(site, '/news-sitemap.xml')}
 }
 
 /** Política CSP del sitio público (sin JS inline, sin terceros). */
-export function buildCsp(styleHash, { forMeta = false } = {}) {
+export function buildCsp(styleHash, { forMeta = false, analyticsOrigin = '' } = {}) {
+  // La medición (GoatCounter) solo necesita poder enviar a su dominio: el script es propio (/assets/gt.js).
+  const extra = /^https:\/\/[a-z0-9-]+\.goatcounter\.com$/.test(analyticsOrigin) ? ` ${analyticsOrigin}` : '';
   const directives = [
     "default-src 'none'",
     "script-src 'self'",
     `style-src 'self' '${styleHash}'`,
-    "img-src 'self' data:",
+    `img-src 'self' data:${extra}`,
     "font-src 'self'",
-    "connect-src 'self'",
+    `connect-src 'self'${extra}`,
     "manifest-src 'self'",
     "base-uri 'none'",
     "form-action 'self'",

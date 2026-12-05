@@ -10,6 +10,7 @@
 //   node src/cli.js import-article --brief=data/briefs/x.json --article=/tmp/x.json [--update=<slug>]
 //   node src/cli.js discard-brief --brief=data/briefs/x.json --reason="tema ya cubierto"
 //   node src/cli.js video-script --slug=mi-articulo
+//   node src/cli.js analytics [--dry-run]       (estadísticas y experimentos; ver docs/estadisticas.md)
 //   node src/cli.js is-local-hour 8 12   (sale con código 0 si en Madrid es una de esas horas)
 
 import { loadDotEnv, getSiteConfig } from './lib/config.js';
@@ -115,6 +116,10 @@ const COMMANDS = {
   async social(flags) {
     const { publishSocial } = await import('./social/index.js');
     await publishSocial({ dryRun: Boolean(flags['dry-run']), slug: typeof flags.slug === 'string' ? flags.slug : undefined });
+  },
+  async analytics(flags) {
+    const { runAnalytics } = await import('./analytics/run.js');
+    await runAnalytics({ dryRun: Boolean(flags['dry-run']), force: Boolean(flags.force) });
   },
   async 'video-script'(flags) {
     const { generateVideoScript } = await import('./video/script.js');

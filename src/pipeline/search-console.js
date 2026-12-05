@@ -1,6 +1,7 @@
 // src/pipeline/search-console.js
 // Conexión con Google Search Console mediante una cuenta de servicio (sin dependencias):
-//   - Autenticación JWT (RS256) con la clave JSON guardada en el secreto GSC_SERVICE_ACCOUNT.
+//   - Autenticación sin claves (GSC_ACCESS_TOKEN, identidad federada de GitHub con Google Cloud)
+//     o, como alternativa, JWT (RS256) con una clave JSON en el secreto GSC_SERVICE_ACCOUNT.
 //   - Envía (o reenvía) sitemap.xml y news-sitemap.xml.
 //   - Inspecciona cada URL publicada con la URL Inspection API (¿está indexada?).
 //   - Descarga clics, impresiones y posición media de los últimos 28 días por página.
@@ -130,16 +131,21 @@ function isoDate(d) {
  * @returns {Promise<{ok: boolean, skipped?: string, inspected?: number}>}
  */
 export async function checkSearchConsole({ now = new Date(), maxInspections = MAX_INSPECTIONS } = {}) {
-  let account;
-  try {
-    account = loadServiceAccount();
-  } catch (err) {
-    log.error(err.message);
-    return { ok: false, skipped: err.message };
-  }
-  if (!account) {
-    log.warn('GSC_SERVICE_ACCOUNT no definido: se omite Search Console.');
-    return { ok: false, skipped: 'sin clave' };
+  // Preferente: token de acceso de corta duración obtenido sin claves (identidad federada de
+  // GitHub Actions con Google Cloud). Alternativa: clave JSON de cuenta de servicio.
+  const directToken = String(process.env.GSC_ACCESS_TOKEN || '').trim();
+  let account = null;
+  if (!directToken) {
+    try {
+      account = loadServiceAccount();
+    } catch (err) {
+      log.error(err.message);
+      return { ok: false, skipped: err.message };
+    }
+    if (!account) {
+      log.warn('Sin GSC_ACCESS_TOKEN ni GSC_SERVICE_ACCOUNT: se omite Search Console.');
+      return { ok: false, skipped: 'sin clave' };
+    }
   }
 
   const site = await getSiteConfig();
@@ -157,7 +163,7 @@ export async function checkSearchConsole({ now = new Date(), maxInspections = MA
   };
 
   try {
-    const token = await getAccessToken(account);
+    const token = directToken || (await getAccessToken(account));
     const auth = { Authorization: `Bearer ${token}` };
     const enc = encodeURIComponent(property);
 

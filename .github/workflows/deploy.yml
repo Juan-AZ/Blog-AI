@@ -7,7 +7,7 @@ name: Desplegar
 on:
   push:
     branches: [main]
-    paths: ['content/**', 'src/**', 'config/**', 'data/gsc/**', 'package-lock.json']
+    paths: ['content/**', 'src/**', 'config/**', 'data/journal/**', 'data/analytics/**', 'data/gsc/**', 'package-lock.json']
   workflow_dispatch:
 
 concurrency:

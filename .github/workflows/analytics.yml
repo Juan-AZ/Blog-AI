@@ -1,0 +1,84 @@
+# .github/workflows/analytics.yml
+# Estadísticas cada hora (casi en tiempo real, gratis): lee las visitas de GoatCounter y la interacción en redes, genera el
+# informe agregado (data/analytics/report.json), decide los experimentos (data/analytics/decisions.json:
+# horas de publicación, titulares A/B y peso de cada sección; una vez al día) y vuelve a publicar la web
+# para que el panel /panel/ muestre los datos nuevos. Ver docs/estadisticas.md.
+name: Estadísticas
+
+on:
+  schedule:
+    - cron: '38 5-22 * * *'   # cada hora de 6:38/7:38 a 23:38/00:38 de Madrid (la primera decide los experimentos)
+  workflow_dispatch:
+
+concurrency:
+  group: blog-content
+  cancel-in-progress: false
+
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Leer estadísticas y decidir experimentos
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: node src/cli.js analytics
+      - name: Guardar el informe en el repositorio
+        id: save
+        run: |
+          git config user.name "gotrends-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/analytics data/journal
+          if git diff --cached --quiet; then
+            echo "Sin cambios que guardar"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git commit -m "Estadísticas: informe $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              sleep $((i * 10))
+            done
+          fi
+      # Un push hecho con GITHUB_TOKEN no lanza otros workflows: se despliega aquí mismo.
+      - name: Configurar GitHub Pages
+        id: pages
+        if: steps.save.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+      - uses: actions/cache@v4
+        if: steps.save.outputs.changed == 'true'
+        with:
+          path: data/cache
+          key: media-${{ hashFiles('content/media/**') }}
+          restore-keys: media-
+      - name: Generar sitio
+        if: steps.save.outputs.changed == 'true'
+        env:
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
+        run: node src/cli.js build
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.changed == 'true'
+        with:
+          path: dist
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        if: steps.save.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4

@@ -21,6 +21,8 @@ import { scoreArticle } from '../lib/seo-score.js';
 import * as T from './templates.js';
 import * as SEO from './seo.js';
 import { buildRss, buildSitemaps, buildNewsSitemap, buildRobots, buildCsp, buildHeadersFile } from './feeds.js';
+import { analyticsSettings, readReport } from '../analytics/state.js';
+import { readJournal } from '../lib/journal.js';
 
 const log = createLogger('build');
 const ASSETS_DIR = path.join(PATHS.root, 'src', 'build', 'assets');
@@ -107,7 +109,10 @@ async function writeControlPanel(dist, ctx, site, allPosts, now) {
     const avgScore = rows.length ? Math.round(rows.reduce((a, r) => a + r.score, 0) / rows.length) : 0;
     const repo = process.env.GITHUB_REPOSITORY || site.repository || '';
     const repoUrl = /^[\w.-]+\/[\w.-]+$/.test(repo) ? `https://github.com/${repo}` : 'https://github.com';
-    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize, gsc }));
+    const report = await readReport();
+    const journalEntries = await readJournal({ days: 30, now });
+    const published = new Set(allPosts.filter((p) => p.status === 'published').map((p) => p.slug));
+    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize, report, journalEntries, published, gsc }));
     await writePage(dist, '/panel/', T.layout(ctx, { path: '/panel/', title: 'Panel de control', description: '', noindex: true, body }));
   } catch (err) {
     log.warn(`No se pudo generar el panel de control: ${err.message}`);
@@ -136,15 +141,23 @@ async function processMedia(relPath, cacheMap) {
   return info;
 }
 
+function escapeXml(v) {
+  return String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
+}
+
 async function buildBrandAssets(site, dist) {
-  const initial = (site.name.trim()[0] || 'B').toUpperCase();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4f46e5"/><text x="256" y="345" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="300" font-weight="800" fill="#ffffff">${initial}</text></svg>`;
+  // Logo de marca: círculo verde con "GO", igual que en la cabecera y la firma de los artículos.
+  const mark = escapeXml(site.name.trim().slice(0, 2).toUpperCase() || 'GO');
+  const circle = (bg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${bg ? `<rect width="512" height="512" fill="${bg}"/>` : ''}<circle cx="256" cy="256" r="${bg ? 220 : 256}" fill="#0b8a55"/><text x="256" y="${bg ? 322 : 330}" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, 'DejaVu Sans', Arial, sans-serif" font-size="${bg ? 180 : 210}" font-weight="800" fill="#ffffff">${mark}</text></svg>`;
+  const svg = circle('');
+  // iOS no admite transparencia en el icono de inicio: círculo sobre el fondo claro de la web.
+  const appleSvg = circle('#f1f8f4');
   const assets = path.join(dist, 'assets');
   await ensureDir(assets);
   await writeFileAtomic(path.join(dist, 'favicon.svg'), svg);
   const buf = Buffer.from(svg);
   await sharp(buf).resize(512, 512).png().toFile(path.join(assets, 'logo.png'));
-  await sharp(buf).resize(180, 180).png().toFile(path.join(assets, 'apple-touch-icon.png'));
+  await sharp(Buffer.from(appleSvg)).resize(180, 180).png().toFile(path.join(assets, 'apple-touch-icon.png'));
   await sharp(buf).resize(192, 192).png().toFile(path.join(assets, 'icon-192.png'));
   await sharp(buf).resize(32, 32).png().toFile(path.join(assets, 'favicon-32.png'));
   // Los navegadores aceptan PNG servido como /favicon.ico; evita 404 en cada visita.
@@ -159,8 +172,8 @@ async function buildBrandAssets(site, dist) {
     lang: site.language || 'es',
     start_url: `${BASE_PATH}/`,
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#4f46e5',
+    background_color: '#f1f8f4',
+    theme_color: '#0b8a55',
     icons: [
       { src: `${BASE_PATH}/assets/icon-192.png`, sizes: '192x192', type: 'image/png' },
       { src: `${BASE_PATH}/assets/logo.png`, sizes: '512x512', type: 'image/png' },
@@ -212,19 +225,28 @@ export async function build(options = {}) {
   await fs.rm(dist, { recursive: true, force: true });
   await ensureDir(dist);
 
-  const css = await fs.readFile(path.join(ASSETS_DIR, 'style.css'), 'utf8');
+  // Las url(/assets/...) del CSS van en línea y applyBasePath no las ve: se ajustan aquí, antes del hash CSP.
+  const css = (await fs.readFile(path.join(ASSETS_DIR, 'style.css'), 'utf8')).replaceAll('url(/assets/', `url(${BASE_PATH}/assets/`);
   const styleHash = `sha256-${crypto.createHash('sha256').update(css).digest('base64')}`;
   const socialLinks = Object.entries(site.social || {})
     .filter(([, url]) => typeof url === 'string' && /^https:\/\//.test(url))
     .map(([name, url]) => ({ name: name.charAt(0).toUpperCase() + name.slice(1), url }));
 
+  const analytics = analyticsSettings(site);
+  const experimentsCfg = site.experiments && typeof site.experiments === 'object' ? site.experiments : {};
   const ctx = {
     site,
     css,
-    cspMeta: buildCsp(styleHash, { forMeta: true }),
+    cspMeta: buildCsp(styleHash, { forMeta: true, analyticsOrigin: analytics.origin }),
+    analytics,
+    experiments: {
+      headlinesEnabled: experimentsCfg.enabled !== false && experimentsCfg.headlines?.enabled !== false,
+      headlines: site.experimentDecisions?.headlines || {},
+    },
     pages: pages.filter((p) => p.footer !== false),
     socialLinks,
     coverInfo: new Map(),
+    allPosts: posts,
   };
 
   // 1) Imágenes: portadas, imágenes del cuerpo e imágenes OG.
@@ -288,10 +310,17 @@ export async function build(options = {}) {
   const searchIndex = [];
   const tagMap = new Map();
   const infographicDir = path.join(dist, 'media', 'infografias');
+  // Se renderiza todo antes para que las tarjetas (relacionados, portada) conozcan los minutos de lectura.
+  const rendered = new Map();
+  for (const post of posts) {
+    const r = renderMarkdown(post.body, { resolveImage, siteHost });
+    const stats = readingStats(r.text);
+    rendered.set(post.id, { ...r, stats });
+    post._minutes = stats.minutes;
+  }
   for (const post of posts) {
     const url = SEO.absoluteUrl(site, `/${post.slug}/`);
-    const { html: contentHtml, toc, text } = renderMarkdown(post.body, { resolveImage, siteHost });
-    const stats = readingStats(text);
+    const { html: contentHtml, toc, text, stats } = rendered.get(post.id);
     contentById.set(post.id, contentHtml);
     for (const tag of post.tags) {
       const ts = slugify(tag);
@@ -333,6 +362,7 @@ export async function build(options = {}) {
         description: post.seo?.description || post.excerpt,
         noindex: post.seo?.noindex,
         ogType: 'article',
+        section: post.category,
         image: info ? { src: info.og, alt: post.cover?.alt || post.title } : null,
         preloadImage: info,
         article: {
@@ -387,6 +417,7 @@ export async function build(options = {}) {
       posts: posts.filter((p) => p.category === slug),
       crumbs: [{ name: 'Portada', url: '/' }, { name: c.name, url: `/categoria/${slug}/` }],
       feed: { slug },
+      section: slug,
     })),
     ...[...tagMap.entries()].map(([slug, t]) => ({
       base: `/etiqueta/${slug}/`,
@@ -424,7 +455,8 @@ export async function build(options = {}) {
           prev,
           next,
           jsonLd: SEO.graph(SEO.collectionLd(site, { url: SEO.absoluteUrl(site, p), name: title, description: arch.description }), SEO.breadcrumbLd(site, arch.crumbs)),
-          body: String(T.archiveBody(ctx, { title, description: n === 1 ? arch.description : '', posts: chunks[i], prev, next, crumbs: arch.crumbs })),
+          section: arch.section,
+          body: String(T.archiveBody(ctx, { title, description: n === 1 ? arch.description : '', posts: chunks[i], prev, next, crumbs: arch.crumbs, total: arch.posts.length, chipsFrom: arch.section ? arch.posts : null, path: p })),
         }),
       );
     }
@@ -459,13 +491,20 @@ export async function build(options = {}) {
   await writeFileAtomic(path.join(dist, '404.html'), applyBasePath(T.layout(ctx, { path: '/404.html', title: 'Página no encontrada', description: '', noindex: true, body: String(T.notFoundBody(ctx, posts.slice(0, 5))) })));
   await ensureDir(path.join(dist, 'assets'));
   await fs.copyFile(path.join(ASSETS_DIR, 'search.js'), path.join(dist, 'assets', 'search.js'));
+  await fs.copyFile(path.join(ASSETS_DIR, 'theme.js'), path.join(dist, 'assets', 'theme.js'));
+  await ensureDir(path.join(dist, 'assets', 'fonts'));
+  for (const f of ['plus-jakarta-sans.woff2', 'OFL.txt']) await fs.copyFile(path.join(ASSETS_DIR, 'fonts', f), path.join(dist, 'assets', 'fonts', f));
+  if (analytics.enabled) {
+    await fs.copyFile(path.join(ASSETS_DIR, 'gt.js'), path.join(dist, 'assets', 'gt.js'));
+    await fs.copyFile(path.join(ASSETS_DIR, 'consent.js'), path.join(dist, 'assets', 'consent.js'));
+  }
   await writeFileAtomic(path.join(dist, 'search-index.json'), JSON.stringify(searchIndex));
   await writeFileAtomic(path.join(dist, 'feed.xml'), buildRss(site, posts, { title: site.name, description: site.description, selfPath: '/feed.xml' }, contentById, coverUrl));
   const sitemaps = buildSitemaps(site, { posts, pages, tags: new Map([...tagMap].filter(([, t]) => t.posts.length >= 2)), coverUrl });
   for (const [name, xml] of Object.entries(sitemaps)) await writeFileAtomic(path.join(dist, name), xml);
   await writeFileAtomic(path.join(dist, 'news-sitemap.xml'), buildNewsSitemap(site, posts, now));
   await writeFileAtomic(path.join(dist, 'robots.txt'), buildRobots(site));
-  await writeFileAtomic(path.join(dist, '_headers'), buildHeadersFile(buildCsp(styleHash)));
+  await writeFileAtomic(path.join(dist, '_headers'), buildHeadersFile(buildCsp(styleHash, { analyticsOrigin: analytics.origin })));
   // GitHub Pages: sin procesado Jekyll (sirve tal cual los ficheros que empiezan por _).
   await writeFileAtomic(path.join(dist, '.nojekyll'), '');
   const indexNowKey = process.env.INDEXNOW_KEY || site.indexnow?.key;
