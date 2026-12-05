@@ -257,3 +257,52 @@ export function notFoundBody(ctx, latest) {
 ${latest.length ? html`<h2>Últimas noticias</h2><ul>${latest.map((p) => html`<li><a href="/${p.slug}/">${p.title}</a></li>`)}</ul>` : ''}
 </div>`;
 }
+
+/**
+ * Página de control (/panel/): estado del blog de un vistazo y accesos directos para gestionarlo
+ * con la cuenta de GitHub del dueño (editar artículos, lanzar tareas). No muestra nada que no sea
+ * ya público en el repositorio, y no se indexa.
+ */
+export function controlPanelBody(ctx, data) {
+  const { site } = ctx;
+  const { rows, briefs, avgScore, builtAt, repoUrl, queueSize } = data;
+  const fmt = (iso) => (iso ? `${formatDateEs(iso, site.timezone)} ${new Intl.DateTimeFormat('es-ES', { timeStyle: 'short', timeZone: site.timezone }).format(new Date(iso))}` : '—');
+  const grade = (s) => (s >= 85 ? 'good' : s >= 65 ? 'ok' : 'bad');
+  const statusLabel = { published: 'Publicado', scheduled: 'Programado', draft: 'Borrador', archived: 'Archivado' };
+  const counts = rows.reduce((acc, r) => ({ ...acc, [r.status]: (acc[r.status] || 0) + 1 }), {});
+  return html`<div class="wrap panel">
+<h1>Panel de control</h1>
+<p class="panel-note">Estado del blog actualizado el ${fmt(builtAt)}. Se actualiza solo con cada publicación.</p>
+<div class="panel-stats">
+<div><strong>${String(counts.published || 0)}</strong><span>publicados</span></div>
+<div><strong>${String(counts.scheduled || 0)}</strong><span>programados</span></div>
+<div><strong>${String(counts.draft || 0)}</strong><span>borradores</span></div>
+<div><strong>${String(briefs.length)}</strong><span>temas pendientes de redactar</span></div>
+<div><strong class="seo ${grade(avgScore)}">${String(avgScore)}</strong><span>nota SEO media</span></div>
+<div><strong>${String(queueSize)}</strong><span>noticias recogidas</span></div>
+</div>
+<h2>Acciones</h2>
+<p class="panel-note">Se abren en GitHub con tu cuenta. Nadie más puede usarlas.</p>
+<ul class="panel-actions">
+<li><a class="btn" href="${repoUrl}/actions/workflows/pipeline.yml" rel="noopener noreferrer" target="_blank">Publicar ahora o recoger noticias</a> <span>Pulsa «Run workflow» y elige <em>publish</em> (publicar lo programado), <em>morning</em> (recoger noticias) o <em>deploy</em> (regenerar la web).</span></li>
+<li><a class="btn" href="${repoUrl}/actions" rel="noopener noreferrer" target="_blank">Ver el historial de tareas</a> <span>Cada recogida, publicación y despliegue, con su resultado.</span></li>
+<li><a class="btn" href="${repoUrl}/new/main/content/posts" rel="noopener noreferrer" target="_blank">Escribir un artículo a mano</a> <span>Crea un fichero .json copiando la estructura de otro artículo.</span></li>
+<li><a class="btn" href="${repoUrl}/blob/main/config/sources.yaml" rel="noopener noreferrer" target="_blank">Fuentes de noticias</a> <span>Medios, búsquedas y canales de YouTube que se vigilan.</span></li>
+</ul>
+<h2>Artículos</h2>
+<div class="panel-table"><table>
+<thead><tr><th>SEO</th><th>Título</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr></thead>
+<tbody>
+${rows.map(
+  (r) => html`<tr>
+<td><span class="seo ${grade(r.score)}" title="${r.tips || 'Cumple todas las comprobaciones'}">${String(r.score)}</span></td>
+<td>${r.status === 'published' ? html`<a href="/${r.slug}/">${r.title}</a>` : r.title}${r.tips ? html`<div class="panel-tip">Para subir la nota: ${r.tips}</div>` : ''}</td>
+<td><span class="state ${r.status}">${statusLabel[r.status] || r.status}</span></td>
+<td>${fmt(r.date)}</td>
+<td><a href="${repoUrl}/edit/main/content/posts/${r.slug}.json" rel="noopener noreferrer" target="_blank">Editar</a></td>
+</tr>`,
+)}
+</tbody></table></div>
+${briefs.length ? html`<h2>Temas pendientes de redactar</h2><ul class="panel-briefs">${briefs.map((b) => html`<li>${b}</li>`)}</ul>` : ''}
+</div>`;
+}
