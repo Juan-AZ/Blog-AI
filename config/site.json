@@ -3,6 +3,7 @@
   "tagline": "Inteligencia artificial, tecnología avanzada y coches eléctricos, explicados cada día",
   "description": "Noticias y análisis en español sobre inteligencia artificial, tecnología de vanguardia y movilidad eléctrica, elaborados por nuestra redacción.",
   "url": "https://juan-az.github.io/Blog-AI",
+  "repository": "Juan-AZ/Blog-AI",
   "language": "es",
   "locale": "es_ES",
   "timezone": "Europe/Madrid",
@@ -56,6 +57,7 @@
     "model": "claude-haiku-5-5",
     "effort": "medium",
     "webResearch": false,
+    "minSeoScore": 85,
     "minWords": 600,
     "maxWords": 1000,
     "autoPublish": true

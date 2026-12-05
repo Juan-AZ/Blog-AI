@@ -18,6 +18,7 @@ import { createLogger } from '../lib/log.js';
 import { loadSources } from './sources.js';
 import { clusterTopics, isAlreadyCovered } from './topics.js';
 import { researchTopic, writeArticle, validateArticle, articleSchema, systemPrompt, sourcesBlock } from './claude.js';
+import { scoreArticle, withRelatedLinks } from '../lib/seo-score.js';
 import { QUEUE_FILE } from './collect.js';
 
 const log = createLogger('generate');
@@ -62,15 +63,24 @@ export async function listBriefs(now = new Date()) {
   return briefs;
 }
 
-/** Convierte el artículo redactado en un post programado (común a los dos modos). */
-export async function saveArticleForTopic(topic, art, site, { now = new Date(), takenSlots = [], publishNow = false } = {}) {
+/** Nota SEO mínima configurada (0 desactiva el control). */
+export function minSeoScoreOf(site) {
+  const n = Number(site.generation?.minSeoScore);
+  return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 80;
+}
+
+/**
+ * Convierte el artículo redactado en un post programado (común a los dos modos).
+ * Añade enlaces internos a artículos relacionados y calcula la nota SEO antes de guardar.
+ * @param {object} options
+ * @param {'throw'|'draft'|'ignore'} [options.onLowScore] qué hacer si la nota no llega al mínimo:
+ *   'throw' (sesión de Claude: corrige y reintenta), 'draft' (API: se guarda como borrador) o 'ignore'.
+ */
+export async function saveArticleForTopic(topic, art, site, { now = new Date(), takenSlots = [], publishNow = false, onLowScore = 'ignore' } = {}) {
   validateArticle(art, Object.keys(site.categories));
-  const existingSlugs = new Set((await listPosts()).map((p) => p.slug));
+  const allPosts = await listPosts();
+  const existingSlugs = new Set(allPosts.map((p) => p.slug));
   const slug = uniqueSlug(slugify(art.slug || art.title), existingSlugs);
-  const cover = await createCover(
-    { slug, title: art.title, categorySlug: art.category, imagePrompt: art.image_prompt || '', alt: art.cover_alt || art.title, tags: art.tags || [], motif: typeof art.cover_motif === 'string' ? art.cover_motif : '' },
-    site,
-  );
 
   const slot = nextFreeSlot(site, takenSlots, now);
   const autoPublish = site.generation.autoPublish !== false;
@@ -100,29 +110,61 @@ export async function saveArticleForTopic(topic, art, site, { now = new Date(), 
           items: art.infographic.items.slice(0, 12).map((it) => ({ label: String(it?.label ?? '').slice(0, 60), value: Number(it?.value) })),
         }
       : null;
+
+  const draft = {
+    slug,
+    title: art.title.slice(0, 160),
+    excerpt: art.excerpt.slice(0, 400),
+    body: art.body_markdown,
+    category: art.category,
+    tags: (art.tags || []).slice(0, 8).map((t) => String(t).slice(0, 40)),
+    seo: {
+      title: art.seo_title.slice(0, 70),
+      description: art.seo_description.slice(0, 170),
+      focusKeyword: String(art.focus_keyword || '').slice(0, 60),
+    },
+    faq,
+    infographic,
+    sources,
+    cover: { alt: art.cover_alt || art.title },
+    status: 'published',
+  };
+  // Enlaces internos a artículos relacionados (mejora la navegación y el SEO).
+  draft.body = withRelatedLinks(draft, allPosts);
+
+  const { score, checks } = scoreArticle(draft, { siteUrl: site.url });
+  const minScore = minSeoScoreOf(site);
+  let lowScore = false;
+  if (minScore > 0 && score < minScore) {
+    const tips = checks.filter((c) => !c.ok).map((c) => `- ${c.tip} (+${c.max - c.points})`).join('\n');
+    if (onLowScore === 'throw') throw new Error(`Nota SEO ${score}/100, por debajo del mínimo ${minScore}. Mejora:\n${tips}`);
+    if (onLowScore === 'draft') {
+      lowScore = true;
+      log.warn(`Nota SEO ${score}/100 (< ${minScore}): "${draft.title}" se guarda como borrador para revisarlo.\n${tips}`);
+    }
+  }
+
+  const cover = await createCover(
+    { slug, title: art.title, categorySlug: art.category, imagePrompt: art.image_prompt || '', alt: art.cover_alt || art.title, tags: art.tags || [], motif: typeof art.cover_motif === 'string' ? art.cover_motif : '' },
+    site,
+  );
+  let status = publishNow ? 'published' : autoPublish ? 'scheduled' : 'draft';
+  if (lowScore) status = 'draft';
   const post = await savePost(
     {
-      slug,
-      title: art.title.slice(0, 160),
-      excerpt: art.excerpt.slice(0, 400),
-      body: art.body_markdown,
-      // publishNow: publicación inmediata (p. ej. para la tanda inicial que rellena el blog).
-      status: publishNow ? 'published' : autoPublish ? 'scheduled' : 'draft',
-      publishAt: publishNow ? null : autoPublish ? publishAt.toISOString() : null,
-      publishedAt: publishNow ? now.toISOString() : null,
-      category: art.category,
-      tags: (art.tags || []).slice(0, 8).map((t) => String(t).slice(0, 40)),
+      ...draft,
       cover,
-      seo: { title: art.seo_title.slice(0, 70), description: art.seo_description.slice(0, 170) },
-      faq,
-      infographic,
-      sources,
+      // publishNow: publicación inmediata (p. ej. para la tanda inicial que rellena el blog).
+      status,
+      publishAt: status === 'scheduled' ? publishAt.toISOString() : null,
+      publishedAt: status === 'published' ? now.toISOString() : null,
       origin: 'auto',
       sourceItemIds: topic.items.map((i) => i.id).filter(Boolean),
       socialText: art.social && typeof art.social === 'object' ? art.social : {},
     },
     site,
   );
+  log.info(`Nota SEO de "${post.slug}": ${score}/100`);
   return post;
 }
 
@@ -225,7 +267,7 @@ export async function generate(options = {}) {
         log.info(`Redactando con la API: "${topic.title}" (${topic.distinctSources} fuentes)`);
         const research = await researchTopic(topic, site);
         const art = await writeArticle(topic, site, research);
-        const post = await saveArticleForTopic(topic, art, site, { now, takenSlots });
+        const post = await saveArticleForTopic(topic, art, site, { now, takenSlots, onLowScore: 'draft' });
         takenSlots.push(post.publishAt);
         generated.push(post);
         covered.topics.push({ title: topic.title, key: topic.key, at: now.toISOString(), slug: post.slug });
@@ -270,7 +312,7 @@ export async function importArticle({ briefFile, articleFile, now = new Date(), 
   const site = await getSiteConfig();
   const posts = await listPosts();
   const takenSlots = posts.filter((p) => p.status === 'scheduled' && p.publishAt).map((p) => p.publishAt);
-  const post = await saveArticleForTopic(brief.topic, art, site, { now, takenSlots, publishNow });
+  const post = await saveArticleForTopic(brief.topic, art, site, { now, takenSlots, publishNow, onLowScore: 'throw' });
 
   const covered = await readJson(COVERED_FILE, { topics: [] });
   covered.topics.push({ title: brief.topic.title, key: brief.topic.key, at: now.toISOString(), slug: post.slug });

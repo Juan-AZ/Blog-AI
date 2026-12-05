@@ -35,7 +35,10 @@ const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 export function adminConfig(env = process.env) {
   const port = Number(env.ADMIN_PORT || 4321);
   const host = env.ADMIN_HOST || '127.0.0.1';
-  const publicUrl = (env.ADMIN_PUBLIC_URL || `http://localhost:${port}`).replace(/\/+$/, '');
+  // En GitHub Codespaces el panel se abre por el puerto reenviado (HTTPS y solo para tu cuenta de GitHub).
+  const codespaceUrl =
+    env.CODESPACE_NAME && env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN ? `https://${env.CODESPACE_NAME}-${port}.${env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}` : '';
+  const publicUrl = (env.ADMIN_PUBLIC_URL || codespaceUrl || `http://localhost:${port}`).replace(/\/+$/, '');
   const pub = new URL(publicUrl);
   const secure = pub.protocol === 'https:';
   const allowedHosts = new Set(
@@ -212,7 +215,7 @@ export function formToPost(f, existing, site) {
     tags: f.tags || '',
     author: f.author,
     cover: f.coverSrc ? { src: f.coverSrc, alt: f.coverAlt || title, caption: f.coverCaption || '', credit: f.coverCredit || '' } : null,
-    seo: { title: f.seoTitle || '', description: f.seoDescription || '', noindex: f.noindex === '1' },
+    seo: { title: f.seoTitle || '', description: f.seoDescription || '', noindex: f.noindex === '1', focusKeyword: f.focusKeyword || '' },
     sources,
     faq,
     infographic: infoItems.length >= 2 ? { title: f.infographicTitle || '', unit: f.infographicUnit || '', source: f.infographicSource || '', items: infoItems } : null,

@@ -126,7 +126,21 @@ Todo arranca sin coste y sin claves:
 
 Cada vez que el pipeline o el panel cambian contenido, se guarda un commit en `main` y la web se vuelve a desplegar.
 
+## Nota SEO de cada artículo
+
+Cada artículo recibe una **nota SEO de 0 a 100** (`src/lib/seo-score.js`), basada en las recomendaciones actuales de Google y en las comprobaciones habituales de SEO en la página:
+- Título SEO y meta descripción de la longitud adecuada.
+- Palabra clave principal en el título, el primer párrafo, un subtítulo y la URL.
+- Extensión, estructura con subtítulos, frases y párrafos cortos.
+- Enlaces a las fuentes y a otros artículos del blog.
+- Portada con texto alternativo, preguntas frecuentes, URL corta y entradilla.
+
+La nota y los consejos para subirla aparecen en el panel. La generación automática añade enlaces internos y no publica nada por debajo de `generation.minSeoScore` (85): la sesión de Claude lo corrige y, con la API, se queda en borrador. `node src/cli.js seo` muestra todas las notas y `--fix` añade enlaces internos a los publicados.
+
 ## Panel de administración
+
+**Sin instalar nada:** ábrelo en GitHub Codespaces siguiendo [docs/panel-en-codespaces.md](docs/panel-en-codespaces.md).
+
 
 ```bash
 npm run admin:setup   # crea usuario, contraseña y segundo factor (TOTP) — una sola vez

@@ -3,7 +3,7 @@
   "slug": "bienvenidos-a-blog-ai",
   "title": "Bienvenidos a Blog AI: así cubriremos la actualidad de la IA y el coche eléctrico",
   "excerpt": "Presentamos Blog AI, un medio en español sobre inteligencia artificial, tecnología avanzada y movilidad eléctrica, con noticias diarias elaboradas por nuestra redacción.",
-  "body": "Arrancamos **Blog AI**, un proyecto dedicado a contar cada día lo más importante de la inteligencia artificial, la tecnología avanzada y los coches eléctricos.\n\n## Qué vas a encontrar\n\n- Noticias diarias explicadas con contexto.\n- Análisis de lanzamientos de modelos de IA, chips y baterías.\n- Comparativas y datos sobre movilidad eléctrica.\n\n[[infografia]]\n\n## Cómo trabajamos\n\nRevisamos cada mañana decenas de fuentes y por la tarde publicamos artículos propios. Siempre enlazamos a las fuentes.\n\n## Síguenos\n\nPronto estaremos en X, Instagram, TikTok y YouTube.",
+  "body": "Arrancamos **Blog AI**, un proyecto dedicado a contar cada día lo más importante de la inteligencia artificial, la tecnología avanzada y los coches eléctricos.\n\n## Qué vas a encontrar\n\n- Noticias diarias explicadas con contexto.\n- Análisis de lanzamientos de modelos de IA, chips y baterías.\n- Comparativas y datos sobre movilidad eléctrica.\n\n[[infografia]]\n\n## Cómo trabajamos en Blog AI\n\nRevisamos cada mañana decenas de fuentes y por la tarde publicamos artículos propios. Siempre enlazamos a las fuentes.\n\n## Síguenos\n\nPronto estaremos en X, Instagram, TikTok y YouTube.\n\n**Te puede interesar:** [OpenAI quemará unos 45.000 millones en 2026 mientras sus ingresos se estancan en torno a 50.000 millones anuales](/openai-gasto-45000-millones-ingresos-2026/) · [Cuanto más usa un país la inteligencia artificial, más le preocupa: lo que revela un nuevo gráfico](/grafico-uso-miedo-inteligencia-artificial-paises/) · [Multiverse Computing presenta Ash, un modelo para robots que cabe en una Raspberry Pi](/multiverse-computing-ash-modelo-robots/)",
   "status": "published",
   "category": "inteligencia-artificial",
   "tags": [
@@ -19,12 +19,22 @@
     "motif": "brain"
   },
   "seo": {
-    "title": "Bienvenidos a Blog AI",
+    "title": "Bienvenidos a Blog AI: IA, tecnología y coches eléctricos",
     "description": "Presentamos Blog AI: noticias diarias en español sobre inteligencia artificial, tecnología avanzada y coches eléctricos.",
-    "noindex": false
+    "noindex": false,
+    "focusKeyword": "Blog AI"
   },
   "sources": [],
-  "faq": [],
+  "faq": [
+    {
+      "q": "¿De qué temas habla Blog AI?",
+      "a": "De inteligencia artificial, tecnología avanzada y coches eléctricos, con noticias y análisis en español."
+    },
+    {
+      "q": "¿Cómo se elaboran los artículos?",
+      "a": "Partimos de fuentes contrastadas, redactamos cada artículo desde cero y enlazamos siempre las fuentes originales."
+    }
+  ],
   "infographic": {
     "title": "Temas que cubriremos (peso editorial)",
     "unit": "%",
@@ -49,7 +59,7 @@
   "socialText": {},
   "social": {},
   "createdAt": "2026-12-05T07:42:54.366Z",
-  "updatedAt": "2026-12-05T07:42:54.366Z",
+  "updatedAt": "2026-12-05T11:26:19.417Z",
   "publishAt": null,
   "publishedAt": "2026-12-05T07:00:00.000Z"
 }
