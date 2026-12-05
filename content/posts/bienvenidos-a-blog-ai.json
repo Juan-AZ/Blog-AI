@@ -1,33 +1,33 @@
 {
   "id": "e897787e-ead1-4c9a-b8d4-0bfdaef0e4cc",
   "slug": "bienvenidos-a-blog-ai",
-  "title": "Bienvenidos a Blog AI: así cubriremos la actualidad de la IA y el coche eléctrico",
-  "excerpt": "Presentamos Blog AI, un medio en español sobre inteligencia artificial, tecnología avanzada y movilidad eléctrica, con noticias diarias elaboradas por nuestra redacción.",
-  "body": "Arrancamos **Blog AI**, un proyecto dedicado a contar cada día lo más importante de la inteligencia artificial, la tecnología avanzada y los coches eléctricos.\n\n## Qué vas a encontrar\n\n- Noticias diarias explicadas con contexto.\n- Análisis de lanzamientos de modelos de IA, chips y baterías.\n- Comparativas y datos sobre movilidad eléctrica.\n\n[[infografia]]\n\n## Cómo trabajamos en Blog AI\n\nRevisamos cada mañana decenas de fuentes y por la tarde publicamos artículos propios. Siempre enlazamos a las fuentes.\n\n## Síguenos\n\nPronto estaremos en X, Instagram, TikTok y YouTube.\n\n**Te puede interesar:** [OpenAI quemará unos 45.000 millones en 2026 mientras sus ingresos se estancan en torno a 50.000 millones anuales](/openai-gasto-45000-millones-ingresos-2026/) · [Cuanto más usa un país la inteligencia artificial, más le preocupa: lo que revela un nuevo gráfico](/grafico-uso-miedo-inteligencia-artificial-paises/) · [Multiverse Computing presenta Ash, un modelo para robots que cabe en una Raspberry Pi](/multiverse-computing-ash-modelo-robots/)",
+  "title": "Bienvenidos a GoTrends: así cubriremos la actualidad de la IA y el coche eléctrico",
+  "excerpt": "Presentamos GoTrends, un medio en español sobre inteligencia artificial, tecnología avanzada y movilidad eléctrica, con noticias diarias elaboradas por nuestra redacción.",
+  "body": "Arrancamos **GoTrends**, un proyecto dedicado a contar cada día lo más importante de la inteligencia artificial, la tecnología avanzada y los coches eléctricos.\n\n## Qué vas a encontrar\n\n- Noticias diarias explicadas con contexto.\n- Análisis de lanzamientos de modelos de IA, chips y baterías.\n- Comparativas y datos sobre movilidad eléctrica.\n\n[[infografia]]\n\n## Cómo trabajamos en GoTrends\n\nRevisamos cada mañana decenas de fuentes y por la tarde publicamos artículos propios. Siempre enlazamos a las fuentes.\n\n## Síguenos\n\nPronto estaremos en X, Instagram, TikTok y YouTube.\n\n**Te puede interesar:** [OpenAI quemará unos 45.000 millones en 2026 mientras sus ingresos se estancan en torno a 50.000 millones anuales](/openai-gasto-45000-millones-ingresos-2026/) · [Cuanto más usa un país la inteligencia artificial, más le preocupa: lo que revela un nuevo gráfico](/grafico-uso-miedo-inteligencia-artificial-paises/) · [Multiverse Computing presenta Ash, un modelo para robots que cabe en una Raspberry Pi](/multiverse-computing-ash-modelo-robots/)",
   "status": "published",
   "category": "inteligencia-artificial",
   "tags": [
-    "Blog AI",
+    "GoTrends",
     "Inteligencia artificial"
   ],
   "author": "redaccion",
   "cover": {
     "src": "covers/2026/12/bienvenidos-a-blog-ai.jpg",
-    "alt": "Bienvenidos a Blog AI: así cubriremos la actualidad de la IA y el coche eléctrico",
+    "alt": "Bienvenidos a GoTrends: así cubriremos la actualidad de la IA y el coche eléctrico",
     "caption": "",
     "credit": "",
     "motif": "brain"
   },
   "seo": {
-    "title": "Bienvenidos a Blog AI: IA, tecnología y coches eléctricos",
-    "description": "Presentamos Blog AI: noticias diarias en español sobre inteligencia artificial, tecnología avanzada y coches eléctricos.",
+    "title": "Bienvenidos a GoTrends: IA, tecnología y coches eléctricos",
+    "description": "Presentamos GoTrends: noticias diarias en español sobre inteligencia artificial, tecnología avanzada y coches eléctricos.",
     "noindex": false,
-    "focusKeyword": "Blog AI"
+    "focusKeyword": "GoTrends"
   },
   "sources": [],
   "faq": [
     {
-      "q": "¿De qué temas habla Blog AI?",
+      "q": "¿De qué temas habla GoTrends?",
       "a": "De inteligencia artificial, tecnología avanzada y coches eléctricos, con noticias y análisis en español."
     },
     {
@@ -38,7 +38,7 @@
   "infographic": {
     "title": "Temas que cubriremos (peso editorial)",
     "unit": "%",
-    "source": "Blog AI",
+    "source": "GoTrends",
     "items": [
       {
         "label": "Inteligencia artificial",

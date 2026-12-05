@@ -20,7 +20,7 @@ export async function syncContent(message = 'Contenido: actualización desde el 
   const status = await git(['status', '--porcelain', '--', 'content', 'data']);
   let committed = false;
   if (status) {
-    await git(['-c', 'user.name=Blog AI Panel', '-c', 'user.email=panel@localhost', 'commit', '-m', message, '--', 'content', 'data']);
+    await git(['-c', 'user.name=GoTrends Panel', '-c', 'user.email=panel@localhost', 'commit', '-m', message, '--', 'content', 'data']);
     committed = true;
   }
   await git(['pull', '--rebase', '--autostash', 'origin', branch]);

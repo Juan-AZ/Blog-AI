@@ -1,4 +1,4 @@
-# Blog AI
+# GoTrends
 
 Blog de noticias en español sobre **inteligencia artificial, tecnología avanzada y coches eléctricos**. Funciona de forma autónoma: recoge noticias, redacta artículos originales con IA, genera las portadas, publica y lo comparte en redes. También tiene un panel privado para escribir y editar a mano.
 

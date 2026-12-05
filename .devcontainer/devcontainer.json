@@ -1,10 +1,10 @@
 {
-  "name": "Blog AI · panel de administración",
+  "name": "GoTrends · panel de administración",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "postCreateCommand": "npm ci",
   "forwardPorts": [4321],
   "portsAttributes": {
-    "4321": { "label": "Panel de Blog AI", "onAutoForward": "openBrowser", "visibility": "private" }
+    "4321": { "label": "Panel de GoTrends", "onAutoForward": "openBrowser", "visibility": "private" }
   },
   "customizations": {
     "codespaces": { "openFiles": ["docs/panel-en-codespaces.md"] }
