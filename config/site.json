@@ -77,5 +77,7 @@
     "_comment": "La clave de IndexNow es pública por diseño (se publica como fichero en la web); por eso puede ir aquí.",
     "enabled": true,
     "key": "8df8da53bc6d5ba2dedd1cd3bc4925b0"
-  }
+  },
+  "googleSiteVerification": "S3gQQZlGZfi7YTg-PdppQj0GVkLESq3ehwIVqMwlp1o",
+  "searchConsole": { "property": "https://juan-az.github.io/Blog-AI/" }
 }
