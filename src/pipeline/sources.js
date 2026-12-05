@@ -26,7 +26,7 @@ export function parseSourcesYaml(text) {
     min_interval_minutes: 60,
     timeout_seconds: 20,
     max_items_per_feed: 30,
-    user_agent: 'BlogAI-NewsBot/1.0',
+    user_agent: 'GoTrends-NewsBot/1.0',
     ...(doc.defaults || {}),
   };
   const schedule = {

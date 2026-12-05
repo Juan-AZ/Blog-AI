@@ -89,7 +89,7 @@ const COMMANDS = {
       let current = post;
       if (flags.fix && post.status === 'published') {
         const body = withRelatedLinks(post, posts);
-        if (body !== post.body) current = await savePost({ ...post, body }, site, { previousSlug: post.slug });
+        if (body !== post.body) current = await savePost({ ...post, body }, site, { previousSlug: post.slug, keepUpdatedAt: true });
       }
       const { score, checks } = scoreArticle(current, { siteUrl: site.url });
       total += score;

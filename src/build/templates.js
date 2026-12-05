@@ -22,6 +22,36 @@ function navLinks(ctx, currentPath) {
   return html`<ul>${items.map((i) => html`<li><a href="${i.url}"${raw(currentPath === i.url ? ' aria-current="page"' : '')}>${i.name}</a></li>`)}</ul>`;
 }
 
+/** Idiomas configurados en site.languages (sin claves internas como _comment). */
+export function siteLanguages(site) {
+  const langs = site && site.languages && typeof site.languages === 'object' ? site.languages : {};
+  const codes = Object.keys(langs).filter((k) => /^[a-z]{2}(-[A-Z]{2})?$/.test(k));
+  return codes.length ? codes : [site?.language || 'es'];
+}
+
+/**
+ * Enlaces hreflang. Cada página indica sus versiones en otros idiomas con p.alternates
+ * ({ en: '/en/ruta/' }); sin traducciones, se declara solo su propio idioma y x-default.
+ */
+export function hreflangLinks(site, p, canonical) {
+  try {
+    const own = p.lang || site.language || 'es';
+    const known = new Set(siteLanguages(site));
+    const links = [html`<link rel="alternate" hreflang="${own}" href="${canonical}">`];
+    const alternates = p.alternates && typeof p.alternates === 'object' ? p.alternates : {};
+    for (const [code, altPath] of Object.entries(alternates)) {
+      if (code === own || !known.has(code) || typeof altPath !== 'string') continue;
+      links.push(html`<link rel="alternate" hreflang="${code}" href="${absoluteUrl(site, altPath)}">`);
+    }
+    const defaultLang = site.language || 'es';
+    const defaultHref = own === defaultLang ? canonical : typeof alternates[defaultLang] === 'string' ? absoluteUrl(site, alternates[defaultLang]) : canonical;
+    links.push(html`<link rel="alternate" hreflang="x-default" href="${defaultHref}">`);
+    return links.map((l, i) => (i ? [raw('\n'), l] : l));
+  } catch {
+    return [];
+  }
+}
+
 /**
  * Página completa.
  * @param {object} ctx contexto de build (site, css, csp...)
@@ -36,7 +66,7 @@ export function layout(ctx, p) {
   const twitterHandle = site.social?.twitter ? String(site.social.twitter).replace(/^https?:\/\/(x|twitter)\.com\//, '@').replace(/^([^@])/, '@$1') : '';
 
   return `<!doctype html>
-${html`<html lang="${site.language || 'es'}">
+${html`<html lang="${p.lang || site.language || 'es'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,6 +74,7 @@ ${html`<html lang="${site.language || 'es'}">
 <meta name="description" content="${truncate(p.description || site.description, 165)}">
 <meta name="robots" content="${robots}">
 <link rel="canonical" href="${canonical}">
+${hreflangLinks(site, p, canonical)}
 ${p.prev ? html`<link rel="prev" href="${absoluteUrl(site, p.prev)}">` : ''}
 ${p.next ? html`<link rel="next" href="${absoluteUrl(site, p.next)}">` : ''}
 <meta http-equiv="Content-Security-Policy" content="${ctx.cspMeta}">

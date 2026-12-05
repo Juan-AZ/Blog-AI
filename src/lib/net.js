@@ -9,7 +9,7 @@ import dns from 'node:dns';
 import net from 'node:net';
 import zlib from 'node:zlib';
 
-const USER_AGENT = 'BlogAI-NewsBot/1.0 (lector de feeds RSS)';
+const USER_AGENT = 'GoTrends-NewsBot/1.0 (lector de feeds RSS)';
 
 const blockList4 = new net.BlockList();
 const blockList6 = new net.BlockList();

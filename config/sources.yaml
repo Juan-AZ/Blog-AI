@@ -1,5 +1,5 @@
 # config/sources.yaml
-# Fuentes de información para el buscador/generador de noticias de Blog AI.
+# Fuentes de información para el buscador/generador de noticias de GoTrends.
 # Verificado el 2026-12-05: cada feed respondió con contenido reciente
 # (ver docs/investigacion-fuentes-y-youtube.md para el detalle y las condiciones).
 #
@@ -25,7 +25,7 @@ defaults:
   min_interval_minutes: 60
   timeout_seconds: 20
   max_items_per_feed: 30
-  user_agent: "BlogAI-NewsBot/1.0 (+https://TU-DOMINIO/bot)"
+  user_agent: "GoTrends-NewsBot/1.0 (+https://TU-DOMINIO/bot)"
 
 categories:
   - id: inteligencia-artificial
