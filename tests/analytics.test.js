@@ -213,3 +213,58 @@ test('el script de medición no usa cookies ni APIs peligrosas', () => {
   assert.doesNotMatch(js, /document\.cookie|innerHTML|eval\(/);
   assert.match(js, /goatcounter\\\.com\\\/count/);
 });
+
+import { buildGa4, last24Hours } from '../src/analytics/report.js';
+import { cookieBanner } from '../src/build/templates.js';
+
+test('métricas estilo GA4: usuarios, sesiones, interacción, embudo y fuente/medio', () => {
+  const raw = {
+    events: [
+      { path: 'sesion/nuevo/x/social/articulo-a1', count: 6, daily: { '2026-12-19': 6 } },
+      { path: 'sesion/recurrente/direct/none/home', count: 4, daily: { '2026-12-19': 4 } },
+      { path: 'sesion-activa/x/social', count: 3 },
+      { path: 'sesion-activa/direct/none', count: 4 },
+      { path: 'sesion-paso/2', count: 5 },
+      { path: 'sesion-paso/3', count: 2 },
+      { path: 'usuario-dia/nuevo', count: 6, daily: { '2026-12-19': 6 } },
+      { path: 'usuario-dia/recurrente', count: 3, daily: { '2026-12-19': 3 } },
+      { path: 'usuario-mes/nuevo', count: 6, daily: { '2026-12-10': 6 } },
+      { path: 'usuario-mes/recurrente', count: 2, daily: { '2026-11-28': 1, '2026-12-01': 1 } },
+      { path: 'consentimiento/acepta', count: 7 },
+      { path: 'consentimiento/rechaza', count: 3 },
+    ],
+  };
+  const ev = parseEvents([{ path: 'lectura/a1/s100/t120', count: 2 }, { path: 'compartir/x/a1', count: 1 }]);
+  const g = buildGa4(raw, { today: '2026-12-20', days: 30, ev });
+  assert.equal(g.sessions, 10);
+  assert.equal(g.engagementRate, 70);
+  assert.equal(g.newSessionsPct, 60);
+  assert.equal(g.monthUsers, 7);
+  assert.equal(g.monthNew, 6);
+  assert.equal(g.pagesPerSession, 1.7);
+  assert.equal(g.avgEngagementSeconds, 80);
+  assert.equal(g.consent.acceptRate, 70);
+  assert.deepEqual(g.funnel.map((f) => f.count), [10, 7, 2, 5, 1]);
+  assert.equal(g.sourceMedium[0].key, 'x / social');
+  assert.equal(g.sourceMedium[0].engagementRate, 50);
+  assert.equal(g.landingPages[0].page, 'articulo-a1');
+  assert.equal(g.daily.find((d) => d.day === '2026-12-19').users, 9);
+  assert.equal(buildGa4({ events: [] }, { today: '2026-12-20' }).hasData, false);
+});
+
+test('últimas 24 horas en hora de Madrid, cruzando la medianoche', () => {
+  const pages = [{ hourlyByDay: { '2026-12-19': Array.from({ length: 24 }, (_, i) => i), '2026-12-20': Array.from({ length: 24 }, () => 100) } }];
+  const h = last24Hours(pages, new Date('2026-12-20T01:30:00Z'), 'Europe/Madrid'); // 02:30 en Madrid
+  assert.equal(h.length, 24);
+  assert.deepEqual(h[h.length - 1], { day: '2026-12-20', hour: 2, views: 100 });
+  assert.deepEqual(h[0], { day: '2026-12-19', hour: 3, views: 3 });
+});
+
+test('aviso de cookies: rechazar y aceptar con el mismo peso y estadísticas desmarcadas', () => {
+  const b = String(cookieBanner());
+  assert.match(b, /data-consent="reject"/);
+  assert.match(b, /data-consent="accept"/);
+  assert.equal((b.match(/class="cookie-btn" data-consent="(reject|accept|settings)"/g) || []).length, 3);
+  assert.doesNotMatch(b, /id="cookie-stats" checked/);
+  assert.match(b, /hidden/);
+});

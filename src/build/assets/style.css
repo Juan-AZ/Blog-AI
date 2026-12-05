@@ -258,3 +258,17 @@ a.pill:hover{background:var(--accent);color:var(--accent-fg)}
 
 /* Aviso de categoría (p. ej. «no es asesoramiento financiero» en Finanzas e inversión). */
 .disclaimer{color:var(--fg);background:var(--soft);border:1px solid var(--line);border-left:4px solid #b45309;border-radius:12px;padding:.85rem 1rem}
+/* Aviso de cookies: Rechazar, Configurar y Aceptar con el mismo peso visual (Guía AEPD) */
+.cookie-banner{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(680px,calc(100% - 24px));background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:16px 18px;font-size:.92rem}
+.cookie-banner[hidden]{display:none}
+.cookie-banner p{margin:.2rem 0 .6rem}
+.cookie-title{font-weight:800;font-size:1rem}
+.cookie-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cookie-btn{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--accent);background:var(--card);color:var(--fg);border-radius:999px;padding:.55rem .8rem}
+.cookie-btn:hover,.cookie-btn:focus-visible{background:var(--soft)}
+.cookie-prefs{border-top:1px solid var(--line);padding-top:.6rem;margin-bottom:.6rem}
+.cookie-prefs[hidden]{display:none}
+.cookie-opt{display:flex;gap:.6rem;align-items:flex-start;margin:.4rem 0}
+.cookie-opt input{appearance:auto;-webkit-appearance:checkbox;flex:none;margin-top:.25rem;width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+@media (max-width:520px){.cookie-actions{grid-template-columns:1fr}.cookie-banner{bottom:76px}}
+

@@ -6,15 +6,16 @@
 import { getSiteConfig } from '../lib/config.js';
 import { listPosts } from '../lib/posts.js';
 import { createLogger } from '../lib/log.js';
-import { analyticsSettings, readDecisions, saveAnalytics } from './state.js';
+import { analyticsSettings, readDecisions, readReport, saveAnalytics } from './state.js';
 import { createClient, fetchRaw } from './goatcounter.js';
 import { buildReport, decideExperiments } from './report.js';
 import { collectSocialMetrics } from './social-metrics.js';
 import { journal, readJournal } from '../lib/journal.js';
+import { localDateKey } from '../lib/time.js';
 
 const log = createLogger('analytics');
 
-export async function runAnalytics({ now = new Date(), dryRun = false } = {}) {
+export async function runAnalytics({ now = new Date(), dryRun = false, force = false } = {}) {
   const site = await getSiteConfig();
   const settings = analyticsSettings(site);
   const posts = await listPosts();
@@ -38,7 +39,9 @@ export async function runAnalytics({ now = new Date(), dryRun = false } = {}) {
   const report = buildReport(raw, posts, site, { now, socialMetrics, configured: settings.enabled && Boolean(token) });
   if (settings.enabled) report.dashboard = settings.dashboard;
   const previous = await readDecisions();
-  const decisions = raw ? decideExperiments(report, previous, site, { now, posts }) : previous;
+  // El informe se actualiza cada hora (casi en tiempo real); los experimentos se deciden una vez al día.
+  const decideToday = Boolean(raw) && (force || !previous.updatedAt || localDateKey(new Date(previous.updatedAt), site.timezone) !== localDateKey(now, site.timezone));
+  const decisions = decideToday ? decideExperiments(report, previous, site, { now, posts }) : previous;
   report.experiments = {
     publishSlots: decisions.publishSlots,
     publishSlotsReason: decisions.publishSlotsReason,
@@ -53,11 +56,14 @@ export async function runAnalytics({ now = new Date(), dryRun = false } = {}) {
     console.log(JSON.stringify({ totals: report.totals, channels: report.channels, experiments: report.experiments }, null, 2));
     return { report, decisions };
   }
-  await saveAnalytics({ report, decisions: raw ? decisions : null });
+  // Sin datos nuevos no se reescribe un informe vacío cada hora (evita commits y despliegues inútiles).
+  const existing = raw ? null : await readReport();
+  const keepOld = !raw && existing && existing.configured === report.configured;
+  await saveAnalytics({ report: keepOld ? null : report, decisions: decideToday ? decisions : null });
   // Diario: cada cambio automático con su motivo, y un resumen del análisis del día.
-  const changes = raw ? decisions.history.filter((h) => h.at === now.toISOString()) : [];
+  const changes = decideToday ? decisions.history.filter((h) => h.at === now.toISOString()) : [];
   const entries = changes.map((h) => ({ type: 'experimento', title: h.change, reason: h.reason, details: h.details }));
-  if (raw) {
+  if (decideToday) {
     const t = report.totals;
     const topChannel = (report.channels || [])[0];
     const topArticle = (report.articles || []).find((a) => a.views > 0);

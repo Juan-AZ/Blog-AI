@@ -59,3 +59,19 @@ recogida (cuántas noticias y temas, y los siguientes en la lista), tema elegido
 puesto, sección y su peso), tema descartado (y por qué), artículo redactado (hora programada y por qué
 esa franja, titular A/B), actualización, publicación, redes y cada cambio automático con los datos que lo
 justifican. El redactor añade `editorial_note` (por qué importa la noticia). Se guardan 90 días.
+
+## Consentimiento de cookies y métricas estilo GA4
+
+- `src/build/assets/consent.js` + `cookieBanner()` (templates.js): aviso con **Rechazar**, **Configurar** y
+  **Aceptar** con el mismo peso (Guía de cookies de la AEPD), categorías «Necesarias» (siempre) y
+  «Estadísticas» (desmarcada por defecto), elección guardada 13 meses en `gt-consent` y enlace
+  «Configurar cookies» en el pie para cambiarla. Solo aparece si la medición está activada.
+- Sin consentimiento solo se envía el recuento agregado de páginas, procedencia/UTM y 404, sin guardar ni
+  leer nada en el navegador (`analytics.basicWithoutConsent: false` lo apaga del todo).
+- Con consentimiento, gt.js añade sesiones (`gt-s`, 30 min), usuarios nuevos/recurrentes (`gt-u`), sesiones
+  con interacción (10 s o 2+ páginas), profundidad, fuente/medio, página de entrada, lectura, clics y
+  velocidad. Al retirar el consentimiento se borran `gt-u` y `gt-s`.
+- El panel muestra usuarios activos, usuarios del mes, sesiones, tasa de interacción, páginas por sesión,
+  tiempo de lectura, embudo, fuente/medio, páginas de entrada, tasa de aceptación del aviso y las últimas
+  24 horas. El informe se regenera cada hora; los experimentos se deciden una vez al día
+  (`node src/cli.js analytics --force` fuerza la decisión).

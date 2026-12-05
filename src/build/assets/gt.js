@@ -1,6 +1,16 @@
 // src/build/assets/gt.js
-// Medición propia de GoTrends, ligera (sin cookies, sin almacenar datos personales y sin banner).
-// Envía a GoatCounter las visitas y unos pocos eventos agregados que sirven para decidir qué funciona:
+// Medición propia de GoTrends, ligera y en dos niveles según el consentimiento (consent.js):
+//  - Básica, sin consentimiento: solo el recuento agregado de visitas (página, procedencia y UTM) y los 404,
+//    sin guardar ni leer nada en el navegador. Se puede apagar con analytics.basicWithoutConsent=false.
+//  - Detallada, solo si el visitante acepta «Estadísticas»: sesiones, usuarios nuevos y recurrentes,
+//    interacción, lectura, clics y velocidad (estilo GA4). Guarda gt-u (localStorage) y gt-s (sessionStorage).
+// Eventos que envía a GoatCounter (rutas agregadas, sin identificadores):
+//   sesion/<nuevo|recurrente>/<fuente>/<medio>/<entrada>   inicio de sesión (30 min sin actividad = nueva)
+//   sesion-activa/<fuente>/<medio>        sesión con interacción (10 s visibles o 2+ páginas)
+//   sesion-paso/<n>                       la sesión llega a 2, 3, 5 o 10 páginas
+//   usuario-dia/<nuevo|recurrente>        usuario activo hoy (una vez al día)
+//   usuario-mes/<nuevo|recurrente>        usuario activo este mes (una vez al mes)
+//   consentimiento/<acepta|rechaza>       elección en el aviso de cookies
 //   lectura/<slug>/s<scroll>/t<tiempo>  cuánto se lee cada artículo (un evento por visita, al salir)
 //   compartir/<red>/<slug>              clic en un botón de compartir
 //   red/<origen>/<slug>/<variante>      llegada desde una red social con UTM
@@ -19,6 +29,7 @@
     var endpoint = script.getAttribute('data-gc') || '';
     if (!/^https:\/\/[a-z0-9-]+\.goatcounter\.com\/count$/.test(endpoint)) return;
     var vitalsRate = Math.min(1, Math.max(0, Number(script.getAttribute('data-vitals')) || 0));
+    var basicAllowed = script.getAttribute('data-basic') !== '0';
     // Raíz del sitio (p. ej. "/Blog-AI" en GitHub Pages, "" en un dominio propio): se quita de las rutas
     // para que las estadísticas sigan siendo comparables al pasar a dominio propio.
     var base = new URL('..', script.src).pathname.replace(/\/+$/, '');
@@ -46,6 +57,19 @@
     // Se respeta «Do Not Track» (lo anuncia la política de privacidad).
     var dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1';
     var blocked = dnt || optedOut() || isBot() || location.protocol !== 'https:' || host === 'localhost' || host === '127.0.0.1';
+
+    // ¿Ha aceptado el visitante las estadísticas detalladas? (lo fija consent.js antes de este script)
+    function detailed() {
+      return Boolean(window.gtConsent && window.gtConsent.stats);
+    }
+
+    function store(kind) {
+      try {
+        return kind === 'session' ? window.sessionStorage : window.localStorage;
+      } catch (e) {
+        return null;
+      }
+    }
 
     function clean(s, max) {
       return String(s || '')
@@ -82,14 +106,25 @@
       }
     }
 
-    function event(name) {
+    // Eventos básicos (agregados, sin almacenamiento) y detallados (solo con consentimiento).
+    function basicEvent(name) {
+      if (!basicAllowed && !detailed()) return;
       send({ p: name.slice(0, 200), t: document.title.slice(0, 120), e: 'true' });
     }
 
+    function event(name) {
+      if (!detailed()) return;
+      send({ p: name.slice(0, 200), t: document.title.slice(0, 120), e: 'true' });
+    }
+
+    var pageviewSent = false;
+
     function pageview() {
-      if (pageType === 'panel') return;
+      if (pageType === 'panel' || pageviewSent) return;
+      if (!basicAllowed && !detailed()) return;
+      pageviewSent = true;
       if (pageType === '404') {
-        event('404' + localPath().slice(0, 120));
+        basicEvent('404' + localPath().slice(0, 120));
         return;
       }
       var ref = document.referrer || '';
@@ -103,8 +138,102 @@
         t: document.title.slice(0, 120),
         r: ref,
         q: location.search.slice(0, 300),
-        s: [screen.width, screen.height, window.devicePixelRatio || 1].join(','),
+        s: detailed() ? [screen.width, screen.height, window.devicePixelRatio || 1].join(',') : '',
       });
+    }
+
+    // Fuente y medio de la sesión, como en GA4: UTM si hay; si no, según la web de procedencia.
+    function sourceMedium() {
+      try {
+        var params = new URLSearchParams(location.search);
+        var us = clean(params.get('utm_source'), 30);
+        if (us) return { src: us, med: clean(params.get('utm_medium'), 20) || 'referral' };
+        var ref = document.referrer ? new URL(document.referrer) : null;
+        if (!ref || ref.host === location.host) return { src: 'direct', med: 'none' };
+        var h = ref.hostname.replace(/^www\./, '').toLowerCase();
+        var engine = /(^|\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|brave|qwant|startpage|baidu)\./.exec(h);
+        if (engine) return { src: h.indexOf('news.google') === 0 ? 'google-news' : engine[2], med: 'organic' };
+        var NETS = { 't.co': 'x', 'x.com': 'x', 'twitter.com': 'x', 'facebook.com': 'facebook', 'fb.me': 'facebook', 'instagram.com': 'instagram', 'linkedin.com': 'linkedin', 'lnkd.in': 'linkedin', 't.me': 'telegram', 'telegram.org': 'telegram', 'whatsapp.com': 'whatsapp', 'wa.me': 'whatsapp', 'bsky.app': 'bluesky', 'reddit.com': 'reddit', 'youtube.com': 'youtube', 'tiktok.com': 'tiktok', 'threads.net': 'threads' };
+        for (var domain in NETS) {
+          if (h === domain || h.slice(-(domain.length + 1)) === '.' + domain) return { src: NETS[domain], med: 'social' };
+        }
+        if (/chatgpt|openai|perplexity|claude\.ai|gemini|copilot/.test(h)) return { src: clean(h, 30), med: 'ai' };
+        return { src: clean(h, 30), med: 'referral' };
+      } catch (e) {
+        return { src: 'direct', med: 'none' };
+      }
+    }
+
+    function todayKey() {
+      var d = new Date();
+      return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    }
+
+    // Sesiones y usuarios (solo con consentimiento). No se envía ningún identificador: solo recuentos.
+    var session = null;
+
+    function trackSession() {
+      if (!detailed() || pageType === 'panel' || pageType === '404') return;
+      var ss = store('session');
+      var ls = store('local');
+      var now = Date.now();
+      try {
+        session = ss ? JSON.parse(ss.getItem('gt-s') || 'null') : null;
+      } catch (e) {
+        session = null;
+      }
+      var user = null;
+      try {
+        user = ls ? JSON.parse(ls.getItem('gt-u') || 'null') : null;
+      } catch (e) {
+        user = null;
+      }
+      var isNewUser = !user;
+      if (!user) user = { f: todayKey(), d: '', m: '' };
+      var day = todayKey();
+      var month = day.slice(0, day.lastIndexOf('-'));
+      if (user.d !== day) event('usuario-dia/' + (isNewUser ? 'nuevo' : 'recurrente'));
+      if (user.m !== month) event('usuario-mes/' + (isNewUser || user.f.indexOf(month + '-') === 0 ? 'nuevo' : 'recurrente'));
+      user.d = day;
+      user.m = month;
+      if (!session || now - (session.last || 0) > 30 * 60 * 1000) {
+        var sm = sourceMedium();
+        session = { n: 1, src: sm.src, med: sm.med, engaged: false, last: now };
+        var landing = pageType === 'article' ? 'articulo' : pageType;
+        event('sesion/' + (isNewUser ? 'nuevo' : 'recurrente') + '/' + sm.src + '/' + sm.med + '/' + landing + (slug ? '-' + slug.slice(0, 60) : ''));
+      } else {
+        session.n += 1;
+        session.last = now;
+        if (session.n === 2 || session.n === 3 || session.n === 5 || session.n === 10) event('sesion-paso/' + session.n);
+        if (session.n >= 2) markEngaged();
+      }
+      saveState(user);
+    }
+
+    function saveState(user) {
+      try {
+        if (session) store('session').setItem('gt-s', JSON.stringify(session));
+        if (user) store('local').setItem('gt-u', JSON.stringify(user));
+      } catch (e) {
+        // Almacenamiento bloqueado: se mide solo esta página.
+      }
+    }
+
+    function markEngaged() {
+      if (!session || session.engaged || !detailed()) return;
+      session.engaged = true;
+      event('sesion-activa/' + session.src + '/' + session.med);
+      saveState(null);
+    }
+
+    function forgetState() {
+      try {
+        store('local').removeItem('gt-u');
+        store('session').removeItem('gt-s');
+      } catch (e) {
+        // Nada que borrar.
+      }
+      session = null;
     }
 
     // Llegadas con UTM desde redes (publicaciones automáticas y botones de compartir de los lectores).
@@ -115,7 +244,7 @@
         if (!src) return;
         var content = clean(params.get('utm_content'), 20) || '-';
         var medium = clean(params.get('utm_medium'), 20) || '-';
-        event('red/' + src + '/' + (slug || clean(localPath(), 80) || 'portada') + '/' + medium + '-' + content);
+        basicEvent('red/' + src + '/' + (slug || clean(localPath(), 80) || 'portada') + '/' + medium + '-' + content);
       } catch (e) {
         // URL rara: se ignora.
       }
@@ -270,18 +399,34 @@
       });
     }
 
+    function begin() {
+      pageview();
+      utmLanding();
+      trackSession();
+      // GA4 considera «con interacción» una sesión con 10 s visibles.
+      window.setTimeout(function () {
+        if (document.visibilityState === 'visible') markEngaged();
+      }, 10000);
+    }
+
+    // Cambio de consentimiento en esta misma página.
+    document.addEventListener('gt:consent', function (ev) {
+      var stats = Boolean(ev && ev.detail && ev.detail.stats);
+      basicEvent('consentimiento/' + (stats ? 'acepta' : 'rechaza'));
+      if (stats) begin();
+      else forgetState();
+    });
+
     function start() {
       ownerToggle();
       headlines();
       if (document.visibilityState === 'prerender') {
         document.addEventListener('visibilitychange', function once() {
           document.removeEventListener('visibilitychange', once);
-          pageview();
-          utmLanding();
+          begin();
         });
       } else {
-        pageview();
-        utmLanding();
+        begin();
       }
       document.addEventListener('click', onClick, true);
       var form = document.getElementById('search-form');

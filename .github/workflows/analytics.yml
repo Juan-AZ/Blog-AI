@@ -1,13 +1,13 @@
 # .github/workflows/analytics.yml
-# Estadísticas diarias (gratis): lee las visitas de GoatCounter y la interacción en redes, genera el
+# Estadísticas cada hora (casi en tiempo real, gratis): lee las visitas de GoatCounter y la interacción en redes, genera el
 # informe agregado (data/analytics/report.json), decide los experimentos (data/analytics/decisions.json:
-# horas de publicación, titulares A/B y peso de cada sección) y vuelve a publicar la web para que el
-# panel /panel/ muestre los datos nuevos. Ver docs/estadisticas.md.
+# horas de publicación, titulares A/B y peso de cada sección; una vez al día) y vuelve a publicar la web
+# para que el panel /panel/ muestre los datos nuevos. Ver docs/estadisticas.md.
 name: Estadísticas
 
 on:
   schedule:
-    - cron: '23 5 * * *'   # cada día hacia las 6:23-7:23 de Madrid, antes de la recogida de noticias
+    - cron: '38 5-22 * * *'   # cada hora de 6:38/7:38 a 23:38/00:38 de Madrid (la primera decide los experimentos)
   workflow_dispatch:
 
 concurrency:
@@ -43,6 +43,7 @@ jobs:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
         run: node src/cli.js analytics
       - name: Guardar el informe en el repositorio
+        id: save
         run: |
           git config user.name "gotrends-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -50,7 +51,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "Sin cambios que guardar"
           else
-            git commit -m "Estadísticas: informe $(date -u +%Y-%m-%d)"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git commit -m "Estadísticas: informe $(date -u +%Y-%m-%dT%H:%MZ)"
             for i in 1 2 3; do
               git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
               sleep $((i * 10))
@@ -59,19 +61,24 @@ jobs:
       # Un push hecho con GITHUB_TOKEN no lanza otros workflows: se despliega aquí mismo.
       - name: Configurar GitHub Pages
         id: pages
+        if: steps.save.outputs.changed == 'true'
         uses: actions/configure-pages@v5
       - uses: actions/cache@v4
+        if: steps.save.outputs.changed == 'true'
         with:
           path: data/cache
           key: media-${{ hashFiles('content/media/**') }}
           restore-keys: media-
       - name: Generar sitio
+        if: steps.save.outputs.changed == 'true'
         env:
           SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
         run: node src/cli.js build
       - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.changed == 'true'
         with:
           path: dist
       - name: Desplegar en GitHub Pages
         id: deployment
+        if: steps.save.outputs.changed == 'true'
         uses: actions/deploy-pages@v4

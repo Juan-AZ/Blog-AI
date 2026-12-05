@@ -67,6 +67,7 @@
   "analytics": {
     "_comment": "Medición sin cookies con GoatCounter (gratis). 'code' es el subdominio público (code.goatcounter.com); vacío = medición apagada. El informe diario lee los datos con el secreto GOATCOUNTER_TOKEN. Ver docs/estadisticas.md.",
     "goatcounter": { "code": "" },
+    "basicWithoutConsent": true,
     "vitalsSample": 0.25,
     "periodDays": 30
   },
