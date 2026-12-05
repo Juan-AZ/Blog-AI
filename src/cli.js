@@ -5,6 +5,7 @@
 //   node src/cli.js collect --force
 //   node src/cli.js generate --max=2 --dry-run
 //   node src/cli.js generate --max=15 --ignore-limit   (tanda grande, sin límite diario)
+//   node src/cli.js seo [--fix]                  (notas SEO; --fix añade enlaces internos)
 //   node src/cli.js briefs                       (lista los encargos pendientes)
 //   node src/cli.js import-article --brief=data/briefs/x.json --article=/tmp/x.json
 //   node src/cli.js video-script --slug=mi-articulo
@@ -57,6 +58,26 @@ const COMMANDS = {
       articleFile: typeof flags.article === 'string' ? flags.article : undefined,
       publishNow: Boolean(flags['publish-now']),
     });
+  },
+  async seo(flags) {
+    // Informe de notas SEO. Con --fix añade enlaces internos a artículos relacionados.
+    const { listPosts, savePost } = await import('./lib/posts.js');
+    const { scoreArticle, withRelatedLinks } = await import('./lib/seo-score.js');
+    const site = await getSiteConfig();
+    const posts = await listPosts();
+    let total = 0;
+    for (const post of posts) {
+      let current = post;
+      if (flags.fix && post.status === 'published') {
+        const body = withRelatedLinks(post, posts);
+        if (body !== post.body) current = await savePost({ ...post, body }, site, { previousSlug: post.slug });
+      }
+      const { score, checks } = scoreArticle(current, { siteUrl: site.url });
+      total += score;
+      const pending = checks.filter((c) => !c.ok).map((c) => c.id).join(', ');
+      console.log(`${String(score).padStart(3)}  ${current.slug}${pending ? `  (mejorable: ${pending})` : ''}`);
+    }
+    if (posts.length) console.log(`Media: ${Math.round(total / posts.length)}/100 en ${posts.length} artículos`);
   },
   async publish() {
     const { publishDue } = await import('./pipeline/publish.js');

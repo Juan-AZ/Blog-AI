@@ -56,6 +56,7 @@
     "model": "claude-haiku-5-5",
     "effort": "medium",
     "webResearch": false,
+    "minSeoScore": 85,
     "minWords": 600,
     "maxWords": 1000,
     "autoPublish": true

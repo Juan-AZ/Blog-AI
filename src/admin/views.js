@@ -3,6 +3,7 @@
 
 import { html, raw } from '../lib/html.js';
 import { zonedParts, formatDateEs } from '../lib/time.js';
+import { scoreArticle, scoreGrade, focusKeywordOf } from '../lib/seo-score.js';
 
 const STATUS_LABEL = { draft: 'Borrador', scheduled: 'Programado', published: 'Publicado', archived: 'Archivado' };
 
@@ -55,21 +56,30 @@ function fmtDate(iso, tz) {
   return `${formatDateEs(iso, tz)} ${String(p.hour).padStart(2, '0')}:${String(p.minute).padStart(2, '0')}`;
 }
 
+/** Insignia de color con la nota SEO. */
+function seoBadge(score) {
+  return html`<span class="seo-badge ${scoreGrade(score)}" title="Nota SEO de 0 a 100">${String(score)}</span>`;
+}
+
 export function dashboardView({ posts, site, filter, csrf }) {
   const counts = posts.reduce((acc, p) => ({ ...acc, [p.status]: (acc[p.status] || 0) + 1 }), {});
   const shown = filter ? posts.filter((p) => p.status === filter) : posts;
+  const scores = new Map(posts.map((p) => [p.slug, scoreArticle(p, { siteUrl: site.url }).score]));
+  const avg = posts.length ? Math.round([...scores.values()].reduce((a, b) => a + b, 0) / posts.length) : 0;
   return html`<section>
 <div class="row"><h1>Artículos</h1><a class="button primary" href="/posts/new">+ Nuevo artículo</a></div>
 <p class="filters">
 <a href="/"${raw(!filter ? ' aria-current="page"' : '')}>Todos (${String(posts.length)})</a>
 ${Object.entries(STATUS_LABEL).map(([k, v]) => html`<a href="/?estado=${k}"${raw(filter === k ? ' aria-current="page"' : '')}>${v} (${String(counts[k] || 0)})</a>`)}
 </p>
+<p class="seo-summary">Nota SEO media: ${seoBadge(avg)} <span class="muted">Verde 85 o más · Ámbar 65-84 · Rojo menos de 65. Abre un artículo para ver qué mejorar.</span></p>
 <table class="list">
-<thead><tr><th>Título</th><th>Estado</th><th>Categoría</th><th>Fecha</th><th>Origen</th><th>Redes</th><th></th></tr></thead>
+<thead><tr><th>Título</th><th>SEO</th><th>Estado</th><th>Categoría</th><th>Fecha</th><th>Origen</th><th>Redes</th><th></th></tr></thead>
 <tbody>
 ${shown.map(
   (p) => html`<tr>
 <td><a href="/posts/${p.slug}/edit">${p.title}</a><div class="muted">/${p.slug}/</div></td>
+<td>${seoBadge(scores.get(p.slug) ?? 0)}</td>
 <td><span class="status ${p.status}">${STATUS_LABEL[p.status] || p.status}</span></td>
 <td>${site.categories[p.category]?.name || p.category}</td>
 <td>${p.status === 'scheduled' ? fmtDate(p.publishAt, site.timezone) : fmtDate(p.publishedAt || p.updatedAt, site.timezone)}</td>
@@ -92,6 +102,17 @@ function toLocalInput(iso, tz) {
   const p = zonedParts(new Date(iso), tz);
   const pad = (n) => String(n).padStart(2, '0');
   return `${p.year}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}`;
+}
+
+/** Panel con la nota SEO y la lista de comprobaciones de un artículo. */
+function seoPanel(p, site) {
+  const { score, checks } = scoreArticle(p, { siteUrl: site.url });
+  const pending = checks.filter((c) => !c.ok);
+  return html`<fieldset class="seo-panel"><legend>Nota SEO</legend>
+<p class="seo-score">${seoBadge(score)} <span class="muted">de 100 · se recalcula al guardar</span></p>
+${pending.length ? html`<p><strong>Para subir la nota:</strong></p><ul class="seo-checks">${pending.map((c) => html`<li class="todo">${c.tip} <span class="muted">(+${String(c.max - c.points)})</span></li>`)}</ul>` : html`<p class="ok-line">Cumple todas las comprobaciones.</p>`}
+<details><summary>Ver todas las comprobaciones</summary><ul class="seo-checks">${checks.map((c) => html`<li class="${c.ok ? 'done' : 'todo'}">${c.ok ? '✓' : '✗'} ${c.label} <span class="muted">${String(c.points)}/${String(c.max)}</span></li>`)}</ul></details>
+</fieldset>`;
 }
 
 export function editView({ post, site, csrf, isNew, error }) {
@@ -141,7 +162,9 @@ ${p.cover?.src ? html`<img class="cover-preview" src="/media-file/${p.cover.src}
 <label>Pie de foto<input name="coverCaption" value="${p.cover?.caption || ''}" maxlength="300"></label>
 <label>Crédito<input name="coverCredit" value="${p.cover?.credit || ''}" maxlength="120"></label>
 </fieldset>
+${!isNew ? seoPanel(p, site) : ''}
 <fieldset><legend>SEO</legend>
+<label>Palabra clave principal (si se deja vacía, se usa la primera etiqueta)<input name="focusKeyword" value="${p.seo?.focusKeyword || ''}" maxlength="60" placeholder="${focusKeywordOf({ tags: p.tags || [] })}"></label>
 <label>Título SEO<input name="seoTitle" value="${p.seo?.title || ''}" maxlength="70" data-counter="60"></label>
 <label>Meta descripción<textarea name="seoDescription" rows="3" maxlength="170" data-counter="160">${p.seo?.description || ''}</textarea></label>
 <label class="check"><input type="checkbox" name="noindex" value="1"${raw(p.seo?.noindex ? ' checked' : '')}> No indexar (noindex)</label>

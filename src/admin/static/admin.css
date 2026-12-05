@@ -57,3 +57,13 @@ legend{font-weight:800;padding:0 .3rem}
 .content img{max-width:100%;height:auto}
 .content table{border-collapse:collapse}
 .content th,.content td{border:1px solid var(--line);padding:.4rem .6rem}
+.seo-badge{display:inline-block;min-width:2.4rem;text-align:center;padding:.15rem .5rem;border-radius:999px;font-weight:800;font-size:.85rem}
+.seo-badge.good{background:#d1fae5;color:#065f46}
+.seo-badge.ok{background:#fef3c7;color:#92400e}
+.seo-badge.bad{background:#fee2e2;color:#991b1b}
+.seo-panel .seo-score .seo-badge{font-size:1.4rem;padding:.3rem .8rem}
+.seo-checks{margin:.4rem 0 .6rem;padding-left:1.1rem;font-size:.9rem}
+.seo-checks li{margin:.25rem 0}
+.seo-checks li.done{color:#065f46}
+.seo-summary{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.ok-line{color:#065f46;font-weight:600}
