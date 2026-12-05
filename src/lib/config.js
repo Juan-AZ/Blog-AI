@@ -64,7 +64,7 @@ export async function getSiteConfig({ reload = false } = {}) {
   site.url = String(site.url).replace(/\/+$/, '');
   site.timezone = site.timezone || 'Europe/Madrid';
   site.schedule = { collectHours: [8, 12], publishSlots: ['17:00'], maxArticlesPerRun: 2, maxArticlesPerDay: 3, ...(site.schedule || {}) };
-  site.generation = { model: 'claude-haiku-5-5', effort: 'medium', minWords: 600, maxWords: 1000, autoPublish: true, webResearch: false, minSeoScore: 85, ...(site.generation || {}) };
+  site.generation = { model: 'claude-haiku-5-5', effort: 'medium', minWords: 450, maxWords: 900, autoPublish: true, webResearch: false, minSeoScore: 85, ...(site.generation || {}) };
   site.video = { enabled: false, ...(site.video || {}) };
   if (process.env.CLAUDE_MODEL) site.generation.model = process.env.CLAUDE_MODEL;
   site.cover = { provider: 'template', ...(site.cover || {}) };

@@ -35,6 +35,48 @@ export function focusKeywordOf(post) {
   return String(post?.seo?.focusKeyword || (post?.tags || [])[0] || '').trim();
 }
 
+/**
+ * Muletillas y fórmulas típicas de textos generados de forma automática o con relleno.
+ * Google premia el contenido útil escrito para personas («people-first»), no el relleno:
+ * estas expresiones no aportan información y hacen que el texto suene impersonal.
+ */
+export const FILLER_PHRASES = [
+  'en el mundo actual', 'en la era digital', 'en la actualidad,', 'hoy en dia,', 'cabe destacar', 'cabe senalar', 'cabe mencionar',
+  'es importante destacar', 'es importante senalar', 'es importante mencionar', 'es importante tener en cuenta', 'es fundamental',
+  'es crucial', 'juega un papel', 'desempena un papel', 'papel fundamental', 'papel crucial', 'en conclusion', 'en resumen,',
+  'en definitiva', 'sin lugar a dudas', 'sin duda alguna', 'sin precedentes', 'punto de inflexion', 'un antes y un despues',
+  'revolucionar', 'revolucionario', 'revolucionaria', 'transformador', 'fascinante', 'apasionante', 'emocionante',
+  'en este sentido', 'dicho esto', 'vale la pena mencionar', 'vale la pena destacar', 'a medida que avanzamos',
+  'un mundo cada vez mas', 'el futuro es prometedor', 'el futuro parece', 'solo el tiempo dira', 'queda por ver',
+  'adentrarnos', 'sumergete', 'descubre como', 'desbloquear', 'abre la puerta a', 'abre un abanico', 'un sinfin de',
+  'en un giro', 'navegar por', 'panorama actual', 'en el panorama', 'no es solo', 'mas que nunca', 'de vital importancia',
+];
+
+/** Muletillas encontradas en un texto (sin tildes, en minúsculas). */
+export function fillerPhrasesIn(text) {
+  const t = norm(text);
+  const found = [];
+  for (const phrase of FILLER_PHRASES) {
+    let from = 0;
+    for (;;) {
+      const i = t.indexOf(phrase, from);
+      if (i === -1) break;
+      found.push(phrase);
+      from = i + phrase.length;
+    }
+  }
+  return found;
+}
+
+function countOccurrences(text, needle) {
+  const t = norm(text);
+  const k = norm(needle).trim();
+  if (!k) return 0;
+  let n = 0;
+  for (let i = t.indexOf(k); i !== -1; i = t.indexOf(k, i + k.length)) n += 1;
+  return n;
+}
+
 function containsKeyword(text, keyword) {
   const k = norm(keyword).trim();
   if (!k) return false;
@@ -85,16 +127,24 @@ export function scoreArticle(post, options = {}) {
   }
 
   // 4. Extensión: Google no fija un mínimo, pero el contenido completo responde mejor a la búsqueda.
-  add('length', 'Contenido completo (600 palabras o más)', 10, wordCount >= 600 ? 10 : wordCount >= 300 ? 6 : wordCount >= 150 ? 2 : 0, `Amplía el artículo con información útil y verificada (ahora tiene ${wordCount} palabras).`);
+  // Google no fija un mínimo de palabras. Una noticia completa suele rondar 450-900; a partir de ahí no suma
+  // más (alargar por alargar es relleno) y se penaliza pasadas las 1.500.
+  add(
+    'length',
+    'Contenido completo sin relleno (450 a 1.500 palabras)',
+    8,
+    wordCount >= 450 && wordCount <= 1500 ? 8 : wordCount > 1500 && wordCount <= 2000 ? 5 : wordCount > 2000 ? 2 : wordCount >= 300 ? 5 : wordCount >= 150 ? 2 : 0,
+    wordCount > 1500 ? `Recorta: ${wordCount} palabras es demasiado para una noticia; quita lo que no aporte.` : `Amplía el artículo con información útil y verificada (ahora tiene ${wordCount} palabras).`,
+  );
 
   // 5. Estructura con subtítulos.
   const h2 = (body.match(/^##\s/gm) || []).length;
-  add('headings', 'Estructura con 3 o más subtítulos (##)', 8, h2 >= 3 ? 8 : h2 === 2 ? 5 : h2 === 1 ? 2 : 0, `Divide el texto en al menos 3 secciones con ## (ahora hay ${h2}).`);
+  add('headings', 'Estructura con 3 o más subtítulos (##)', 6, h2 >= 3 ? 6 : h2 === 2 ? 4 : h2 === 1 ? 2 : 0, `Divide el texto en al menos 3 secciones con ## (ahora hay ${h2}).`);
 
   // 6. Legibilidad: frases y párrafos cortos.
   const sentences = text.split(/[.!?¿¡]+\s/).map((s) => words(s).length).filter((n) => n > 0);
   const avgSentence = sentences.length ? wordCount / sentences.length : 0;
-  add('sentences', 'Frases cortas (media de 25 palabras o menos)', 8, avgSentence > 0 && avgSentence <= 20 ? 8 : avgSentence <= 25 ? 6 : avgSentence <= 30 ? 3 : 0, `Acorta las frases: la media es de ${avgSentence.toFixed(0)} palabras.`);
+  add('sentences', 'Frases claras (media de 25 palabras o menos)', 6, avgSentence > 0 && avgSentence <= 25 ? 6 : avgSentence <= 30 ? 3 : 0, `Acorta las frases: la media es de ${avgSentence.toFixed(0)} palabras.`);
   const longParagraphs = body.split(/\n\s*\n/).filter((p) => words(plainText(p)).length > 150).length;
   add('paragraphs', 'Párrafos de 150 palabras o menos', 4, longParagraphs === 0 ? 4 : longParagraphs === 1 ? 2 : 0, `Divide los párrafos largos (${longParagraphs} superan las 150 palabras).`);
 
@@ -108,7 +158,7 @@ export function scoreArticle(post, options = {}) {
 
   // 8. Enlaces internos a otros artículos.
   const internal = links.filter((u) => isInternal(u) && !u.startsWith('/media/'));
-  add('internal-links', 'Enlaces a otros artículos del blog', 8, internal.length >= 2 ? 8 : internal.length === 1 ? 5 : 0, 'Enlaza al menos dos artículos relacionados del blog.');
+  add('internal-links', 'Enlaces a otros artículos del blog', 6, internal.length >= 2 ? 6 : internal.length === 1 ? 4 : 0, 'Enlaza al menos dos artículos relacionados del blog.');
 
   // 9. Imagen de portada accesible.
   add('cover-alt', 'Portada con texto alternativo', 6, post.cover?.alt && String(post.cover.alt).trim().length >= 5 ? 6 : 0, 'Añade un texto alternativo descriptivo a la portada.');
@@ -120,11 +170,39 @@ export function scoreArticle(post, options = {}) {
   // 11. URL corta y descriptiva.
   const slug = String(post.slug || '');
   const slugWords = slug.split('-').filter(Boolean).length;
-  add('slug', 'URL corta (7 palabras o menos)', 4, slug && slug.length <= 60 && slugWords <= 7 ? 4 : slug.length <= 80 ? 2 : 0, 'Acorta el slug a 7 palabras como máximo.');
+  add('slug', 'URL corta (7 palabras o menos)', 3, slug && slug.length <= 60 && slugWords <= 7 ? 3 : slug.length <= 80 ? 1 : 0, 'Acorta el slug a 7 palabras como máximo.');
 
   // 12. Entradilla que resume la noticia.
   const el = String(post.excerpt || '').length;
-  add('excerpt', 'Entradilla de 80 a 300 caracteres', 4, el >= 80 && el <= 300 ? 4 : el >= 40 ? 2 : 0, `Ajusta la entradilla a 80-300 caracteres (ahora tiene ${el}).`);
+  add('excerpt', 'Entradilla de 80 a 300 caracteres', 3, el >= 80 && el <= 300 ? 3 : el >= 40 ? 1 : 0, `Ajusta la entradilla a 80-300 caracteres (ahora tiene ${el}).`);
+
+  // 13. Estilo natural, escrito por y para personas (contenido «people-first» y E-E-A-T de Google).
+  const bodyNoRelated = body.split('\n').filter((l) => !l.startsWith(RELATED_MARK)).join('\n');
+  const fillers = fillerPhrasesIn(plainText(bodyNoRelated));
+  const emDashes = (bodyNoRelated.match(/—/g) || []).length;
+  // Negrita a cada línea es otro rasgo de texto de plantilla: en prensa se reserva para lo esencial.
+  const bolds = (bodyNoRelated.match(/\*\*[^*\n]+\*\*/g) || []).length;
+  const styleFaults = fillers.length + Math.max(0, emDashes - 2) + (bolds > 12 ? 2 : bolds > 8 ? 1 : 0);
+  add(
+    'natural-style',
+    'Estilo natural, sin muletillas ni frases de relleno',
+    6,
+    6 - styleFaults * 2,
+    `Reescribe con voz propia y concreta: sobran ${fillers.length ? `«${[...new Set(fillers)].slice(0, 4).join('», «')}»` : 'expresiones de relleno'}${emDashes > 2 ? ` y ${emDashes} rayas (—)` : ''}${bolds > 8 ? ` y hay ${bolds} negritas (deja solo lo esencial)` : ''}.`,
+  );
+  // Ritmo: un texto humano mezcla frases cortas y largas; todas iguales suena a plantilla.
+  const mean = sentences.length ? sentences.reduce((a, b) => a + b, 0) / sentences.length : 0;
+  const sd = sentences.length > 3 ? Math.sqrt(sentences.reduce((a, n) => a + (n - mean) ** 2, 0) / sentences.length) : 0;
+  add('sentence-variety', 'Ritmo variado (frases cortas y largas)', 2, sd >= 5 ? 2 : sd >= 3.5 ? 1 : 0, 'Varía la longitud de las frases: alterna frases breves con otras más desarrolladas.');
+  // Sin repetir la palabra clave a la fuerza (keyword stuffing).
+  if (keyword) {
+    const kwCount = countOccurrences(text, keyword);
+    const density = wordCount ? (kwCount * words(keyword).length * 100) / wordCount : 0;
+    const kwHeadings = body.split('\n').filter((l) => /^#{2,3}\s/.test(l) && containsKeyword(l, keyword)).length;
+    add('keyword-natural', `Palabra clave «${keyword}» sin forzar`, 2, density <= 2.5 && kwHeadings <= 2 ? 2 : 0, `Usa «${keyword}» con naturalidad: aparece ${kwCount} veces${kwHeadings > 2 ? ` y en ${kwHeadings} subtítulos` : ''}. Emplea sinónimos.`);
+  } else {
+    add('keyword-natural', 'Palabra clave sin forzar', 2, 0, 'Define una palabra clave principal.');
+  }
 
   const score = checks.reduce((acc, c) => acc + c.points, 0);
   return { score: Math.max(0, Math.min(100, score)), checks };

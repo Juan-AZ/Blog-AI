@@ -85,8 +85,8 @@
     "effort": "medium",
     "webResearch": false,
     "minSeoScore": 85,
-    "minWords": 600,
-    "maxWords": 1000,
+    "minWords": 450,
+    "maxWords": 900,
     "autoPublish": true
   },
   "video": {
