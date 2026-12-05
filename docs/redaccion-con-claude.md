@@ -22,6 +22,9 @@ Sin `ANTHROPIC_API_KEY`, el blog no paga por artículo. El trabajo se reparte as
    - Escribe un artículo ORIGINAL en español de España: 600-1000 palabras, sin copiar frases
      de las fuentes. Guarda el JSON en un fichero temporal fuera del repositorio, por ejemplo
      `/tmp/articulo.json`.
+   - En `cover_motif` elige el dibujo de portada que mejor encaje con la noticia (la lista
+     está en el esquema: battery, chip, car, law, money…). Si no encaja ninguno, el de la
+     categoría (brain, chip o car).
    - `node src/cli.js import-article --brief=data/briefs/<id>.json --article=/tmp/articulo.json`
      valida el JSON, añade enlaces internos, calcula la **nota SEO** (0-100), crea la portada,
      programa el artículo en la siguiente franja libre y borra el encargo. Si la nota no llega al

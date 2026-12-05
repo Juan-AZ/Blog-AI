@@ -1,7 +1,8 @@
 // src/lib/cover.js
 // Generación automática de portadas.
-//  - "template" (por defecto, sin coste ni claves): portada vectorial con degradado, motivo
-//    geométrico único por artículo, categoría y titular; se rasteriza a JPEG con sharp.
+//  - "template" (por defecto, sin coste ni claves): "ilustración temática" vectorial. Titular a la
+//    izquierda y un dibujo propio elegido según el tema (batería, chip, coche, balanza…; ver
+//    cover-motifs.js), con la paleta de la categoría. Se rasteriza a JPEG con sharp.
 //  - "openai": imagen ilustrativa generada por IA (requiere OPENAI_API_KEY). Si falla, usa "template".
 
 import path from 'node:path';
@@ -10,6 +11,7 @@ import sharp from 'sharp';
 import { PATHS, ensureDir, safeJoin } from './fsutil.js';
 import { escapeXml } from './html.js';
 import { createLogger } from './log.js';
+import { MOTIFS, pickMotif } from './cover-motifs.js';
 
 const log = createLogger('cover');
 export const COVER_WIDTH = 1600;
@@ -52,73 +54,83 @@ export function wrapTitle(title, maxChars, maxLines) {
   return lines;
 }
 
-function shade(hex, amount) {
+function parseHex(hex) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
   const n = m ? parseInt(m[1], 16) : 0x4338ca;
-  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
-  const r = clamp(((n >> 16) & 255) * (1 + amount));
-  const g = clamp(((n >> 8) & 255) * (1 + amount));
-  const b = clamp((n & 255) * (1 + amount));
-  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+const toHex = (rgb) => `#${rgb.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('')}`;
+/** Mezcla un color con otro (t entre 0 y 1). */
+function mix(hex, withHex, t) {
+  const a = parseHex(hex);
+  const b = parseHex(withHex);
+  return toHex(a.map((v, i) => v + (b[i] - v) * t));
 }
 
-/** Devuelve el SVG de la portada como texto. */
-export function buildCoverSvg({ title, categoryName, color, siteName, seed }) {
-  const rand = seededRandom(seed || title);
+// Paletas afinadas a mano para las categorías actuales; cualquier otra se deriva de su color.
+const PALETTES = {
+  'coches-electricos': { a: '#10b981', b: '#22d3ee', bg1: '#031a17', bg2: '#06302a' },
+  'inteligencia-artificial': { a: '#a78bfa', b: '#f472b6', bg1: '#0d0720', bg2: '#22104a' },
+  tecnologia: { a: '#38bdf8', b: '#818cf8', bg1: '#04111f', bg2: '#0a2540' },
+};
+export function coverPalette(categorySlug, color) {
+  if (PALETTES[categorySlug]) return PALETTES[categorySlug];
   const base = /^#[0-9a-f]{6}$/i.test(color || '') ? color : '#4338ca';
-  const dark = shade(base, -0.55);
-  const light = shade(base, 0.35);
-  const fontSize = title.length > 90 ? 64 : title.length > 60 ? 76 : 88;
-  const maxChars = Math.floor(1350 / (fontSize * 0.55));
-  const lines = wrapTitle(title, maxChars, 4);
-  const lineHeight = Math.round(fontSize * 1.15);
-  const textBlockHeight = lines.length * lineHeight;
-  const startY = Math.round(COVER_HEIGHT - 120 - textBlockHeight + fontSize);
+  return { a: mix(base, '#ffffff', 0.4), b: '#22d3ee', bg1: mix(base, '#000000', 0.88), bg2: mix(base, '#000000', 0.7) };
+}
 
-  const shapes = [];
-  for (let i = 0; i < 7; i += 1) {
-    const cx = Math.round(rand() * COVER_WIDTH);
-    const cy = Math.round(rand() * COVER_HEIGHT * 0.7);
-    const r = Math.round(80 + rand() * 320);
-    const opacity = (0.06 + rand() * 0.14).toFixed(2);
-    shapes.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${light}" fill-opacity="${opacity}"/>`);
+/**
+ * Devuelve el SVG de la portada como texto (estilo "ilustración temática"):
+ * titular a la izquierda y, a la derecha, un dibujo elegido según el tema de la noticia.
+ */
+export function buildCoverSvg({ title, categorySlug, categoryName, color, siteName, seed, tags = [], motif = '' }) {
+  const rand = seededRandom(seed || title);
+  const p = coverPalette(categorySlug, color);
+  const motifName = pickMotif({ title, tags, categorySlug, motif });
+  const drawMotif = MOTIFS[motifName];
+  const cleanTitle = String(title || '').trim() || 'Blog AI';
+  const fontSize = cleanTitle.length > 100 ? 54 : cleanTitle.length > 80 ? 60 : cleanTitle.length > 60 ? 66 : 72;
+  const lines = wrapTitle(cleanTitle, Math.floor(700 / (fontSize * 0.55)), 6);
+  const lineHeight = Math.round(fontSize * 1.14);
+  const startY = Math.round(COVER_HEIGHT / 2 - (lines.length * lineHeight) / 2 + fontSize * 0.8) + 30;
+
+  const grid = [];
+  for (let x = 640; x <= COVER_WIDTH; x += 60) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="${COVER_HEIGHT}"/>`);
+  for (let y = 0; y <= COVER_HEIGHT; y += 60) grid.push(`<line x1="640" y1="${y}" x2="${COVER_WIDTH}" y2="${y}"/>`);
+  const sparks = [];
+  for (let i = 0; i < 40; i += 1) {
+    sparks.push(`<circle cx="${Math.round(700 + rand() * 900)}" cy="${Math.round(rand() * COVER_HEIGHT)}" r="${(1 + rand() * 2.5).toFixed(1)}" fill="${rand() > 0.5 ? p.a : '#ffffff'}" fill-opacity="${(0.3 + rand() * 0.6).toFixed(2)}"/>`);
   }
-  const gridLines = [];
-  for (let x = 0; x <= COVER_WIDTH; x += 80) gridLines.push(`<line x1="${x}" y1="0" x2="${x}" y2="${COVER_HEIGHT}"/>`);
-  for (let y = 0; y <= COVER_HEIGHT; y += 80) gridLines.push(`<line x1="0" y1="${y}" x2="${COVER_WIDTH}" y2="${y}"/>`);
-  const nodes = [];
-  let px = Math.round(rand() * 400 + 900);
-  let py = Math.round(rand() * 200 + 80);
-  for (let i = 0; i < 9; i += 1) {
-    const nx = Math.round(Math.min(COVER_WIDTH - 40, Math.max(700, px + (rand() - 0.4) * 260)));
-    const ny = Math.round(Math.min(COVER_HEIGHT * 0.55, Math.max(40, py + (rand() - 0.5) * 200)));
-    nodes.push(`<line x1="${px}" y1="${py}" x2="${nx}" y2="${ny}" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>`);
-    nodes.push(`<circle cx="${nx}" cy="${ny}" r="${Math.round(6 + rand() * 10)}" fill="#ffffff" fill-opacity="0.8"/>`);
-    px = nx;
-    py = ny;
-  }
+  // Pequeña variación por artículo para que dos portadas con el mismo motivo no sean idénticas.
+  const mx = Math.round(1200 + (rand() - 0.5) * 30);
+  const my = Math.round(470 + (rand() - 0.5) * 30);
+  const rot = ((rand() - 0.5) * 6).toFixed(1);
+  const scale = (0.95 + rand() * 0.08).toFixed(3);
 
   const textLines = lines
-    .map((line, i) => `<text x="100" y="${startY + i * lineHeight}" font-size="${fontSize}" font-weight="800" fill="#ffffff">${escapeXml(line)}</text>`)
+    .map((line, i) => `<text x="90" y="${startY + i * lineHeight}" font-size="${fontSize}" font-weight="800" fill="#ffffff" letter-spacing="-1">${escapeXml(line)}</text>`)
     .join('');
-  const pillText = escapeXml(String(categoryName || '').toUpperCase());
-  const pillWidth = Math.round(pillText.length * 17 + 56);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${COVER_WIDTH}" height="${COVER_HEIGHT}" viewBox="0 0 ${COVER_WIDTH} ${COVER_HEIGHT}">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
-<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.55"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.bg2}"/><stop offset="1" stop-color="${p.bg1}"/></linearGradient>
+<linearGradient id="duo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.a}"/><stop offset="1" stop-color="${p.b}"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="${p.a}" stop-opacity="0.5"/><stop offset="0.55" stop-color="${p.b}" stop-opacity="0.12"/><stop offset="1" stop-color="${p.b}" stop-opacity="0"/></radialGradient>
+<radialGradient id="gridfade" cx="0.72" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#000000"/></radialGradient>
+<mask id="gm"><rect width="100%" height="100%" fill="url(#gridfade)"/></mask>
+<linearGradient id="left" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${p.bg1}" stop-opacity="0.95"/><stop offset="0.42" stop-color="${p.bg1}" stop-opacity="0.75"/><stop offset="0.58" stop-color="${p.bg1}" stop-opacity="0"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="100%" height="100%" fill="url(#bg)"/>
-<g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">${gridLines.join('')}</g>
-${shapes.join('')}
-${nodes.join('')}
-<rect width="100%" height="100%" fill="url(#fade)"/>
+<g stroke="${p.a}" stroke-opacity="0.22" stroke-width="1.5" mask="url(#gm)">${grid.join('')}</g>
+<circle cx="1200" cy="450" r="440" fill="url(#sun)"/>${sparks.join('')}
+<g transform="translate(${mx} ${my}) rotate(${rot}) scale(${scale})">${drawMotif(p, rand)}</g>
+<rect width="100%" height="100%" fill="url(#left)"/>
 <g font-family="${FONT_STACK}">
-<rect x="100" y="${startY - fontSize - 84}" width="${pillWidth}" height="52" rx="26" fill="#ffffff" fill-opacity="0.18"/>
-<text x="128" y="${startY - fontSize - 49}" font-size="26" font-weight="700" fill="#ffffff" letter-spacing="2">${pillText}</text>
+<rect x="90" y="${startY - fontSize - 70}" width="6" height="34" fill="${p.a}"/>
+<text x="112" y="${startY - fontSize - 42}" font-size="26" font-weight="700" fill="${p.a}" letter-spacing="3">${escapeXml(String(categoryName || '').toUpperCase())}</text>
 ${textLines}
-<text x="100" y="${COVER_HEIGHT - 50}" font-size="30" font-weight="600" fill="#ffffff" fill-opacity="0.85">${escapeXml(siteName || '')}</text>
+<text x="90" y="${COVER_HEIGHT - 60}" font-size="28" font-weight="700" fill="#ffffff">${escapeXml(siteName || '')}<tspan fill="${p.a}">.</tspan></text>
 </g>
 </svg>`;
 }
@@ -168,10 +180,10 @@ async function generateOpenAiCover(prompt, outAbs) {
 
 /**
  * Crea la portada de un artículo y devuelve el objeto `cover` listo para guardar en el post.
- * @param {object} params {slug, title, categorySlug, imagePrompt, alt}
+ * @param {object} params {slug, title, categorySlug, imagePrompt, alt, tags, motif}
  * @param {object} site configuración del sitio
  */
-export async function createCover({ slug, title, categorySlug, imagePrompt, alt }, site) {
+export async function createCover({ slug, title, categorySlug, imagePrompt, alt, tags = [], motif = '' }, site) {
   const now = new Date();
   const folder = `covers/${now.getUTCFullYear()}/${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
   const fileName = `${slug}.jpg`;
@@ -190,6 +202,33 @@ export async function createCover({ slug, title, categorySlug, imagePrompt, alt 
       log.warn(`Fallo al generar portada con IA (${err.message}); se usa la plantilla.`);
     }
   }
-  await generateTemplateCover({ title, categoryName: category.name, color: category.color, siteName: site.name, seed: slug }, outAbs);
-  return { src: `${folder}/${fileName}`, alt: alt || title, caption: '', credit };
+  const chosen = pickMotif({ title, tags, categorySlug, motif });
+  await generateTemplateCover({ title, categorySlug, categoryName: category.name, color: category.color, siteName: site.name, seed: slug, tags, motif: chosen }, outAbs);
+  return { src: `${folder}/${fileName}`, alt: alt || title, caption: '', credit, motif: chosen };
+}
+
+/**
+ * Vuelve a dibujar las portadas automáticas de los posts (las de content/media/covers/),
+ * en la misma ruta, con el estilo actual. Las portadas subidas a mano no se tocan.
+ * Devuelve la lista de posts actualizados (con cover.motif rellenado).
+ */
+export async function regenerateCovers(posts, site, { onlySlug } = {}) {
+  const updated = [];
+  for (const post of posts) {
+    if (onlySlug && post.slug !== onlySlug) continue;
+    const src = post.cover?.src || '';
+    if (!src.startsWith('covers/')) continue;
+    try {
+      const outAbs = safeJoin(PATHS.media, src);
+      await ensureDir(path.dirname(outAbs));
+      const category = site.categories[post.category] || {};
+      const motif = pickMotif({ title: post.title, tags: post.tags, categorySlug: post.category, motif: post.cover.motif });
+      await generateTemplateCover({ title: post.title, categorySlug: post.category, categoryName: category.name, color: category.color, siteName: site.name, seed: post.slug, tags: post.tags, motif }, outAbs);
+      updated.push({ ...post, cover: { ...post.cover, motif } });
+      log.info(`Portada regenerada: ${post.slug} (${motif})`);
+    } catch (err) {
+      log.warn(`No se pudo regenerar la portada de ${post.slug}: ${err.message}`);
+    }
+  }
+  return updated;
 }

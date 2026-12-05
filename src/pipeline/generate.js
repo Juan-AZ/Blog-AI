@@ -144,7 +144,10 @@ export async function saveArticleForTopic(topic, art, site, { now = new Date(), 
     }
   }
 
-  const cover = await createCover({ slug, title: art.title, categorySlug: art.category, imagePrompt: art.image_prompt || '', alt: art.cover_alt || art.title }, site);
+  const cover = await createCover(
+    { slug, title: art.title, categorySlug: art.category, imagePrompt: art.image_prompt || '', alt: art.cover_alt || art.title, tags: art.tags || [], motif: typeof art.cover_motif === 'string' ? art.cover_motif : '' },
+    site,
+  );
   let status = publishNow ? 'published' : autoPublish ? 'scheduled' : 'draft';
   if (lowScore) status = 'draft';
   const post = await savePost(

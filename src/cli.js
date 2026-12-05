@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // src/cli.js
-// Punto de entrada de las tareas: build, collect, generate, briefs, import-article, publish, indexnow, social, video-script.
+// Punto de entrada de las tareas: build, collect, generate, briefs, import-article, covers, publish, indexnow, social, video-script.
 // Ejemplos:
 //   node src/cli.js collect --force
 //   node src/cli.js generate --max=2 --dry-run
@@ -58,6 +58,15 @@ const COMMANDS = {
       articleFile: typeof flags.article === 'string' ? flags.article : undefined,
       publishNow: Boolean(flags['publish-now']),
     });
+  },
+  async covers(flags) {
+    const { regenerateCovers } = await import('./lib/cover.js');
+    const { listPosts, savePost } = await import('./lib/posts.js');
+    const { getSiteConfig } = await import('./lib/config.js');
+    const site = await getSiteConfig();
+    const updated = await regenerateCovers(await listPosts(), site, { onlySlug: typeof flags.slug === 'string' ? flags.slug : undefined });
+    for (const post of updated) await savePost(post, site, { previousSlug: post.slug, keepUpdatedAt: true });
+    log.info(`${updated.length} portadas regeneradas.`);
   },
   async seo(flags) {
     // Informe de notas SEO. Con --fix añade enlaces internos a artículos relacionados.
