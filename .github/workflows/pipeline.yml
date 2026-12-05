@@ -3,8 +3,10 @@
 #   - 08:00 y 12:00 -> recoger noticias y preparar los temas del día.
 #                      Sin ANTHROPIC_API_KEY (modo gratuito) se dejan encargos en data/briefs/
 #                      que redacta una sesión programada de Claude Code.
-#   - 16:00-18:00   -> publicar los programados, generar el sitio, desplegar en GitHub Pages,
-#                      avisar con IndexNow y publicar en redes (si hay cuentas configuradas).
+#   - cada hora      -> publicar los programados cuya hora ha llegado, generar el sitio, desplegar en
+#     (8-22 h)          GitHub Pages, avisar con IndexNow y publicar en redes (si hay cuentas configuradas).
+#                      Las horas de publicación las elige el experimento automático (docs/estadisticas.md);
+#                      si no hay nada que publicar, la ejecución termina en segundos sin desplegar.
 # GitHub programa en UTC, así que se lanzan las dos horas UTC posibles y el script comprueba
 # la hora real de Madrid para ejecutar solo una vez.
 name: Pipeline de contenido
@@ -12,7 +14,7 @@ name: Pipeline de contenido
 on:
   schedule:
     - cron: '2 6,7,10,11 * * *'        # recogida (08:00 / 12:00 Madrid)
-    - cron: '5 14-17 * * *'            # publicación por la tarde (franjas 16:00, 17:00 y 18:00 Madrid)
+    - cron: '5 7-20 * * *'             # publicación cada hora (cubre las franjas candidatas de 10:00 a 21:00 Madrid)
   workflow_dispatch:
     inputs:
       task:

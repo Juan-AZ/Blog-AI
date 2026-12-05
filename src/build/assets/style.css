@@ -124,3 +124,36 @@ main{min-height:60vh}
 .panel .state.published{background:#d1fae5;color:#065f46}
 .panel .state.scheduled{background:#e0e7ff;color:#3730a3}
 .panel .state.draft{background:#fef3c7;color:#92400e}
+/* Estadísticas del panel (barras de una sola magnitud; tamaños en clases porque la CSP no admite estilos en línea) */
+.panel h3{margin-top:2rem}.panel h4{margin:.4rem 0;font-size:1rem}
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem 1.5rem}
+.panel table.bars td.bar-cell{min-width:160px;white-space:nowrap}
+.panel .bar{display:inline-block;height:.7rem;border-radius:0 4px 4px 0;background:#4f46e5;vertical-align:middle;margin-right:.4rem}
+.panel .bar-cell small{color:var(--muted);white-space:normal}
+.daybars{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--line);margin:.6rem 0}
+.daybars span{flex:1;background:#4f46e5;border-radius:4px 4px 0 0;min-height:2px}
+.daybars span:hover{background:#312e81}
+.hour-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
+.panel-exp li{margin:.4rem 0}
+#gt-optout[hidden]{display:none}
+.panel .bar.p0{width:0%}.daybars span.p0{height:2%}
+.panel .bar.p5{width:3%}.daybars span.p5{height:5%}
+.panel .bar.p10{width:6%}.daybars span.p10{height:10%}
+.panel .bar.p15{width:9%}.daybars span.p15{height:15%}
+.panel .bar.p20{width:12%}.daybars span.p20{height:20%}
+.panel .bar.p25{width:15%}.daybars span.p25{height:25%}
+.panel .bar.p30{width:18%}.daybars span.p30{height:30%}
+.panel .bar.p35{width:21%}.daybars span.p35{height:35%}
+.panel .bar.p40{width:24%}.daybars span.p40{height:40%}
+.panel .bar.p45{width:27%}.daybars span.p45{height:45%}
+.panel .bar.p50{width:30%}.daybars span.p50{height:50%}
+.panel .bar.p55{width:33%}.daybars span.p55{height:55%}
+.panel .bar.p60{width:36%}.daybars span.p60{height:60%}
+.panel .bar.p65{width:39%}.daybars span.p65{height:65%}
+.panel .bar.p70{width:42%}.daybars span.p70{height:70%}
+.panel .bar.p75{width:45%}.daybars span.p75{height:75%}
+.panel .bar.p80{width:48%}.daybars span.p80{height:80%}
+.panel .bar.p85{width:51%}.daybars span.p85{height:85%}
+.panel .bar.p90{width:54%}.daybars span.p90{height:90%}
+.panel .bar.p95{width:57%}.daybars span.p95{height:95%}
+.panel .bar.p100{width:60%}.daybars span.p100{height:100%}

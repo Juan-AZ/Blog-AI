@@ -148,6 +148,8 @@ export function normalizePost(input, site) {
     slug,
     title,
     excerpt: str(input.excerpt, LIMITS.excerpt, 'excerpt'),
+    // Titular alternativo para la prueba A/B de las tarjetas (opcional).
+    titleAlt: str(input.titleAlt, LIMITS.title, 'titleAlt'),
     body: str(input.body, LIMITS.body, 'body'),
     status,
     category,

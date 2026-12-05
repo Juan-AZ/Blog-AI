@@ -21,6 +21,7 @@ import { scoreArticle } from '../lib/seo-score.js';
 import * as T from './templates.js';
 import * as SEO from './seo.js';
 import { buildRss, buildSitemaps, buildNewsSitemap, buildRobots, buildCsp, buildHeadersFile } from './feeds.js';
+import { analyticsSettings, readReport } from '../analytics/state.js';
 
 const log = createLogger('build');
 const ASSETS_DIR = path.join(PATHS.root, 'src', 'build', 'assets');
@@ -88,7 +89,8 @@ async function writeControlPanel(dist, ctx, site, allPosts, now) {
     const avgScore = rows.length ? Math.round(rows.reduce((a, r) => a + r.score, 0) / rows.length) : 0;
     const repo = process.env.GITHUB_REPOSITORY || site.repository || '';
     const repoUrl = /^[\w.-]+\/[\w.-]+$/.test(repo) ? `https://github.com/${repo}` : 'https://github.com';
-    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize }));
+    const report = await readReport();
+    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize, report }));
     await writePage(dist, '/panel/', T.layout(ctx, { path: '/panel/', title: 'Panel de control', description: '', noindex: true, body }));
   } catch (err) {
     log.warn(`No se pudo generar el panel de control: ${err.message}`);
@@ -199,10 +201,17 @@ export async function build(options = {}) {
     .filter(([, url]) => typeof url === 'string' && /^https:\/\//.test(url))
     .map(([name, url]) => ({ name: name.charAt(0).toUpperCase() + name.slice(1), url }));
 
+  const analytics = analyticsSettings(site);
+  const experimentsCfg = site.experiments && typeof site.experiments === 'object' ? site.experiments : {};
   const ctx = {
     site,
     css,
-    cspMeta: buildCsp(styleHash, { forMeta: true }),
+    cspMeta: buildCsp(styleHash, { forMeta: true, analyticsOrigin: analytics.origin }),
+    analytics,
+    experiments: {
+      headlinesEnabled: experimentsCfg.enabled !== false && experimentsCfg.headlines?.enabled !== false,
+      headlines: site.experimentDecisions?.headlines || {},
+    },
     pages: pages.filter((p) => p.footer !== false),
     socialLinks,
     coverInfo: new Map(),
@@ -440,13 +449,14 @@ export async function build(options = {}) {
   await writeFileAtomic(path.join(dist, '404.html'), applyBasePath(T.layout(ctx, { path: '/404.html', title: 'Página no encontrada', description: '', noindex: true, body: String(T.notFoundBody(ctx, posts.slice(0, 5))) })));
   await ensureDir(path.join(dist, 'assets'));
   await fs.copyFile(path.join(ASSETS_DIR, 'search.js'), path.join(dist, 'assets', 'search.js'));
+  if (analytics.enabled) await fs.copyFile(path.join(ASSETS_DIR, 'gt.js'), path.join(dist, 'assets', 'gt.js'));
   await writeFileAtomic(path.join(dist, 'search-index.json'), JSON.stringify(searchIndex));
   await writeFileAtomic(path.join(dist, 'feed.xml'), buildRss(site, posts, { title: site.name, description: site.description, selfPath: '/feed.xml' }, contentById, coverUrl));
   const sitemaps = buildSitemaps(site, { posts, pages, tags: new Map([...tagMap].filter(([, t]) => t.posts.length >= 2)), coverUrl });
   for (const [name, xml] of Object.entries(sitemaps)) await writeFileAtomic(path.join(dist, name), xml);
   await writeFileAtomic(path.join(dist, 'news-sitemap.xml'), buildNewsSitemap(site, posts, now));
   await writeFileAtomic(path.join(dist, 'robots.txt'), buildRobots(site));
-  await writeFileAtomic(path.join(dist, '_headers'), buildHeadersFile(buildCsp(styleHash)));
+  await writeFileAtomic(path.join(dist, '_headers'), buildHeadersFile(buildCsp(styleHash, { analyticsOrigin: analytics.origin })));
   // GitHub Pages: sin procesado Jekyll (sirve tal cual los ficheros que empiezan por _).
   await writeFileAtomic(path.join(dist, '.nojekyll'), '');
   const indexNowKey = process.env.INDEXNOW_KEY || site.indexnow?.key;
