@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-05T22:28:16.537Z",
+  "provider": "goatcounter",
+  "configured": false,
+  "periodDays": 30,
+  "notes": [
+    "La medición todavía no está activada: falta dar de alta GoatCounter."
+  ],
+  "socialEngagement": [],
+  "experiments": {
+    "publishSlots": [],
+    "publishSlotsReason": "",
+    "publishHourStats": {},
+    "headlines": {},
+    "categoryWeights": {},
+    "writerTips": [],
+    "history": []
+  }
+}
