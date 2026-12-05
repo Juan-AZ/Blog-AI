@@ -7,6 +7,7 @@ import { listPosts, publishedPosts, savePost } from '../lib/posts.js';
 import { createLogger } from '../lib/log.js';
 import { twitter } from './twitter.js';
 import { bluesky, telegram, facebook, instagram, linkedin, tiktok, youtube } from './others.js';
+import { utmUrl } from '../lib/utm.js';
 
 const log = createLogger('social');
 export const ADAPTERS = [twitter, bluesky, telegram, facebook, instagram, linkedin, tiktok, youtube];
@@ -35,11 +36,13 @@ export async function publishSocial(options = {}) {
   );
   const results = [];
   for (const post of candidates) {
-    const url = `${site.url}/${post.slug}/`;
+    const baseUrl = `${site.url}/${post.slug}/`;
     const social = { ...(post.social || {}) };
     let changed = false;
     for (const adapter of adapters) {
       const st = social[adapter.name] || {};
+      // Enlace con UTM: así las estadísticas saben qué red trajo cada visita.
+      const url = utmUrl(baseUrl, { source: adapter.name === 'twitter' ? 'x' : adapter.name, medium: 'social', campaign: post.slug });
       if (st.status === 'done' || (st.attempts || 0) >= MAX_ATTEMPTS) continue;
       if (options.dryRun) {
         log.info(`[simulación] ${adapter.label} → ${post.slug}:\n${adapter.compose(post, url)}`);
