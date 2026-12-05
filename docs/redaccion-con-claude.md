@@ -23,8 +23,10 @@ Sin `ANTHROPIC_API_KEY`, el blog no paga por artículo. El trabajo se reparte as
      de las fuentes. Guarda el JSON en un fichero temporal fuera del repositorio, por ejemplo
      `/tmp/articulo.json`.
    - `node src/cli.js import-article --brief=data/briefs/<id>.json --article=/tmp/articulo.json`
-     valida el JSON, crea la portada, programa el artículo en la siguiente franja libre y borra
-     el encargo. Si la validación falla, corrige el JSON y repite.
+     valida el JSON, añade enlaces internos, calcula la **nota SEO** (0-100), crea la portada,
+     programa el artículo en la siguiente franja libre y borra el encargo. Si la nota no llega al
+     mínimo (`generation.minSeoScore`, 85 por defecto), el comando falla y lista qué mejorar:
+     corrige el JSON (sin inventar datos) y repite. Incluye siempre `focus_keyword`.
 4. `npm test` debe pasar.
 5. Haz commit de `content/` y `data/`, sube tu rama, abre un PR contra `main` y fusiónalo con
    `gh api repos/Juan-AZ/Blog-AI/pulls/<n>/merge -X PUT -f merge_method=merge` cuando el CI

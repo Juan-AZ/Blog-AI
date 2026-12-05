@@ -156,6 +156,7 @@ export function normalizePost(input, site) {
       title: str(input.seo?.title, LIMITS.seoTitle, 'seo.title'),
       description: str(input.seo?.description, LIMITS.seoDescription, 'seo.description'),
       noindex: Boolean(input.seo?.noindex),
+      focusKeyword: str(input.seo?.focusKeyword, 60, 'seo.focusKeyword'),
     },
     sources,
     faq,
