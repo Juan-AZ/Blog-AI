@@ -11,10 +11,10 @@ const log = createLogger('indexnow');
 
 export async function notifyIndexNow(extraUrls = []) {
   const site = await getSiteConfig();
-  const key = process.env.INDEXNOW_KEY;
+  const key = process.env.INDEXNOW_KEY || site.indexnow?.key;
   if (site.indexnow?.enabled === false) return { sent: 0, skipped: 'desactivado' };
   if (!key || !/^[a-zA-Z0-9-]{8,128}$/.test(key)) {
-    log.warn('INDEXNOW_KEY no definida o inválida (8-128 caracteres alfanuméricos); se omite IndexNow.');
+    log.warn('Clave de IndexNow (INDEXNOW_KEY o indexnow.key) no definida o inválida (8-128 caracteres alfanuméricos); se omite IndexNow.');
     return { sent: 0, skipped: 'sin clave' };
   }
   const state = await readJson(LAST_PUBLISHED_FILE, { slugs: [] });

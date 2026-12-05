@@ -26,9 +26,9 @@ Blog de noticias en español sobre **inteligencia artificial, tecnología avanza
 
 1. **Recogida** (`collect`). Lee los feeds de [`config/sources.yaml`](config/sources.yaml): 19 medios, 5 búsquedas de Google News y 21 canales de YouTube, entre ellos el de Jon Hernández. Solo guarda **título, extracto, fecha y enlace**. Nunca copia el artículo completo (ver [la investigación legal](docs/investigacion-fuentes-y-youtube.md)). Respeta un intervalo mínimo entre consultas, usa ETag/Last-Modified e incluye protección anti-SSRF.
 2. **Temas** (`generate`). Agrupa las noticias que hablan de lo mismo. Un tema se considera válido cuando lo publican al menos dos fuentes; las fuentes oficiales y los canales principales cuentan doble. Descarta los temas ya cubiertos en las últimas 72 h.
-3. **Redacción.** Claude escribe un artículo **original** con salida estructurada: titular, entradilla, cuerpo en Markdown con secciones, preguntas frecuentes, datos para una infografía, etiquetas, título y descripción SEO, y textos para cada red social. Opcionalmente puede investigar antes con búsqueda web en fuentes primarias (`generation.webResearch`). Cada artículo enlaza sus fuentes e incluye una nota de transparencia sobre el uso de IA.
+3. **Redacción.** Sin clave de API (modo gratuito), Actions deja un encargo por tema en `data/briefs/` y una tarea programada de Claude Code lo redacta e importa (ver [docs/redaccion-con-claude.md](docs/redaccion-con-claude.md)). Con `ANTHROPIC_API_KEY`, Claude escribe un artículo **original** con salida estructurada: titular, entradilla, cuerpo en Markdown con secciones, preguntas frecuentes, datos para una infografía, etiquetas, título y descripción SEO, y textos para cada red social. Opcionalmente puede investigar antes con búsqueda web en fuentes primarias (`generation.webResearch`). Cada artículo enlaza sus fuentes e incluye una nota de transparencia sobre el uso de IA.
 4. **Portada.** Se genera automáticamente. Por defecto es una plantilla gráfica única por artículo, gratis. Opcionalmente puede ser una ilustración generada con IA.
-5. **Publicación por la tarde.** Los artículos programados se publican en su franja. Después se regenera el sitio, se despliega en Cloudflare Pages, se avisa a los buscadores con IndexNow y se publica en X (y en el resto de redes configuradas).
+5. **Publicación por la tarde.** Los artículos programados se publican en su franja. Después se regenera el sitio, se despliega en GitHub Pages, se avisa a los buscadores con IndexNow y se publica en X (y en el resto de redes configuradas).
 
 Por defecto el blog arranca en **modo de coste mínimo**: modelo `claude-haiku-5-5` con esfuerzo medio, sin investigación web previa, 2 artículos por tanda y 3 al día (franjas 16:00, 17:00 y 18:00) y sin guiones de YouTube. Todo se cambia en [`config/site.json`](config/site.json) (`generation`, `schedule` y `video`). Para más calidad, pon `generation.model` en `claude-sonnet-5-5` o `claude-opus-5-5` y `generation.webResearch` en `true`.
 
@@ -81,7 +81,7 @@ Necesitas Node.js 22 o superior.
 ```bash
 npm ci
 cp .env.example .env        # rellena al menos SITE_URL y ANTHROPIC_API_KEY
-npm test                    # 36 pruebas
+npm test                    # 38 pruebas
 npm run build               # genera dist/
 npm run serve               # vista previa en http://localhost:8080
 ```
@@ -98,32 +98,31 @@ node src/cli.js video-script --slug=mi-articulo   # guion de un Short
 node src/cli.js video-script --weekly            # guion del resumen semanal
 ```
 
-## Despliegue recomendado (gratis o casi)
+## Despliegue gratuito (por defecto)
 
-| Pieza | Dónde | Por qué |
+Todo arranca sin coste y sin claves:
+
+| Pieza | Dónde | Coste |
 |---|---|---|
-| Web pública | **Cloudflare Pages** | CDN mundial, HTTPS, cabeceras de seguridad (`_headers`), plan gratuito |
-| Automatización | **GitHub Actions** | Ejecuta el pipeline a las horas programadas, sin servidor propio |
-| Panel | **Tu ordenador** (`npm run admin`) | No queda expuesto a internet. Opcionalmente, en un VPS detrás de Cloudflare Access |
-| Contenido | **Este repositorio** | Historial completo de cada cambio y copia de seguridad automática |
+| Web pública | **GitHub Pages** (`https://juan-az.github.io/Blog-AI/`), desplegada con el token interno de Actions | Gratis |
+| Automatización | **GitHub Actions** | Gratis con este volumen |
+| Redacción | **Tarea programada de Claude Code** que redacta los encargos (ver [docs/redaccion-con-claude.md](docs/redaccion-con-claude.md)) | Incluida en la suscripción de Claude; sin API de pago |
+| Portadas | Plantilla generada en el propio build | Gratis |
+| IndexNow | Clave pública en `config/site.json` | Gratis |
+| Redes sociales | Desactivadas hasta que haya cuentas | — |
 
-### Pasos
+### Lo único que hay que hacer una vez en GitHub (Settings del repositorio)
 
-1. **Rama por defecto.** En GitHub ve a *Settings → General → Default branch* y elige `main`. Es imprescindible: GitHub solo ejecuta los workflows programados en la rama por defecto.
-2. **Cloudflare Pages.** Crea un proyecto de tipo "Direct Upload" (por ejemplo `blog-ai`) y añade tu dominio. Después crea un token de API con el permiso *Cloudflare Pages: Edit*.
-3. **GitHub → Settings → Secrets and variables → Actions:**
-   - **Variables:**
-     - `SITE_URL` (`https://tu-dominio.com`)
-     - `CF_PAGES_PROJECT` (`blog-ai`)
-     - Opcionales: `SOCIAL_NETWORKS` (`twitter`), `COVER_PROVIDER`, `CLAUDE_MODEL`
-   - **Secretos:**
-     - `ANTHROPIC_API_KEY`
-     - `CLOUDFLARE_API_TOKEN`
-     - `CLOUDFLARE_ACCOUNT_ID`
-     - `INDEXNOW_KEY`
-     - Las claves de las redes que uses (ver [`.env.example`](.env.example))
-4. **Search Console y Bing Webmaster Tools.** Añade el dominio y envía `https://tu-dominio.com/sitemap.xml` y `https://tu-dominio.com/news-sitemap.xml`. Para Google Noticias, registra el sitio en Google Publisher Center.
-5. **Prueba.** Ejecuta a mano *Actions → Pipeline de contenido → Run workflow* con la tarea `morning` y luego con `deploy`.
+1. *General → Default branch*: elegir `main`. GitHub solo ejecuta los workflows programados en la rama por defecto.
+2. *General → Danger Zone → Change visibility*: hacerlo **público**. GitHub Pages es gratis solo en repositorios públicos. El repositorio no contiene ninguna clave.
+3. *Pages → Build and deployment → Source*: **GitHub Actions**.
+
+### Pasar a dominio propio o a la API de Claude (opcional, más adelante)
+
+- **Dominio propio:** configúralo en *Settings → Pages → Custom domain* y define la variable `SITE_URL`.
+- **Cloudflare Pages:** sigue siendo compatible (el build genera `_headers` con todas las cabeceras de seguridad), pero necesita cuenta y token.
+- **API de Claude:** con el secreto `ANTHROPIC_API_KEY` el pipeline redacta él mismo (modo `api`, ver «Costes»). Sin él, usa encargos (modo `session`). Se fuerza con `generation.writer` o con la variable `GENERATION_WRITER`.
+- **Search Console y Bing Webmaster Tools:** añade el sitio y envía `sitemap.xml` y `news-sitemap.xml`.
 
 Cada vez que el pipeline o el panel cambian contenido, se guarda un commit en `main` y la web se vuelve a desplegar.
 
@@ -163,7 +162,7 @@ Por defecto el panel solo escucha en `127.0.0.1` y se niega a escuchar en una IP
   - Estilos solo propios y el bloque en línea autorizado por hash.
   - Sin terceros.
   - `frame-ancestors 'none'`
-- **Cabeceras:** HSTS con preload, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y COOP/CORP.
+- **Cabeceras:** HSTS con preload, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y COOP/CORP en Cloudflare Pages (fichero `_headers`). En GitHub Pages no se pueden poner cabeceras propias: la CSP va en una etiqueta `<meta>` de cada página y `github.io` ya fuerza HTTPS con HSTS.
 - **Contenido:** todo lo que se escribe, a mano o con IA, pasa por un saneador HTML con lista blanca. No se cuelan scripts, iframes, manejadores de eventos ni enlaces `javascript:`.
 - **Sin cookies, sin analítica y sin rastreadores.** Por eso no hace falta banner de cookies.
 - **Secretos:** solo en `.env` (ignorado por git) o en los secretos de GitHub. Cada paso del workflow recibe únicamente los que necesita.
@@ -214,15 +213,17 @@ Lo que ya está hecho es el primer paso: `node src/cli.js video-script` genera e
 
 ## Costes orientativos
 
-Son estimaciones con los precios de la API, no consumos medidos.
+**Por defecto el coste es 0:** redacción con la tarea programada de Claude Code (incluida en la suscripción), alojamiento en GitHub Pages y automatización en GitHub Actions.
+
+Si más adelante se activa la API de Claude (`ANTHROPIC_API_KEY`), estas son las estimaciones con sus precios (no consumos medidos):
 
 | Modo | Configuración | Coste por artículo | Al mes (3 al día) |
 |---|---|---|---|
-| **Mínimo (por defecto)** | `claude-haiku-5-5`, esfuerzo medio, sin investigación web | ~0,004 $ | **< 1 $** |
+| Mínimo | `claude-haiku-5-5`, esfuerzo medio, sin investigación web | ~0,004 $ | **< 1 $** |
 | Equilibrado | `claude-sonnet-5-5` + investigación web | ~0,05–0,10 $ | ~5–9 $ |
 | Máxima calidad | `claude-opus-5-5` + investigación web, esfuerzo alto | ~0,30–0,50 $ | ~30–45 $ |
 
-- **Gratis:** Cloudflare Pages, GitHub Actions (repositorio con este volumen), portadas de plantilla, IndexNow y la publicación en X dentro del plan gratuito de su API.
+- **Gratis:** GitHub Pages, GitHub Actions (con este volumen), portadas de plantilla, IndexNow y la publicación en X dentro del plan gratuito de su API.
 - **Desactivado por defecto:** guiones de YouTube (`video.enabled`), portadas con IA (`COVER_PROVIDER=openai`) e investigación web (`generation.webResearch` o `CLAUDE_WEB_RESEARCH=true`).
 - La Batch API no compensa a este volumen: el ahorro sería de céntimos y retrasaría la publicación.
 
