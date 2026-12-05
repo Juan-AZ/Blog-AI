@@ -193,7 +193,7 @@ ${p.jsonLd ? raw(`<script type="application/ld+json">${jsonForScript(p.jsonLd)}<
 <body data-gt="${pageType(p)}"${p.article ? raw(` data-slug="${String(p.path).replace(/[^a-z0-9-]/g, '')}"`) : ''}>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header"><div class="wrap topbar">
-<a class="brand" href="/" aria-label="${site.name}, ir a la portada"><span class="ic" aria-hidden="true">${site.name.slice(0, 2).toLowerCase()}</span><span>${site.name}</span></a>
+<a class="brand" href="/" aria-label="${site.name}, ir a la portada"><span class="ic" aria-hidden="true">${site.name.slice(0, 2).toUpperCase()}</span><span>${site.name}</span></a>
 <nav class="nav" aria-label="Principal">${navLinks(ctx, p.path, p.section)}</nav>
 <a class="icon-btn" href="/buscar/" aria-label="Buscar">${icon('search')}</a>
 ${modeSwitch()}

@@ -124,15 +124,18 @@ function escapeXml(v) {
 }
 
 async function buildBrandAssets(site, dist) {
-  // Icono de marca "Pulso": cuadrado verde redondeado con "go" y el punto amarillo que late en la web.
-  const mark = escapeXml(site.name.trim().slice(0, 2).toLowerCase() || 'go');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#0b8a55"/><text x="246" y="338" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, 'DejaVu Sans', Arial, sans-serif" font-size="250" font-weight="800" fill="#ffffff">${mark}</text><circle cx="404" cy="108" r="56" fill="#ffd23f"/></svg>`;
+  // Logo de marca: círculo verde con "GO", igual que en la cabecera y la firma de los artículos.
+  const mark = escapeXml(site.name.trim().slice(0, 2).toUpperCase() || 'GO');
+  const circle = (bg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${bg ? `<rect width="512" height="512" fill="${bg}"/>` : ''}<circle cx="256" cy="256" r="${bg ? 220 : 256}" fill="#0b8a55"/><text x="256" y="${bg ? 322 : 330}" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, 'DejaVu Sans', Arial, sans-serif" font-size="${bg ? 180 : 210}" font-weight="800" fill="#ffffff">${mark}</text></svg>`;
+  const svg = circle('');
+  // iOS no admite transparencia en el icono de inicio: círculo sobre el fondo claro de la web.
+  const appleSvg = circle('#f1f8f4');
   const assets = path.join(dist, 'assets');
   await ensureDir(assets);
   await writeFileAtomic(path.join(dist, 'favicon.svg'), svg);
   const buf = Buffer.from(svg);
   await sharp(buf).resize(512, 512).png().toFile(path.join(assets, 'logo.png'));
-  await sharp(buf).resize(180, 180).png().toFile(path.join(assets, 'apple-touch-icon.png'));
+  await sharp(Buffer.from(appleSvg)).resize(180, 180).png().toFile(path.join(assets, 'apple-touch-icon.png'));
   await sharp(buf).resize(192, 192).png().toFile(path.join(assets, 'icon-192.png'));
   await sharp(buf).resize(32, 32).png().toFile(path.join(assets, 'favicon-32.png'));
   // Los navegadores aceptan PNG servido como /favicon.ico; evita 404 en cada visita.
