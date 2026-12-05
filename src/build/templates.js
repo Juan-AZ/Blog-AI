@@ -43,6 +43,7 @@ ${html`<html lang="${site.language || 'es'}">
 <title>${truncate(fullTitle, 90)}</title>
 <meta name="description" content="${truncate(p.description || site.description, 165)}">
 <meta name="robots" content="${robots}">
+${site.googleSiteVerification ? html`<meta name="google-site-verification" content="${site.googleSiteVerification}">` : ''}
 <link rel="canonical" href="${canonical}">
 ${p.prev ? html`<link rel="prev" href="${absoluteUrl(site, p.prev)}">` : ''}
 ${p.next ? html`<link rel="next" href="${absoluteUrl(site, p.next)}">` : ''}
@@ -263,9 +264,50 @@ ${latest.length ? html`<h2>Últimas noticias</h2><ul>${latest.map((p) => html`<l
  * con la cuenta de GitHub del dueño (editar artículos, lanzar tareas). No muestra nada que no sea
  * ya público en el repositorio, y no se indexa.
  */
+/** Celda "Google" de la tabla del panel: indexada / no indexada, clics e impresiones. */
+function googleCell(r, gsc) {
+  if (r.status !== 'published') return '—';
+  if (!gsc) return html`<span class="gsc pending" title="Search Console aún no está conectado">Sin conectar</span>`;
+  const g = r.gsc;
+  if (!g) return html`<span class="gsc pending" title="Se comprobará en la próxima consulta diaria">Pendiente</span>`;
+  const label = g.indexed ? 'Indexada' : g.inspectedAt ? 'No indexada' : 'Pendiente';
+  const cls = g.indexed ? 'yes' : g.inspectedAt ? 'no' : 'pending';
+  const perf = g.impressions ? html`<div class="panel-tip">${String(g.clicks)} clics · ${String(g.impressions)} impr.${g.position ? ` · pos. ${g.position}` : ''}</div>` : '';
+  return html`<span class="gsc ${cls}" title="${g.coverage || ''}">${label}</span>${perf}`;
+}
+
+/** Bloque "Google Search Console" del panel. */
+function googleSection(gsc, fmt, repoUrl) {
+  const action = `${repoUrl}/actions/workflows/search-console.yml`;
+  if (!gsc) {
+    return html`<h2>Google Search Console</h2>
+<p class="panel-note">Todavía no hay datos de Google. La consulta se hace sola cada día; también puedes <a href="${action}" rel="noopener noreferrer" target="_blank">lanzarla ahora</a>.</p>`;
+  }
+  const s = gsc.summary || { total: 0, indexed: 0 };
+  const t = gsc.totals || {};
+  const pct = (n) => `${(Number(n || 0) * 100).toFixed(1).replace('.', ',')} %`;
+  const sm = (gsc.sitemaps || []).map((x) => {
+    const name = String(x.path || '').split('/').pop();
+    const state = x.errors ? `${x.errors} errores` : x.pending ? 'pendiente de leer' : x.lastDownloaded ? `leído el ${fmt(x.lastDownloaded)}` : 'enviado';
+    return html`<li><strong>${name}</strong>: ${state}${x.submitted ? ` · ${x.submitted} URLs` : ''}</li>`;
+  });
+  return html`<h2>Google Search Console</h2>
+<p class="panel-note">Consultado el ${fmt(gsc.checkedAt)}${gsc.range ? ` · rendimiento del ${gsc.range.start} al ${gsc.range.end}` : ''}. <a href="${action}" rel="noopener noreferrer" target="_blank">Actualizar ahora</a></p>
+${gsc.ok ? '' : html`<p class="panel-tip">Última consulta con error: ${gsc.error || 'desconocido'}. Se muestran los datos anteriores.</p>`}
+<div class="panel-stats">
+<div><strong class="seo ${s.total && s.indexed === s.total ? 'good' : s.indexed ? 'ok' : 'bad'}">${String(s.indexed)}/${String(s.total)}</strong><span>páginas indexadas</span></div>
+<div><strong>${gsc.home ? (gsc.home.indexed ? 'Sí' : 'No') : '—'}</strong><span>portada indexada</span></div>
+<div><strong>${String(Math.round(t.clicks || 0))}</strong><span>clics (28 días)</span></div>
+<div><strong>${String(Math.round(t.impressions || 0))}</strong><span>impresiones (28 días)</span></div>
+<div><strong>${pct(t.ctr)}</strong><span>CTR medio</span></div>
+<div><strong>${t.position ? String(Math.round(t.position * 10) / 10).replace('.', ',') : '—'}</strong><span>posición media</span></div>
+</div>
+${sm.length ? html`<ul class="panel-briefs">${sm}</ul>` : ''}`;
+}
+
 export function controlPanelBody(ctx, data) {
   const { site } = ctx;
-  const { rows, briefs, avgScore, builtAt, repoUrl, queueSize } = data;
+  const { rows, briefs, avgScore, builtAt, repoUrl, queueSize, gsc } = data;
   const fmt = (iso) => (iso ? `${formatDateEs(iso, site.timezone)} ${new Intl.DateTimeFormat('es-ES', { timeStyle: 'short', timeZone: site.timezone }).format(new Date(iso))}` : '—');
   const grade = (s) => (s >= 85 ? 'good' : s >= 65 ? 'ok' : 'bad');
   const statusLabel = { published: 'Publicado', scheduled: 'Programado', draft: 'Borrador', archived: 'Archivado' };
@@ -281,6 +323,7 @@ export function controlPanelBody(ctx, data) {
 <div><strong class="seo ${grade(avgScore)}">${String(avgScore)}</strong><span>nota SEO media</span></div>
 <div><strong>${String(queueSize)}</strong><span>noticias recogidas</span></div>
 </div>
+${googleSection(gsc, fmt, repoUrl)}
 <h2>Acciones</h2>
 <p class="panel-note">Se abren en GitHub con tu cuenta. Nadie más puede usarlas.</p>
 <ul class="panel-actions">
@@ -291,13 +334,14 @@ export function controlPanelBody(ctx, data) {
 </ul>
 <h2>Artículos</h2>
 <div class="panel-table"><table>
-<thead><tr><th>SEO</th><th>Título</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr></thead>
+<thead><tr><th>SEO</th><th>Título</th><th>Estado</th><th>Google</th><th>Fecha</th><th>Acciones</th></tr></thead>
 <tbody>
 ${rows.map(
   (r) => html`<tr>
 <td><span class="seo ${grade(r.score)}" title="${r.tips || 'Cumple todas las comprobaciones'}">${String(r.score)}</span></td>
 <td>${r.status === 'published' ? html`<a href="/${r.slug}/">${r.title}</a>` : r.title}${r.tips ? html`<div class="panel-tip">Para subir la nota: ${r.tips}</div>` : ''}</td>
 <td><span class="state ${r.status}">${statusLabel[r.status] || r.status}</span></td>
+<td>${googleCell(r, gsc)}</td>
 <td>${fmt(r.date)}</td>
 <td><a href="${repoUrl}/edit/main/content/posts/${r.slug}.json" rel="noopener noreferrer" target="_blank">Editar</a></td>
 </tr>`,

@@ -1,0 +1,59 @@
+# .github/workflows/search-console.yml
+# Consulta diaria a Google Search Console (gratis): envía los sitemaps, comprueba si cada URL
+# está indexada (URL Inspection API) y descarga clics/impresiones. Guarda el resultado en
+# data/gsc/status.json y regenera la web para que la página /panel/ lo muestre.
+# La clave de la cuenta de servicio está en el secreto GSC_SERVICE_ACCOUNT (nunca en el repo).
+name: Search Console
+
+on:
+  schedule:
+    - cron: '35 5 * * *'   # cada día hacia las 06:35/07:35 Madrid
+  workflow_dispatch:
+
+concurrency:
+  group: blog-content
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Consultar Google Search Console
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$GSC_SERVICE_ACCOUNT" ]; then
+            echo "::warning::Falta el secreto GSC_SERVICE_ACCOUNT; no se consulta Search Console."
+            exit 0
+          fi
+          node src/cli.js gsc
+      - name: Guardar el estado y regenerar la web
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "blog-ai-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/gsc
+          if git diff --cached --quiet; then
+            echo "Sin cambios que guardar"
+            exit 0
+          fi
+          git commit -m "Search Console: estado $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 10))
+          done
+          # Los push con GITHUB_TOKEN no lanzan otros workflows: se pide el despliegue a mano.
+          gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}" || echo "::warning::No se pudo lanzar el despliegue"
