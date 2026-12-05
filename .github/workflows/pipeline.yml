@@ -21,6 +21,11 @@ on:
         default: publish
         type: choice
         options: [morning, publish, deploy]
+      max:
+        description: 'Solo para morning: número de temas a preparar sin límite diario (vacío = normal)'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: blog-content
@@ -72,9 +77,14 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BATCH_MAX: ${{ inputs.max }}
         run: |
           node src/cli.js collect
-          node src/cli.js generate
+          if [ -n "$BATCH_MAX" ]; then
+            node src/cli.js generate --max="$BATCH_MAX" --ignore-limit
+          else
+            node src/cli.js generate
+          fi
       - name: Guardar cambios en el repositorio
         run: |
           git config user.name "blog-ai-bot"

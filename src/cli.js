@@ -4,6 +4,7 @@
 // Ejemplos:
 //   node src/cli.js collect --force
 //   node src/cli.js generate --max=2 --dry-run
+//   node src/cli.js generate --max=15 --ignore-limit   (tanda grande, sin límite diario)
 //   node src/cli.js briefs                       (lista los encargos pendientes)
 //   node src/cli.js import-article --brief=data/briefs/x.json --article=/tmp/x.json
 //   node src/cli.js video-script --slug=mi-articulo
@@ -40,7 +41,8 @@ const COMMANDS = {
     const { generate } = await import('./pipeline/generate.js');
     const max = flags.max !== undefined ? Number(flags.max) : undefined;
     if (max !== undefined && (!Number.isInteger(max) || max < 0 || max > 20)) throw new Error('--max debe ser un entero entre 0 y 20');
-    await generate({ max, dryRun: Boolean(flags['dry-run']) });
+    const minSources = flags['min-sources'] !== undefined ? Number(flags['min-sources']) : undefined;
+    await generate({ max, dryRun: Boolean(flags['dry-run']), ignoreDailyLimit: Boolean(flags['ignore-limit']), minSources });
   },
   async briefs() {
     const { listBriefs } = await import('./pipeline/generate.js');
@@ -53,6 +55,7 @@ const COMMANDS = {
     await importArticle({
       briefFile: typeof flags.brief === 'string' ? flags.brief : undefined,
       articleFile: typeof flags.article === 'string' ? flags.article : undefined,
+      publishNow: Boolean(flags['publish-now']),
     });
   },
   async publish() {
