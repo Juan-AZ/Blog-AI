@@ -72,6 +72,7 @@ const PALETTES = {
   'coches-electricos': { a: '#10b981', b: '#22d3ee', bg1: '#031a17', bg2: '#06302a' },
   'inteligencia-artificial': { a: '#a78bfa', b: '#f472b6', bg1: '#0d0720', bg2: '#22104a' },
   tecnologia: { a: '#38bdf8', b: '#818cf8', bg1: '#04111f', bg2: '#0a2540' },
+  finanzas: { a: '#fbbf24', b: '#34d399', bg1: '#1a1004', bg2: '#33200a' },
 };
 export function coverPalette(categorySlug, color) {
   if (PALETTES[categorySlug]) return PALETTES[categorySlug];

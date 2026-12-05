@@ -37,6 +37,7 @@ export function jaccard(a, b) {
 const CATEGORY_HINTS = {
   'coches-electricos': ['electrico', 'electricos', 'electric', 'tesla', 'byd', 'bateria', 'battery', 'baterias', 'autonomia', 'carga', 'charging', 'cargador', 'vehiculo', 'vehicle', 'coche', 'coches', 'car', 'cars', 'robotaxi', 'waymo', 'rivian', 'polestar', 'hibrido'],
   'inteligencia-artificial': ['inteligencia', 'artificial', 'openai', 'chatgpt', 'anthropic', 'claude', 'gemini', 'deepmind', 'llm', 'modelo', 'model', 'agente', 'agentes', 'agents', 'copilot', 'grok', 'mistral', 'llama', 'genai', 'generativa'],
+  finanzas: ['bolsa', 'acciones', 'bursatil', 'cotizacion', 'nasdaq', 'wall', 'stock', 'stocks', 'shares', 'earnings', 'ipo', 'opv', 'bitcoin', 'cripto', 'criptomonedas', 'criptomoneda', 'crypto', 'ethereum', 'inversores', 'investors', 'dividendo', 'dividendos', 'mercados', 'markets', 'trading', 'etf', 'fondos', 'ibex', 'beneficios', 'trimestrales', 'fed', 'bce', 'valoracion'],
   tecnologia: ['chip', 'chips', 'semiconductor', 'robot', 'robotica', 'cuantico', 'cuantica', 'quantum', 'procesador', 'gpu', 'nvidia', 'satelite', 'smartphone', 'apple', 'samsung'],
 };
 
