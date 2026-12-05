@@ -1,0 +1,75 @@
+{
+  "id": "43254c5c-4609-493a-b7d1-3477ddf8b751",
+  "slug": "grafico-uso-miedo-inteligencia-artificial-paises",
+  "title": "Cuanto más usa un país la inteligencia artificial, más le preocupa: lo que revela un nuevo gráfico",
+  "excerpt": "Un gráfico que cruza datos de Microsoft y Pew Research muestra que Europa y Estados Unidos usan mucho la IA y también la temen. Israel, Corea del Sur y Singapur son la excepción.",
+  "body": "La inteligencia artificial está en todas partes, pero no todos los países la usan igual ni la miran con los mismos ojos. Un gráfico difundido por el divulgador tecnológico Ananth7e y analizado por [Xataka](https://www.xataka.com/robotica-e-ia/grafico-miedo-a-ia-cuanto-inteligencia-artificial-usa-pais-le-teme) cruza dos variables: **cuánto se usa la IA** en cada país y **cuánto preocupa**. La conclusión es llamativa: usarla más no significa temerla menos.\n\n## De dónde salen los datos\n\nEl gráfico combina dos fuentes:\n\n- **Uso:** el informe *AI Diffusion Report* de Microsoft del segundo trimestre de 2026, que estima el porcentaje de personas de 15 a 64 años que usan IA a partir de datos anónimos de sus productos, ajustados por población, acceso a internet y tipo de dispositivo.\n- **Preocupación:** la encuesta *Global Attitudes* de primavera de 2026 del **Pew Research Center**, con **42.151 entrevistas** en más de una treintena de países.\n\n## Los cuatro grupos de países\n\nEl cruce dibuja cuatro perfiles:\n\n1. **Mucho uso y poca preocupación:** Israel, Corea del Sur y Singapur. Israel es el único país encuestado donde hay más entusiastas que preocupados.\n2. **Mucho uso y mucha preocupación:** Europa, Estados Unidos y Canadá. Italia, Reino Unido, Polonia, Australia, Canadá y Estados Unidos son los más inquietos. **España**, junto a Alemania y Suecia, se sitúa algo por debajo de la línea media de preocupación, dentro de este grupo.\n3. **Poco uso y poca preocupación:** Japón, India, Pakistán, Bangladés, Sri Lanka, Tailandia y Turquía.\n4. **Poco uso y mucha preocupación:** buena parte de Latinoamérica, Indonesia, Kenia y Grecia.\n\n## Las cifras que lo explican\n\nSegún los datos recogidos, el **40 %** de la población de las economías avanzadas está más preocupada que entusiasmada con la IA, frente al **31 %** en los países de renta media.\n\n[[infografia]]\n\nUn estudio de la Universidad de Melbourne y KPMG añade otra pista: en las economías emergentes, el **57 %** confía en la IA, frente al 39 % en el resto. Una posible explicación es que allí la IA aporta más beneficio relativo. Y el bajo uso en algunos países puede reflejar falta de acceso más que falta de interés.\n\n## Por qué el miedo no baja con el uso\n\nQuien usa la IA a diario conoce mejor sus capacidades y también sus riesgos: desde la pérdida de empleos hasta la desinformación o los ciberataques. En Europa, además, el debate público y regulatorio es intenso. Singapur ofrece un contraejemplo: su Gobierno responde a los temores laborales con formación y recualificación de adultos.\n\n## Lo que deberían aprender los gobiernos\n\nLa lección del gráfico es que la confianza en la IA no se gana solo con inversión y adopción. Hacen falta regulación clara y formación para que la población sepa aprovecharla y entienda sus límites. Para España, que la usa mucho pero se preocupa algo menos que sus vecinos, el reto es mantener ese equilibrio a medida que la IA entra en más empleos y servicios públicos.",
+  "status": "published",
+  "category": "inteligencia-artificial",
+  "tags": [
+    "inteligencia artificial",
+    "encuestas",
+    "Pew Research",
+    "Microsoft",
+    "sociedad"
+  ],
+  "author": "redaccion",
+  "cover": {
+    "src": "covers/2026/12/grafico-uso-miedo-inteligencia-artificial-paises.jpg",
+    "alt": "Mapa del mundo formado por puntos de datos luminosos",
+    "caption": "",
+    "credit": ""
+  },
+  "seo": {
+    "title": "Uso y miedo a la IA por países: lo que dice el gráfico",
+    "description": "Un gráfico con datos de Microsoft y Pew Research cruza el uso y la preocupación por la IA en cada país. España, Europa y EE. UU. la usan y la temen. Claves.",
+    "noindex": false
+  },
+  "sources": [
+    {
+      "name": "Xataka",
+      "title": "El gráfico del miedo a la IA: cuanto más inteligencia artificial usa un país, más le teme",
+      "url": "https://www.xataka.com/robotica-e-ia/grafico-miedo-a-ia-cuanto-inteligencia-artificial-usa-pais-le-teme"
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Qué países usan mucho la IA y la temen poco?",
+      "a": "Israel, Corea del Sur y Singapur, según el cruce de datos de Microsoft y Pew Research."
+    },
+    {
+      "q": "¿Dónde está España en el gráfico?",
+      "a": "En el grupo de mucho uso y mucha preocupación, aunque algo por debajo de la línea media de preocupación, junto a Alemania y Suecia."
+    }
+  ],
+  "infographic": {
+    "title": "Población más preocupada que entusiasmada por la IA",
+    "unit": "%",
+    "source": "Pew Research Center, vía Xataka",
+    "items": [
+      {
+        "label": "Economías avanzadas",
+        "value": 40
+      },
+      {
+        "label": "Países de renta media",
+        "value": 31
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "bc278deadab15c00"
+  ],
+  "socialText": {
+    "twitter": "Más uso de IA no significa menos miedo: Europa y EE. UU. la usan mucho y también la temen. Israel, Corea del Sur y Singapur son la excepción. #IA #inteligenciaartificial",
+    "instagram": "¿Qué países usan más la IA y cuáles la temen más? Un gráfico con datos de Microsoft y Pew Research revela que en Europa y EE. UU. el uso y la preocupación van de la mano. España está en ese grupo. #IA #inteligenciaartificial #sociedad #datos #tecnologia #encuestas",
+    "facebook": "Cuanto más usa un país la IA, más le preocupa. Te explicamos el gráfico que cruza datos de Microsoft y Pew Research y dónde queda España.",
+    "linkedin": "El cruce de datos de uso (Microsoft) y percepción (Pew Research) muestra que la adopción de la IA no reduce la preocupación social. Formación y regulación clara parecen tan necesarias como la inversión para generar confianza."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:36.290Z",
+  "updatedAt": "2026-12-05T11:09:36.290Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:36.081Z"
+}
