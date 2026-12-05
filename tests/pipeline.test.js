@@ -85,3 +85,21 @@ test('safeFetchText bloquea destinos privados antes de conectar', async () => {
   await assert.rejects(() => safeFetchText('http://localhost:1/feed'), /no permitido/);
   await assert.rejects(() => safeFetchText('file:///etc/passwd'), /Protocolo/);
 });
+
+test('modo barato: Haiku sin fallback; Opus/Sonnet con fallback', async () => {
+  const { fallbackParams } = await import('../src/pipeline/claude.js');
+  assert.deepEqual(fallbackParams('claude-haiku-5-5'), {});
+  assert.equal(fallbackParams('claude-opus-5-5').fallbacks, 'default');
+  assert.equal(fallbackParams('claude-sonnet-5-5').fallbacks, 'default');
+});
+
+test('configuración por defecto de coste mínimo', async () => {
+  const { getSiteConfig } = await import('../src/lib/config.js');
+  const site = await getSiteConfig({ reload: true });
+  if (!process.env.CLAUDE_MODEL) assert.equal(site.generation.model, 'claude-haiku-5-5');
+  assert.equal(site.generation.webResearch, false);
+  assert.equal(site.video.enabled, false);
+  assert.ok(site.schedule.maxArticlesPerDay <= 3);
+  const { generateVideoScript } = await import('../src/video/script.js');
+  await assert.rejects(() => generateVideoScript({}), /desactivados/);
+});

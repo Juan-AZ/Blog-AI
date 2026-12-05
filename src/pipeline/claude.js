@@ -10,6 +10,14 @@ import { createLogger } from '../lib/log.js';
 
 const log = createLogger('claude');
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
+// Modelos que admiten el reintento automático en otro modelo si hay un rechazo de seguridad.
+// Claude Haiku 5.5 (el modo barato por defecto) no lo admite: se envía la petición sin él.
+const FALLBACK_MODELS = /^claude-(opus-5-5|opus-5|sonnet-5-5|fable-5-[12]|fable-5)$/;
+
+/** Parámetros de fallback solo para los modelos que lo soportan. */
+export function fallbackParams(model) {
+  return FALLBACK_MODELS.test(String(model)) ? { betas: [FALLBACK_BETA], fallbacks: 'default' } : {};
+}
 
 let client = null;
 function getClient() {
@@ -134,7 +142,9 @@ function describeApiError(err) {
  * Paso 1: investigación con búsqueda web. Devuelve notas en texto (o '' si falla o está desactivado).
  */
 export async function researchTopic(topic, site) {
-  if (site.generation.webResearch === false || process.env.CLAUDE_WEB_RESEARCH === 'false') return '';
+  // Desactivada por defecto (modo barato): cada búsqueda web se factura aparte.
+  const enabled = process.env.CLAUDE_WEB_RESEARCH ? process.env.CLAUDE_WEB_RESEARCH === 'true' : site.generation.webResearch === true;
+  if (!enabled) return '';
   const anthropic = getClient();
   const messages = [
     {
@@ -152,8 +162,7 @@ Investiga en la web para confirmar los hechos clave en fuentes primarias (comuni
       const stream = anthropic.beta.messages.stream({
         model: site.generation.model,
         max_tokens: 16000,
-        betas: [FALLBACK_BETA],
-        fallbacks: 'default',
+        ...fallbackParams(site.generation.model),
         thinking: { type: 'adaptive' },
         output_config: { effort: 'medium' },
         system: systemPrompt(site),
@@ -201,11 +210,10 @@ Escribe el artículo siguiendo las reglas editoriales y devuelve el JSON pedido.
     const stream = anthropic.beta.messages.stream({
       model: site.generation.model,
       max_tokens: 32000,
-      betas: [FALLBACK_BETA],
-      fallbacks: 'default',
+      ...fallbackParams(site.generation.model),
       thinking: { type: 'adaptive' },
       output_config: {
-        effort: site.generation.effort || 'high',
+        effort: site.generation.effort || 'medium',
         format: { type: 'json_schema', schema: articleSchema(categories) },
       },
       system: systemPrompt(site),

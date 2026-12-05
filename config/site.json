@@ -47,16 +47,21 @@
   },
   "schedule": {
     "collectHours": [8, 12],
-    "publishSlots": ["16:00", "16:45", "17:30", "18:15", "19:00", "19:45"],
-    "maxArticlesPerRun": 3,
-    "maxArticlesPerDay": 6
+    "publishSlots": ["16:00", "17:00", "18:00"],
+    "maxArticlesPerRun": 2,
+    "maxArticlesPerDay": 3
   },
   "generation": {
-    "model": "claude-opus-5-5",
-    "effort": "high",
-    "minWords": 700,
-    "maxWords": 1400,
+    "_comment": "Modo de coste mínimo. Para más calidad: model claude-sonnet-5-5 o claude-opus-5-5 y webResearch true.",
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "webResearch": false,
+    "minWords": 600,
+    "maxWords": 1000,
     "autoPublish": true
+  },
+  "video": {
+    "enabled": false
   },
   "cover": {
     "provider": "template"

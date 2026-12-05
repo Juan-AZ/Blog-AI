@@ -11,14 +11,14 @@ Blog de noticias en español sobre **inteligencia artificial, tecnología avanza
 ## Cómo funciona
 
 ```
- 08:00 y 12:00 (Madrid)                    16:00 – 19:45 (Madrid)
+ 08:00 y 12:00 (Madrid)                    16:00 – 18:00 (Madrid)
 ┌───────────────────────┐   ┌──────────────────────────────────────────────────────┐
 │ collect               │   │ publish → build → deploy → IndexNow → redes sociales │
-│  RSS + Google News +  │   │  (cada artículo tiene su franja: 16:00, 16:45, ...)  │
+│  RSS + Google News +  │   │  (cada artículo tiene su franja: 16:00, 17:00, 18:00)│
 │  YouTube (sources.yaml)│  └──────────────────────────────────────────────────────┘
 │ generate              │
 │  agrupa por temas →   │          Panel privado (npm run admin)
-│  investiga (web) →    │          crear / editar / programar / subir imágenes
+│  (investiga: opcional)│          crear / editar / programar / subir imágenes
 │  redacta con Claude → │          → "Sincronizar con GitHub" → despliegue automático
 │  portada → programado │
 └───────────────────────┘
@@ -26,11 +26,11 @@ Blog de noticias en español sobre **inteligencia artificial, tecnología avanza
 
 1. **Recogida** (`collect`). Lee los feeds de [`config/sources.yaml`](config/sources.yaml): 19 medios, 5 búsquedas de Google News y 21 canales de YouTube, entre ellos el de Jon Hernández. Solo guarda **título, extracto, fecha y enlace**. Nunca copia el artículo completo (ver [la investigación legal](docs/investigacion-fuentes-y-youtube.md)). Respeta un intervalo mínimo entre consultas, usa ETag/Last-Modified e incluye protección anti-SSRF.
 2. **Temas** (`generate`). Agrupa las noticias que hablan de lo mismo. Un tema se considera válido cuando lo publican al menos dos fuentes; las fuentes oficiales y los canales principales cuentan doble. Descarta los temas ya cubiertos en las últimas 72 h.
-3. **Redacción.** Claude (`claude-opus-5-5`) primero investiga con búsqueda web en fuentes primarias y después escribe un artículo **original** con salida estructurada: titular, entradilla, cuerpo en Markdown con secciones, preguntas frecuentes, datos para una infografía, etiquetas, título y descripción SEO, y textos para cada red social. Cada artículo enlaza sus fuentes e incluye una nota de transparencia sobre el uso de IA.
+3. **Redacción.** Claude escribe un artículo **original** con salida estructurada: titular, entradilla, cuerpo en Markdown con secciones, preguntas frecuentes, datos para una infografía, etiquetas, título y descripción SEO, y textos para cada red social. Opcionalmente puede investigar antes con búsqueda web en fuentes primarias (`generation.webResearch`). Cada artículo enlaza sus fuentes e incluye una nota de transparencia sobre el uso de IA.
 4. **Portada.** Se genera automáticamente. Por defecto es una plantilla gráfica única por artículo, gratis. Opcionalmente puede ser una ilustración generada con IA.
 5. **Publicación por la tarde.** Los artículos programados se publican en su franja. Después se regenera el sitio, se despliega en Cloudflare Pages, se avisa a los buscadores con IndexNow y se publica en X (y en el resto de redes configuradas).
 
-Límites por defecto: 3 artículos por tanda y 6 al día. Se cambian en [`config/site.json`](config/site.json) (`schedule`).
+Por defecto el blog arranca en **modo de coste mínimo**: modelo `claude-haiku-5-5` con esfuerzo medio, sin investigación web previa, 2 artículos por tanda y 3 al día (franjas 16:00, 17:00 y 18:00) y sin guiones de YouTube. Todo se cambia en [`config/site.json`](config/site.json) (`generation`, `schedule` y `video`). Para más calidad, pon `generation.model` en `claude-sonnet-5-5` o `claude-opus-5-5` y `generation.webResearch` en `true`.
 
 ## Estructura del repositorio
 
@@ -81,7 +81,7 @@ Necesitas Node.js 22 o superior.
 ```bash
 npm ci
 cp .env.example .env        # rellena al menos SITE_URL y ANTHROPIC_API_KEY
-npm test                    # 34 pruebas
+npm test                    # 36 pruebas
 npm run build               # genera dist/
 npm run serve               # vista previa en http://localhost:8080
 ```
@@ -210,13 +210,21 @@ La propuesta completa está en [docs/investigacion-fuentes-y-youtube.md](docs/in
 
 Lo que ya está hecho es el primer paso: `node src/cli.js video-script` genera el guion (gancho, segmentos con narración, texto en pantalla y visual, título, descripción, etiquetas y texto de miniatura) en `data/videos/`. Los siguientes pasos son la voz (TTS), el montaje y la subida.
 
+**Desactivado por defecto para ahorrar costes.** Para activarlo pon `video.enabled` en `true` en `config/site.json`, o genera un guion suelto con `node src/cli.js video-script --force`.
+
 ## Costes orientativos
 
-- **Redacción:** con `claude-opus-5-5` (4 $ por millón de tokens de entrada y 20 $ por millón de salida), cada artículo con investigación web cuesta unos 0,30–0,50 $. A 6 artículos al día salen unos 60–90 $ al mes. Para abaratarlo:
-  - Bajar `generation.effort` a `medium`.
-  - Desactivar la investigación web (`CLAUDE_WEB_RESEARCH=false`).
-  - Cambiar el modelo con `CLAUDE_MODEL`.
-- **Hosting y automatización:** Cloudflare Pages y GitHub Actions entran en sus planes gratuitos con este volumen.
+Son estimaciones con los precios de la API, no consumos medidos.
+
+| Modo | Configuración | Coste por artículo | Al mes (3 al día) |
+|---|---|---|---|
+| **Mínimo (por defecto)** | `claude-haiku-5-5`, esfuerzo medio, sin investigación web | ~0,004 $ | **< 1 $** |
+| Equilibrado | `claude-sonnet-5-5` + investigación web | ~0,05–0,10 $ | ~5–9 $ |
+| Máxima calidad | `claude-opus-5-5` + investigación web, esfuerzo alto | ~0,30–0,50 $ | ~30–45 $ |
+
+- **Gratis:** Cloudflare Pages, GitHub Actions (repositorio con este volumen), portadas de plantilla, IndexNow y la publicación en X dentro del plan gratuito de su API.
+- **Desactivado por defecto:** guiones de YouTube (`video.enabled`), portadas con IA (`COVER_PROVIDER=openai`) e investigación web (`generation.webResearch` o `CLAUDE_WEB_RESEARCH=true`).
+- La Batch API no compensa a este volumen: el ahorro sería de céntimos y retrasaría la publicación.
 
 ## Pendiente de rellenar antes de abrir al público
 

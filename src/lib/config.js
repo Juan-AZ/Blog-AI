@@ -62,8 +62,9 @@ export async function getSiteConfig({ reload = false } = {}) {
   if (process.env.SITE_URL) site.url = process.env.SITE_URL;
   site.url = String(site.url).replace(/\/+$/, '');
   site.timezone = site.timezone || 'Europe/Madrid';
-  site.schedule = { collectHours: [8, 12], publishSlots: ['17:00'], maxArticlesPerRun: 3, maxArticlesPerDay: 6, ...(site.schedule || {}) };
-  site.generation = { model: 'claude-opus-5-5', effort: 'high', minWords: 700, maxWords: 1400, autoPublish: true, ...(site.generation || {}) };
+  site.schedule = { collectHours: [8, 12], publishSlots: ['17:00'], maxArticlesPerRun: 2, maxArticlesPerDay: 3, ...(site.schedule || {}) };
+  site.generation = { model: 'claude-haiku-5-5', effort: 'medium', minWords: 600, maxWords: 1000, autoPublish: true, webResearch: false, ...(site.generation || {}) };
+  site.video = { enabled: false, ...(site.video || {}) };
   if (process.env.CLAUDE_MODEL) site.generation.model = process.env.CLAUDE_MODEL;
   site.cover = { provider: 'template', ...(site.cover || {}) };
   if (process.env.COVER_PROVIDER) site.cover.provider = process.env.COVER_PROVIDER;

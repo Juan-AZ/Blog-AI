@@ -1,7 +1,7 @@
 # .github/workflows/pipeline.yml
 # Automatización diaria (hora de Madrid, con cambio de horario resuelto por código):
 #   - 08:00 y 12:00 -> recoger noticias y redactar artículos (quedan programados para la tarde)
-#   - 16:00-20:00   -> publicar los programados, generar el sitio, desplegar, IndexNow y redes
+#   - 16:00-18:00   -> publicar los programados, generar el sitio, desplegar, IndexNow y redes
 # GitHub programa en UTC, así que se lanzan las dos horas UTC posibles y el script comprueba
 # la hora real de Madrid para ejecutar solo una vez.
 name: Pipeline de contenido
@@ -9,7 +9,7 @@ name: Pipeline de contenido
 on:
   schedule:
     - cron: '2 6,7,10,11 * * *'        # recogida + redacción (08:00 / 12:00 Madrid)
-    - cron: '5,20,35,50 14-19 * * *'   # publicación por la tarde
+    - cron: '5 14-17 * * *'            # publicación por la tarde (franjas 16:00, 17:00 y 18:00 Madrid)
   workflow_dispatch:
     inputs:
       task:

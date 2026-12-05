@@ -54,7 +54,7 @@ const COMMANDS = {
   },
   async 'video-script'(flags) {
     const { generateVideoScript } = await import('./video/script.js');
-    await generateVideoScript({ slug: typeof flags.slug === 'string' ? flags.slug : undefined, weekly: Boolean(flags.weekly) });
+    await generateVideoScript({ slug: typeof flags.slug === 'string' ? flags.slug : undefined, weekly: Boolean(flags.weekly), force: Boolean(flags.force) });
   },
   async 'is-local-hour'(flags, positional) {
     const site = await getSiteConfig();
