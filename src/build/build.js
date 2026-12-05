@@ -119,9 +119,14 @@ async function processMedia(relPath, cacheMap) {
   return info;
 }
 
+function escapeXml(v) {
+  return String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
+}
+
 async function buildBrandAssets(site, dist) {
-  const initial = (site.name.trim()[0] || 'B').toUpperCase();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4f46e5"/><text x="256" y="345" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="300" font-weight="800" fill="#ffffff">${initial}</text></svg>`;
+  // Icono de marca "Pulso": cuadrado verde redondeado con "go" y el punto amarillo que late en la web.
+  const mark = escapeXml(site.name.trim().slice(0, 2).toLowerCase() || 'go');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#0b8a55"/><text x="246" y="338" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, 'DejaVu Sans', Arial, sans-serif" font-size="250" font-weight="800" fill="#ffffff">${mark}</text><circle cx="404" cy="108" r="56" fill="#ffd23f"/></svg>`;
   const assets = path.join(dist, 'assets');
   await ensureDir(assets);
   await writeFileAtomic(path.join(dist, 'favicon.svg'), svg);
@@ -142,8 +147,8 @@ async function buildBrandAssets(site, dist) {
     lang: site.language || 'es',
     start_url: `${BASE_PATH}/`,
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#4f46e5',
+    background_color: '#f1f8f4',
+    theme_color: '#0b8a55',
     icons: [
       { src: `${BASE_PATH}/assets/icon-192.png`, sizes: '192x192', type: 'image/png' },
       { src: `${BASE_PATH}/assets/logo.png`, sizes: '512x512', type: 'image/png' },
@@ -195,7 +200,8 @@ export async function build(options = {}) {
   await fs.rm(dist, { recursive: true, force: true });
   await ensureDir(dist);
 
-  const css = await fs.readFile(path.join(ASSETS_DIR, 'style.css'), 'utf8');
+  // Las url(/assets/...) del CSS van en línea y applyBasePath no las ve: se ajustan aquí, antes del hash CSP.
+  const css = (await fs.readFile(path.join(ASSETS_DIR, 'style.css'), 'utf8')).replaceAll('url(/assets/', `url(${BASE_PATH}/assets/`);
   const styleHash = `sha256-${crypto.createHash('sha256').update(css).digest('base64')}`;
   const socialLinks = Object.entries(site.social || {})
     .filter(([, url]) => typeof url === 'string' && /^https:\/\//.test(url))
@@ -215,6 +221,7 @@ export async function build(options = {}) {
     pages: pages.filter((p) => p.footer !== false),
     socialLinks,
     coverInfo: new Map(),
+    allPosts: posts,
   };
 
   // 1) Imágenes: portadas, imágenes del cuerpo e imágenes OG.
@@ -278,10 +285,17 @@ export async function build(options = {}) {
   const searchIndex = [];
   const tagMap = new Map();
   const infographicDir = path.join(dist, 'media', 'infografias');
+  // Se renderiza todo antes para que las tarjetas (relacionados, portada) conozcan los minutos de lectura.
+  const rendered = new Map();
+  for (const post of posts) {
+    const r = renderMarkdown(post.body, { resolveImage, siteHost });
+    const stats = readingStats(r.text);
+    rendered.set(post.id, { ...r, stats });
+    post._minutes = stats.minutes;
+  }
   for (const post of posts) {
     const url = SEO.absoluteUrl(site, `/${post.slug}/`);
-    const { html: contentHtml, toc, text } = renderMarkdown(post.body, { resolveImage, siteHost });
-    const stats = readingStats(text);
+    const { html: contentHtml, toc, text, stats } = rendered.get(post.id);
     contentById.set(post.id, contentHtml);
     for (const tag of post.tags) {
       const ts = slugify(tag);
@@ -323,6 +337,7 @@ export async function build(options = {}) {
         description: post.seo?.description || post.excerpt,
         noindex: post.seo?.noindex,
         ogType: 'article',
+        section: post.category,
         image: info ? { src: info.og, alt: post.cover?.alt || post.title } : null,
         preloadImage: info,
         article: {
@@ -377,6 +392,7 @@ export async function build(options = {}) {
       posts: posts.filter((p) => p.category === slug),
       crumbs: [{ name: 'Portada', url: '/' }, { name: c.name, url: `/categoria/${slug}/` }],
       feed: { slug },
+      section: slug,
     })),
     ...[...tagMap.entries()].map(([slug, t]) => ({
       base: `/etiqueta/${slug}/`,
@@ -414,7 +430,8 @@ export async function build(options = {}) {
           prev,
           next,
           jsonLd: SEO.graph(SEO.collectionLd(site, { url: SEO.absoluteUrl(site, p), name: title, description: arch.description }), SEO.breadcrumbLd(site, arch.crumbs)),
-          body: String(T.archiveBody(ctx, { title, description: n === 1 ? arch.description : '', posts: chunks[i], prev, next, crumbs: arch.crumbs })),
+          section: arch.section,
+          body: String(T.archiveBody(ctx, { title, description: n === 1 ? arch.description : '', posts: chunks[i], prev, next, crumbs: arch.crumbs, total: arch.posts.length, chipsFrom: arch.section ? arch.posts : null, path: p })),
         }),
       );
     }
@@ -449,6 +466,9 @@ export async function build(options = {}) {
   await writeFileAtomic(path.join(dist, '404.html'), applyBasePath(T.layout(ctx, { path: '/404.html', title: 'Página no encontrada', description: '', noindex: true, body: String(T.notFoundBody(ctx, posts.slice(0, 5))) })));
   await ensureDir(path.join(dist, 'assets'));
   await fs.copyFile(path.join(ASSETS_DIR, 'search.js'), path.join(dist, 'assets', 'search.js'));
+  await fs.copyFile(path.join(ASSETS_DIR, 'theme.js'), path.join(dist, 'assets', 'theme.js'));
+  await ensureDir(path.join(dist, 'assets', 'fonts'));
+  for (const f of ['plus-jakarta-sans.woff2', 'OFL.txt']) await fs.copyFile(path.join(ASSETS_DIR, 'fonts', f), path.join(dist, 'assets', 'fonts', f));
   if (analytics.enabled) await fs.copyFile(path.join(ASSETS_DIR, 'gt.js'), path.join(dist, 'assets', 'gt.js'));
   await writeFileAtomic(path.join(dist, 'search-index.json'), JSON.stringify(searchIndex));
   await writeFileAtomic(path.join(dist, 'feed.xml'), buildRss(site, posts, { title: site.name, description: site.description, selfPath: '/feed.xml' }, contentById, coverUrl));
