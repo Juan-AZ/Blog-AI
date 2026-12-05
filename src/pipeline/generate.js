@@ -63,7 +63,7 @@ export async function listBriefs(now = new Date()) {
 }
 
 /** Convierte el artículo redactado en un post programado (común a los dos modos). */
-export async function saveArticleForTopic(topic, art, site, { now = new Date(), takenSlots = [] } = {}) {
+export async function saveArticleForTopic(topic, art, site, { now = new Date(), takenSlots = [], publishNow = false } = {}) {
   validateArticle(art, Object.keys(site.categories));
   const existingSlugs = new Set((await listPosts()).map((p) => p.slug));
   const slug = uniqueSlug(slugify(art.slug || art.title), existingSlugs);
@@ -94,8 +94,10 @@ export async function saveArticleForTopic(topic, art, site, { now = new Date(), 
       title: art.title.slice(0, 160),
       excerpt: art.excerpt.slice(0, 400),
       body: art.body_markdown,
-      status: autoPublish ? 'scheduled' : 'draft',
-      publishAt: autoPublish ? publishAt.toISOString() : null,
+      // publishNow: publicación inmediata (p. ej. para la tanda inicial que rellena el blog).
+      status: publishNow ? 'published' : autoPublish ? 'scheduled' : 'draft',
+      publishAt: publishNow ? null : autoPublish ? publishAt.toISOString() : null,
+      publishedAt: publishNow ? now.toISOString() : null,
       category: art.category,
       tags: (art.tags || []).slice(0, 8).map((t) => String(t).slice(0, 40)),
       cover,
@@ -148,7 +150,7 @@ async function writeBrief(topic, site, now) {
 }
 
 /**
- * @param {{max?: number, dryRun?: boolean, now?: Date}} [options]
+ * @param {{max?: number, dryRun?: boolean, now?: Date, ignoreDailyLimit?: boolean, minSources?: number, mode?: string}} [options]
  */
 export async function generate(options = {}) {
   const now = options.now || new Date();
@@ -163,7 +165,7 @@ export async function generate(options = {}) {
 
   const autoToday = posts.filter((p) => p.origin === 'auto' && localDateKey(new Date(p.createdAt), site.timezone) === today);
   const maxPerDay = Math.min(Number(site.schedule.maxArticlesPerDay) || 6, Number(schedule.max_articles_per_day) || 6);
-  const remainingToday = Math.max(0, maxPerDay - autoToday.length - pendingBriefs.length);
+  const remainingToday = options.ignoreDailyLimit ? Infinity : Math.max(0, maxPerDay - autoToday.length - pendingBriefs.length);
   const max = Math.min(options.max ?? site.schedule.maxArticlesPerRun ?? 3, remainingToday);
   if (max <= 0) {
     log.info(`Límite diario alcanzado (${maxPerDay} artículos automáticos o encargos hoy). No se genera nada.`);
@@ -178,7 +180,7 @@ export async function generate(options = {}) {
   ];
   const freshItems = queue.items.filter((i) => !i.used);
   const topics = clusterTopics(freshItems, {
-    minSources: Number(schedule.min_sources_per_topic) || 2,
+    minSources: Number(options.minSources) || Number(schedule.min_sources_per_topic) || 2,
     validCategories: Object.keys(site.categories),
     now,
   })
@@ -240,7 +242,7 @@ export async function generate(options = {}) {
  * Importa un artículo redactado por una sesión de Claude Code a partir de su encargo.
  * Valida el JSON, crea la portada, lo programa y borra el encargo.
  */
-export async function importArticle({ briefFile, articleFile, now = new Date() }) {
+export async function importArticle({ briefFile, articleFile, now = new Date(), publishNow = false }) {
   if (!briefFile || !articleFile) throw new Error('Uso: import-article --brief=data/briefs/<id>.json --article=<fichero.json>');
   const briefPath = path.resolve(briefFile);
   const rel = path.relative(PATHS.briefs, briefPath);
@@ -256,7 +258,7 @@ export async function importArticle({ briefFile, articleFile, now = new Date() }
   const site = await getSiteConfig();
   const posts = await listPosts();
   const takenSlots = posts.filter((p) => p.status === 'scheduled' && p.publishAt).map((p) => p.publishAt);
-  const post = await saveArticleForTopic(brief.topic, art, site, { now, takenSlots });
+  const post = await saveArticleForTopic(brief.topic, art, site, { now, takenSlots, publishNow });
 
   const covered = await readJson(COVERED_FILE, { topics: [] });
   covered.topics.push({ title: brief.topic.title, key: brief.topic.key, at: now.toISOString(), slug: post.slug });
