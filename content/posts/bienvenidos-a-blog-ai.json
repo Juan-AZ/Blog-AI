@@ -1,0 +1,54 @@
+{
+  "id": "e897787e-ead1-4c9a-b8d4-0bfdaef0e4cc",
+  "slug": "bienvenidos-a-blog-ai",
+  "title": "Bienvenidos a Blog AI: así cubriremos la actualidad de la IA y el coche eléctrico",
+  "excerpt": "Presentamos Blog AI, un medio en español sobre inteligencia artificial, tecnología avanzada y movilidad eléctrica, con noticias diarias elaboradas por nuestra redacción.",
+  "body": "Arrancamos **Blog AI**, un proyecto dedicado a contar cada día lo más importante de la inteligencia artificial, la tecnología avanzada y los coches eléctricos.\n\n## Qué vas a encontrar\n\n- Noticias diarias explicadas con contexto.\n- Análisis de lanzamientos de modelos de IA, chips y baterías.\n- Comparativas y datos sobre movilidad eléctrica.\n\n[[infografia]]\n\n## Cómo trabajamos\n\nRevisamos cada mañana decenas de fuentes y por la tarde publicamos artículos propios. Siempre enlazamos a las fuentes.\n\n## Síguenos\n\nPronto estaremos en X, Instagram, TikTok y YouTube.",
+  "status": "published",
+  "category": "inteligencia-artificial",
+  "tags": [
+    "Blog AI",
+    "Inteligencia artificial"
+  ],
+  "author": "redaccion",
+  "cover": {
+    "src": "covers/2026/12/bienvenidos-a-blog-ai.jpg",
+    "alt": "Bienvenidos a Blog AI: así cubriremos la actualidad de la IA y el coche eléctrico",
+    "caption": "",
+    "credit": ""
+  },
+  "seo": {
+    "title": "Bienvenidos a Blog AI",
+    "description": "Presentamos Blog AI: noticias diarias en español sobre inteligencia artificial, tecnología avanzada y coches eléctricos.",
+    "noindex": false
+  },
+  "sources": [],
+  "faq": [],
+  "infographic": {
+    "title": "Temas que cubriremos (peso editorial)",
+    "unit": "%",
+    "source": "Blog AI",
+    "items": [
+      {
+        "label": "Inteligencia artificial",
+        "value": 50
+      },
+      {
+        "label": "Tecnología avanzada",
+        "value": 25
+      },
+      {
+        "label": "Coches eléctricos",
+        "value": 25
+      }
+    ]
+  },
+  "origin": "manual",
+  "sourceItemIds": [],
+  "socialText": {},
+  "social": {},
+  "createdAt": "2026-12-05T07:42:54.366Z",
+  "updatedAt": "2026-12-05T07:42:54.366Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T07:00:00.000Z"
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.admin/
+data/cache/
+data/state/*.lock
+*.log
+.DS_Store

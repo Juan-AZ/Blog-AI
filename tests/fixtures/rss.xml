@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel><title>Medio de prueba</title>
+<item>
+<title>OpenAI presenta un nuevo modelo de razonamiento &amp; agentes</title>
+<link>https://medio.example/openai-modelo?utm_source=rss</link>
+<description><![CDATA[<p>Resumen <b>breve</b> de la noticia.</p><script>alert(1)</script>]]></description>
+<content:encoded><![CDATA[<p>TEXTO COMPLETO QUE NO DEBE USARSE</p>]]></content:encoded>
+<pubDate>Fri, 04 Dec 2026 10:00:00 GMT</pubDate>
+<dc:creator>Ana</dc:creator>
+<guid>https://medio.example/openai-modelo</guid>
+</item>
+<item>
+<title>BYD lanza una batería de estado sólido</title>
+<link>javascript:alert(1)</link>
+<description>Enlace malicioso</description>
+</item>
+</channel></rss>

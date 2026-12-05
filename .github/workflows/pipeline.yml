@@ -1,0 +1,132 @@
+# .github/workflows/pipeline.yml
+# Automatización diaria (hora de Madrid, con cambio de horario resuelto por código):
+#   - 08:00 y 12:00 -> recoger noticias y redactar artículos (quedan programados para la tarde)
+#   - 16:00-20:00   -> publicar los programados, generar el sitio, desplegar, IndexNow y redes
+# GitHub programa en UTC, así que se lanzan las dos horas UTC posibles y el script comprueba
+# la hora real de Madrid para ejecutar solo una vez.
+name: Pipeline de contenido
+
+on:
+  schedule:
+    - cron: '2 6,7,10,11 * * *'        # recogida + redacción (08:00 / 12:00 Madrid)
+    - cron: '5,20,35,50 14-19 * * *'   # publicación por la tarde
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'Tarea a ejecutar'
+        required: true
+        default: publish
+        type: choice
+        options: [morning, publish, deploy]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-content
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+      COVER_PROVIDER: ${{ vars.COVER_PROVIDER }}
+      SOCIAL_NETWORKS: ${{ vars.SOCIAL_NETWORKS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+
+      - name: Decidir tarea
+        id: task
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "name=${{ inputs.task }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "2 6,7,10,11 * * *" ]; then
+            if node src/cli.js is-local-hour 8 12; then echo "name=morning" >> "$GITHUB_OUTPUT"; else echo "name=skip" >> "$GITHUB_OUTPUT"; fi
+          else
+            echo "name=publish" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Recoger noticias y redactar
+        if: steps.task.outputs.name == 'morning'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          node src/cli.js collect
+          node src/cli.js generate
+
+      - name: Publicar artículos programados
+        id: publish
+        if: steps.task.outputs.name == 'publish' || steps.task.outputs.name == 'deploy'
+        run: |
+          node src/cli.js publish
+          if [ -n "$(git status --porcelain content)" ] || [ "${{ steps.task.outputs.name }}" = "deploy" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Caché de imágenes optimizadas
+        if: steps.publish.outputs.changed == 'true'
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: media-${{ hashFiles('content/media/**') }}
+          restore-keys: media-
+
+      - name: Generar sitio
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node src/cli.js build
+
+      - name: Desplegar en Cloudflare Pages
+        if: steps.publish.outputs.changed == 'true' && vars.CF_PAGES_PROJECT != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=main --commit-dirty=true
+
+      - name: Avisar a buscadores (IndexNow) y publicar en redes
+        if: steps.publish.outputs.changed == 'true' && vars.CF_PAGES_PROJECT != ''
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: |
+          sleep 30
+          node src/cli.js indexnow
+          node src/cli.js social
+
+      - name: Guardar cambios en el repositorio
+        if: steps.task.outputs.name != 'skip'
+        run: |
+          git config user.name "blog-ai-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content data/state data/queue data/videos
+          if git diff --cached --quiet; then
+            echo "Sin cambios que guardar"
+          else
+            git commit -m "Contenido: ${{ steps.task.outputs.name }} $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+              sleep $((i * 10))
+            done
+          fi
