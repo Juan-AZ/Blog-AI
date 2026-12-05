@@ -16,6 +16,7 @@ import { slugify } from '../lib/slug.js';
 import { toIsoWithOffset } from '../lib/time.js';
 import { truncate } from '../lib/html.js';
 import { createLogger } from '../lib/log.js';
+import { scoreArticle } from '../lib/seo-score.js';
 import * as T from './templates.js';
 import * as SEO from './seo.js';
 import { buildRss, buildSitemaps, buildNewsSitemap, buildRobots, buildCsp, buildHeadersFile } from './feeds.js';
@@ -56,6 +57,41 @@ async function writePage(dist, urlPath, content) {
   const clean = urlPath.replace(/^\/+|\/+$/g, '');
   const file = clean ? safeJoin(dist, clean, 'index.html') : path.join(dist, 'index.html');
   await writeFileAtomic(file, applyBasePath(content));
+}
+
+/** Escribe la página de control /panel/ (noindex) con el estado del blog. */
+async function writeControlPanel(dist, ctx, site, allPosts, now) {
+  try {
+    const rows = allPosts
+      .map((p) => {
+        const { score, checks } = scoreArticle(p, { siteUrl: site.url });
+        const tips = checks.filter((c) => !c.ok).slice(0, 3).map((c) => c.tip).join(' ');
+        return { slug: p.slug, title: p.title, status: p.status, score, tips, date: p.status === 'scheduled' ? p.publishAt : p.publishedAt || p.updatedAt };
+      })
+      .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+    const briefs = [];
+    for (const file of (await fs.readdir(PATHS.briefs).catch(() => [])).filter((f) => f.endsWith('.json'))) {
+      try {
+        const brief = JSON.parse(await fs.readFile(path.join(PATHS.briefs, file), 'utf8'));
+        if (brief?.topic?.title) briefs.push(String(brief.topic.title));
+      } catch {
+        // Encargo ilegible: se omite del panel.
+      }
+    }
+    let queueSize = 0;
+    try {
+      queueSize = (JSON.parse(await fs.readFile(path.join(PATHS.queue, 'items.json'), 'utf8')).items || []).length;
+    } catch {
+      queueSize = 0;
+    }
+    const avgScore = rows.length ? Math.round(rows.reduce((a, r) => a + r.score, 0) / rows.length) : 0;
+    const repo = process.env.GITHUB_REPOSITORY || site.repository || '';
+    const repoUrl = /^[\w.-]+\/[\w.-]+$/.test(repo) ? `https://github.com/${repo}` : 'https://github.com';
+    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize }));
+    await writePage(dist, '/panel/', T.layout(ctx, { path: '/panel/', title: 'Panel de control', description: '', noindex: true, body }));
+  } catch (err) {
+    log.warn(`No se pudo generar el panel de control: ${err.message}`);
+  }
 }
 
 /** Procesa una imagen de content/media a variantes en caché y devuelve la info pública. */
@@ -398,6 +434,7 @@ export async function build(options = {}) {
 
   // 6) Buscador, 404, feeds, sitemaps, robots, cabeceras, IndexNow.
   await writePage(dist, '/buscar/', T.layout(ctx, { path: '/buscar/', title: 'Buscar', description: `Busca en todas las noticias de ${site.name}.`, noindex: true, body: String(T.searchBody()), scripts: ['/assets/search.js'] }));
+  await writeControlPanel(dist, ctx, site, allPosts, now);
   await writeFileAtomic(path.join(dist, '404.html'), applyBasePath(T.layout(ctx, { path: '/404.html', title: 'Página no encontrada', description: '', noindex: true, body: String(T.notFoundBody(ctx, posts.slice(0, 5))) })));
   await ensureDir(path.join(dist, 'assets'));
   await fs.copyFile(path.join(ASSETS_DIR, 'search.js'), path.join(dist, 'assets', 'search.js'));

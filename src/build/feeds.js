@@ -118,6 +118,7 @@ export function buildRobots(site) {
 User-agent: *
 Allow: /
 Disallow: /buscar/?
+Disallow: /panel/
 
 Sitemap: ${absoluteUrl(site, '/sitemap.xml')}
 Sitemap: ${absoluteUrl(site, '/news-sitemap.xml')}
