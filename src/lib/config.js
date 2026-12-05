@@ -5,6 +5,7 @@
 import path from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { PATHS, readJson } from './fsutil.js';
+import { readDecisionsSync } from '../analytics/state.js';
 
 let cachedSite = null;
 
@@ -68,8 +69,28 @@ export async function getSiteConfig({ reload = false } = {}) {
   if (process.env.CLAUDE_MODEL) site.generation.model = process.env.CLAUDE_MODEL;
   site.cover = { provider: 'template', ...(site.cover || {}) };
   if (process.env.COVER_PROVIDER) site.cover.provider = process.env.COVER_PROVIDER;
+  applyExperimentDecisions(site);
   validateSiteConfig(site);
   cachedSite = site;
+  return site;
+}
+
+/**
+ * Aplica las decisiones automáticas de los experimentos (data/analytics/decisions.json):
+ * horas de publicación elegidas por resultados. Solo se aceptan franjas de la lista de candidatas
+ * de site.experiments.publishHours, así que un fichero manipulado no puede programar horas raras.
+ */
+export function applyExperimentDecisions(site, decisions = readDecisionsSync()) {
+  try {
+    const exp = site.experiments && typeof site.experiments === 'object' ? site.experiments : {};
+    site.experimentDecisions = decisions;
+    if (exp.enabled === false || exp.publishHours?.enabled === false) return site;
+    const candidates = Array.isArray(exp.publishHours?.candidates) ? exp.publishHours.candidates : [];
+    const slots = (decisions.publishSlots || []).filter((s) => candidates.includes(s));
+    if (slots.length) site.schedule.publishSlots = slots;
+  } catch {
+    // Sin decisiones válidas se usan las horas de site.json.
+  }
   return site;
 }
 

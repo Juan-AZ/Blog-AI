@@ -35,9 +35,13 @@ export function articleSchema(categorySlugs) {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['title', 'slug', 'excerpt', 'seo_title', 'seo_description', 'focus_keyword', 'category', 'tags', 'body_markdown', 'faq', 'infographic', 'image_prompt', 'cover_motif', 'cover_alt', 'social', 'sources_used'],
+    required: ['title', 'title_alt', 'slug', 'excerpt', 'seo_title', 'seo_description', 'focus_keyword', 'category', 'tags', 'body_markdown', 'faq', 'infographic', 'image_prompt', 'cover_motif', 'cover_alt', 'social', 'sources_used'],
     properties: {
       title: { type: 'string', description: 'Titular original en español, 55-95 caracteres, sin clickbait.' },
+      title_alt: {
+        type: 'string',
+        description: 'Titular alternativo para la prueba A/B de la portada: mismo hecho, enfoque distinto (p. ej. dato concreto, pregunta o consecuencia para el lector), 55-95 caracteres, sin clickbait.',
+      },
       slug: { type: 'string', description: 'Slug en minúsculas con guiones, 3-8 palabras clave, sin tildes.' },
       excerpt: { type: 'string', description: 'Entradilla de 1-2 frases (máx. 300 caracteres).' },
       seo_title: { type: 'string', description: 'Título SEO de máximo 60 caracteres con la palabra clave principal al principio.' },
