@@ -334,7 +334,7 @@ export const MOTIF_NAMES = Object.keys(MOTIFS);
 // Reglas por palabras clave (en orden de prioridad). Se aplican al titular y las etiquetas.
 const RULES = [
   ['coin', /bitcoin|cripto|ethereum|blockchain|stablecoin|\btoken/],
-  ['candles', /\bbolsa\b|acciones|wall street|nasdaq|ibex|cotiza|burs[aá]til|dividendo|\bopv\b|\bipo\b|s&p ?500|mercados? financier/],
+  ['candles', /\bbolsa\b|acciones en bolsa|sus acciones|acciones de la (compa|empresa|firma|tecnol)|wall street|nasdaq|ibex|cotiza|burs[aá]til|dividendo|\bopv\b|\bipo\b|s&p ?500|mercados? financier/],
   ['battery', /bater[ií]a|celdas?\b|litio|azufre|sodio|estado s[oó]lido|wh\/kg/],
   ['charger', /\bcarga\b|cargador|recarga|supercargador|enchufe|electrolinera/],
   ['brake', /fren[oa]|neum[aá]tic|euro 7|suspensi[oó]n/],

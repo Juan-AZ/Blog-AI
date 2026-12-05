@@ -42,9 +42,13 @@ test('reparto diario: primero las secciones sin artículo hoy, luego por rondas'
 
 test('portadas de finanzas: velas para bolsa, moneda para cripto', () => {
   assert.ok(MOTIF_NAMES.includes('candles') && MOTIF_NAMES.includes('coin'));
-  assert.equal(pickMotif({ title: 'Nvidia dispara sus acciones en Wall Street', categorySlug: 'finanzas' }), 'candles');
+  assert.equal(pickMotif({ title: 'Nvidia dispara sus acciones tras sus resultados', categorySlug: 'finanzas' }), 'candles');
   assert.equal(pickMotif({ title: 'El bitcoin cae por debajo de 42.000 dólares', categorySlug: 'finanzas' }), 'coin');
   assert.equal(pickMotif({ title: 'Resumen semanal', categorySlug: 'finanzas' }), 'candles');
   const svg = buildCoverSvg({ title: 'Las tecnológicas suben en bolsa', categorySlug: 'finanzas', categoryName: 'Finanzas e inversión', color: '#b45309', siteName: 'GoTrends', seed: 'x' });
   assert.ok(svg.startsWith('<svg') && !svg.includes('NaN'));
+});
+
+test('«acciones» en el sentido de medidas no se confunde con bolsa', () => {
+  assert.notEqual(pickMotif({ title: 'Bruselas anuncia acciones contra las plataformas digitales', categorySlug: 'tecnologia' }), 'candles');
 });
