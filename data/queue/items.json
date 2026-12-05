@@ -179,7 +179,7 @@
       "videoId": "",
       "publishedAt": "2026-12-05T10:00:29.000Z",
       "collectedAt": "2026-12-05T10:59:55.648Z",
-      "used": false
+      "used": true
     },
     {
       "id": "fd358c1293c8a209",
@@ -224,7 +224,7 @@
       "videoId": "",
       "publishedAt": "2026-12-05T10:00:00.000Z",
       "collectedAt": "2026-12-05T10:59:55.648Z",
-      "used": false
+      "used": true
     },
     {
       "id": "1a0fe230c8c50a26",
@@ -624,7 +624,7 @@
       "videoId": "",
       "publishedAt": "2026-12-05T09:00:32.000Z",
       "collectedAt": "2026-12-05T10:59:55.648Z",
-      "used": false
+      "used": true
     },
     {
       "id": "a7929a98d9195ccd",
@@ -693,7 +693,7 @@
       "videoId": "",
       "publishedAt": "2026-12-05T09:00:26.000Z",
       "collectedAt": "2026-12-05T10:59:55.648Z",
-      "used": false
+      "used": true
     },
     {
       "id": "ceb1fdd5462f53e0",
@@ -1469,7 +1469,7 @@
       "videoId": "",
       "publishedAt": "2026-12-05T07:00:25.000Z",
       "collectedAt": "2026-12-05T10:59:55.648Z",
-      "used": false
+      "used": true
     },
     {
       "id": "be253c36af0e3ef7",
@@ -2505,7 +2505,7 @@
       "videoId": "",
       "publishedAt": "2026-12-05T00:14:47.000Z",
       "collectedAt": "2026-12-05T10:59:55.648Z",
-      "used": false
+      "used": true
     },
     {
       "id": "967998905530b06c",
@@ -2813,7 +2813,7 @@
       "videoId": "",
       "publishedAt": "2026-12-04T22:07:35.000Z",
       "collectedAt": "2026-12-05T10:59:55.648Z",
-      "used": false
+      "used": true
     },
     {
       "id": "00315b0dc84db36b",
@@ -3191,7 +3191,7 @@
       "videoId": "",
       "publishedAt": "2026-12-04T20:37:04.000Z",
       "collectedAt": "2026-12-05T10:59:55.648Z",
-      "used": false
+      "used": true
     },
     {
       "id": "d8f4a5198a764435",
@@ -4081,7 +4081,7 @@
       "videoId": "",
       "publishedAt": "2026-12-04T17:01:33.000Z",
       "collectedAt": "2026-12-05T10:59:55.648Z",
-      "used": false
+      "used": true
     },
     {
       "id": "fed2c63725c75406",
@@ -4193,7 +4193,7 @@
       "videoId": "",
       "publishedAt": "2026-12-04T17:00:00.000Z",
       "collectedAt": "2026-12-05T10:59:55.648Z",
-      "used": false
+      "used": true
     },
     {
       "id": "76b094f09359315f",

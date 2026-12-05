@@ -87,7 +87,16 @@ export async function saveArticleForTopic(topic, art, site, { now = new Date(), 
     }
   }
   const faq = Array.isArray(art.faq) ? art.faq.filter((f) => f && typeof f.q === 'string' && typeof f.a === 'string').slice(0, 6) : [];
-  const infographic = art.infographic && Array.isArray(art.infographic.items) && art.infographic.items.length >= 2 ? art.infographic : null;
+  // Se recortan los textos de la infografía a los límites de normalizePost para no fallar al guardar.
+  const infographic =
+    art.infographic && Array.isArray(art.infographic.items) && art.infographic.items.length >= 2
+      ? {
+          title: String(art.infographic.title || '').slice(0, 120),
+          unit: String(art.infographic.unit || '').slice(0, 20),
+          source: String(art.infographic.source || '').slice(0, 160),
+          items: art.infographic.items.slice(0, 12).map((it) => ({ label: String(it?.label ?? '').slice(0, 60), value: Number(it?.value) })),
+        }
+      : null;
   const post = await savePost(
     {
       slug,

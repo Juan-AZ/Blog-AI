@@ -1,0 +1,80 @@
+{
+  "id": "54483f6a-b40b-4802-aa73-567d96ebe102",
+  "slug": "hyundai-kona-electrico-segunda-mano-ahorro",
+  "title": "Un Hyundai Kona eléctrico de 13.500 euros: cuánto ahorra frente a un diésel en el día a día",
+  "excerpt": "Un conductor de Valdemoro cambió su Ibiza diésel por un Kona eléctrico de 2018 con 84.000 km. Con 22.000 km al año, ahorra más de 1.300 euros anuales solo en energía.",
+  "body": "¿Compensa un coche eléctrico de segunda mano barato? Un caso real recogido por [Forococheselectricos](https://forococheselectricos.com/noticias/coche-electrico-segunda-mano-hyundai-kona-ahorro-diesel-20261205-43021.html) da una respuesta con números. Daniel, vecino de Valdemoro (Madrid), compró un **Hyundai Kona eléctrico de primera generación** con batería de **39 kWh**, matriculado en 2018 y con unos **84.000 km**, por **13.500 euros**. Recorre unos **22.000 km al año**.\n\n## El punto de partida: un diésel con muchos kilómetros\n\nSu coche anterior era un **Seat Ibiza diésel de 2012** con más de 210.000 km y un consumo medio de **5,2 litros a los 100 km**. Con el gasóleo a 1,55 euros por litro, cada 100 km le costaban unos **8 euros**.\n\n## Lo que gasta el Kona\n\nEl eléctrico consume entre **12 y 13 kWh/100 km** en trayectos interurbanos tranquilos y unos **15 kWh/100 km** en uso mixto. Con una tarifa doméstica de **0,10 euros por kWh**, recorrer 100 km le cuesta alrededor de **1,65 euros**.\n\n[[infografia]]\n\nIncluso contando que un 10 % de las recargas las hace en cargadores públicos a 0,40 euros por kWh, el **ahorro en energía supera los 1.300 euros al año**. En cinco años, el gasto estimado sería de unos 2.360 euros con el Kona frente a 8.866 euros con el diésel: unos **6.500 euros menos**.\n\n## El ahorro que no se ve en el surtidor\n\nA la energía hay que sumar el mantenimiento. Un eléctrico no necesita cambios de aceite ni de filtro de gasóleo, y no tiene embrague, correa de distribución, válvula EGR ni filtro de partículas, piezas que en un diésel veterano pueden dar sustos caros.\n\n## Las limitaciones que conviene conocer\n\nEl Kona de 39 kWh no es perfecto para todo:\n\n- Su **autonomía real en autopista**, a 120 km/h y con frío, ronda los **180 a 210 km**.\n- Carga en corriente continua a un máximo de **50 kW**, y se ralentiza bastante por encima del 70 %.\n- Un viaje de Valdemoro a Alicante, de unos 420 km, exige al menos **dos paradas**, y tres en invierno.\n\nLo más eficiente en viaje es cargar entre el 15 % y el 70 %. La versión de **64 kWh** resuelve buena parte de estos límites, con más autonomía y carga hasta 100 kW, pero cuesta más: desde unos 17.400 euros con alrededor de 100.000 km.\n\n## Qué revisar antes de comprar uno\n\nSi te planteas un Kona eléctrico usado, comprueba que se han aplicado las **campañas de revisión de la batería**, pide un **informe del estado de salud** de la batería y escucha si hay ruidos en el motor o en la reductora.\n\n## Las cuentas salen, si el uso encaja\n\nSegún los cálculos del caso, tras cinco años y otros 110.000 km, el ahorro en energía recuperaría **casi la mitad del precio de compra**, sin ayudas públicas. La clave está en el perfil: muchos kilómetros al año, recarga en casa y pocos viajes largos. Para ese conductor, un eléctrico de segunda mano barato ya no es una apuesta, sino una decisión económica sensata.",
+  "status": "published",
+  "category": "coches-electricos",
+  "tags": [
+    "Hyundai Kona",
+    "coche eléctrico de segunda mano",
+    "ahorro",
+    "diésel",
+    "recarga en casa"
+  ],
+  "author": "redaccion",
+  "cover": {
+    "src": "covers/2026/12/hyundai-kona-electrico-segunda-mano-ahorro.jpg",
+    "alt": "SUV eléctrico compacto cargando en un cargador doméstico",
+    "caption": "",
+    "credit": ""
+  },
+  "seo": {
+    "title": "Kona eléctrico de segunda mano: cuánto se ahorra",
+    "description": "Caso real: un Hyundai Kona eléctrico de 2018 por 13.500 € frente a un diésel. Consumo, coste por 100 km, ahorro anual de más de 1.300 € y sus limitaciones.",
+    "noindex": false
+  },
+  "sources": [
+    {
+      "name": "Forococheselectricos",
+      "title": "Voces eléctricas: cuánto se ahorra este conductor con su coche eléctrico de segunda mano de 13.500 euros",
+      "url": "https://forococheselectricos.com/noticias/coche-electrico-segunda-mano-hyundai-kona-ahorro-diesel-20261205-43021.html"
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Cuánto cuesta recorrer 100 km con un Kona eléctrico?",
+      "a": "Con recarga en casa a 0,10 €/kWh y unos 15 kWh/100 km, alrededor de 1,65 euros."
+    },
+    {
+      "q": "¿Qué autonomía tiene el Kona de 39 kWh en autopista?",
+      "a": "Entre 180 y 210 km a 120 km/h con frío, según la experiencia de su propietario."
+    },
+    {
+      "q": "¿Qué hay que revisar al comprar un Kona eléctrico usado?",
+      "a": "Las campañas de revisión de la batería, un informe del estado de salud de la batería y posibles ruidos del motor o la reductora."
+    }
+  ],
+  "infographic": {
+    "title": "Coste de energía por cada 100 km",
+    "unit": "euros",
+    "source": "Forococheselectricos (caso real)",
+    "items": [
+      {
+        "label": "Seat Ibiza diésel",
+        "value": 8
+      },
+      {
+        "label": "Kona eléctrico (carga en casa)",
+        "value": 1.65
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "1b398db8a6dc2db9",
+    "12cf7b1de002c075"
+  ],
+  "socialText": {
+    "twitter": "Un Kona eléctrico de 2018 por 13.500 €: 1,65 € cada 100 km frente a 8 € del diésel anterior. Más de 1.300 € de ahorro al año. #cocheelectrico #ahorro",
+    "instagram": "Caso real: Daniel cambió su Ibiza diésel por un Hyundai Kona eléctrico de segunda mano de 13.500 €. Hace 22.000 km al año y ahorra más de 1.300 € anuales solo en energía. Eso sí, en autopista con frío su autonomía ronda los 200 km. #cocheelectrico #segundamano #HyundaiKona #ahorro #movilidadelectrica #diesel",
+    "facebook": "¿Compensa un coche eléctrico de segunda mano barato? Analizamos el caso real de un Hyundai Kona de 13.500 € frente a un diésel: consumos, ahorro y limitaciones.",
+    "linkedin": "La depreciación de los primeros eléctricos abre un mercado de segunda mano muy competitivo. Un Kona de 2018 por 13.500 € ahorra más de 1.300 € al año en energía frente a un diésel, recuperando casi la mitad de su precio en cinco años."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:27.903Z",
+  "updatedAt": "2026-12-05T11:09:27.903Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:27.738Z"
+}
