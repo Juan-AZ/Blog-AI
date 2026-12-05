@@ -2,7 +2,9 @@
 # Consulta diaria a Google Search Console (gratis): envía los sitemaps, comprueba si cada URL
 # está indexada (URL Inspection API) y descarga clics/impresiones. Guarda el resultado en
 # data/gsc/status.json y regenera la web para que la página /panel/ lo muestre.
-# La clave de la cuenta de servicio está en el secreto GSC_SERVICE_ACCOUNT (nunca en el repo).
+# Sin claves: GitHub se identifica ante Google Cloud con identidad federada (OIDC) y recibe un
+# token de 1 hora. Datos no secretos en variables del repo: GCP_WIF_PROVIDER y GCP_SERVICE_ACCOUNT.
+# Alternativa: clave JSON en el secreto GSC_SERVICE_ACCOUNT (nunca en el repo).
 name: Search Console
 
 on:
@@ -21,6 +23,7 @@ jobs:
     permissions:
       contents: write
       actions: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,14 +31,26 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --omit=dev
+      - name: Identificarse en Google Cloud (sin claves)
+        id: gcp
+        if: vars.GCP_WIF_PROVIDER != '' && vars.GCP_SERVICE_ACCOUNT != ''
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_lifetime: 3600s
+          access_token_scopes: https://www.googleapis.com/auth/webmasters
+          create_credentials_file: false
       - name: Consultar Google Search Console
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+          GSC_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
         run: |
-          if [ -z "$GSC_SERVICE_ACCOUNT" ]; then
-            echo "::warning::Falta el secreto GSC_SERVICE_ACCOUNT; no se consulta Search Console."
+          if [ -z "$GSC_ACCESS_TOKEN" ] && [ -z "$GSC_SERVICE_ACCOUNT" ]; then
+            echo "::warning::Google Cloud aún no está conectado; no se consulta Search Console."
             exit 0
           fi
           node src/cli.js gsc
