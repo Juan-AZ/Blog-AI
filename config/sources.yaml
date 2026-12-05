@@ -1,0 +1,433 @@
+# config/sources.yaml
+# Fuentes de información para el buscador/generador de noticias de Blog AI.
+# Verificado el 2026-12-05: cada feed respondió con contenido reciente
+# (ver docs/investigacion-fuentes-y-youtube.md para el detalle y las condiciones).
+#
+# Reglas para el código que consuma este fichero:
+#   - Solo se leen título, resumen, fecha y enlace para DETECTAR temas.
+#   - Nunca se copia el cuerpo de un artículo ajeno ni sus imágenes (LPI art. 32/33/129 bis).
+#   - Cada artículo publicado enlaza a las fuentes usadas (campo `sources` del post).
+#   - Respetar `min_interval_minutes` y enviar un User-Agent propio e identificable.
+
+version: 1
+timezone: Europe/Madrid
+
+schedule:
+  # Recogida de noticias de la mañana y redacción/publicación por la tarde.
+  collect: ["08:00", "12:00"]
+  publish_window: ["16:00", "20:00"]
+  max_articles_per_day: 6
+  # Un tema se considera "caliente" si aparece en al menos N fuentes distintas en 24 h.
+  min_sources_per_topic: 2
+  dedupe_window_hours: 72
+
+defaults:
+  min_interval_minutes: 60
+  timeout_seconds: 20
+  max_items_per_feed: 30
+  user_agent: "BlogAI-NewsBot/1.0 (+https://TU-DOMINIO/bot)"
+
+categories:
+  - id: inteligencia-artificial
+    name: Inteligencia artificial
+  - id: tecnologia
+    name: Tecnología avanzada
+  - id: coches-electricos
+    name: Coches eléctricos y movilidad
+
+# ---------------------------------------------------------------------------
+# 1. Feeds RSS de medios y blogs oficiales
+#    priority: 1 = principal, 2 = secundaria, 3 = solo para confirmar temas
+#    content: "full" = el feed trae el texto completo (NO reutilizarlo), "summary" = solo extracto
+# ---------------------------------------------------------------------------
+rss:
+  # --- Español: tecnología e IA ---
+  - id: xataka
+    name: Xataka
+    url: https://www.xataka.com/feedburner.xml
+    lang: es
+    categories: [tecnologia, inteligencia-artificial, coches-electricos]
+    priority: 1
+    content: full
+  - id: genbeta
+    name: Genbeta
+    url: https://www.genbeta.com/feedburner.xml
+    lang: es
+    categories: [tecnologia, inteligencia-artificial]
+    priority: 1
+    content: full
+  - id: hipertextual
+    name: Hipertextual
+    url: https://hipertextual.com/feed
+    lang: es
+    categories: [tecnologia, inteligencia-artificial]
+    priority: 1
+    content: full
+
+  # --- Español: motor y coches eléctricos ---
+  - id: forococheselectricos
+    name: Forococheselectricos
+    url: https://forococheselectricos.com/feed
+    lang: es
+    categories: [coches-electricos]
+    priority: 1
+    content: full
+  - id: motorpasion
+    name: Motorpasión
+    url: https://www.motorpasion.com/feedburner.xml
+    lang: es
+    categories: [coches-electricos]
+    priority: 2
+    content: full
+  - id: diariomotor
+    name: Diariomotor
+    url: https://www.diariomotor.com/feed/
+    lang: es
+    categories: [coches-electricos]
+    priority: 2
+    content: summary
+  - id: movilidadelectrica
+    name: Movilidad Eléctrica
+    url: https://movilidadelectrica.com/feed/
+    lang: es
+    categories: [coches-electricos]
+    priority: 2
+    content: summary
+
+  # --- Inglés: IA y tecnología ---
+  - id: techcrunch-ai
+    name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    lang: en
+    categories: [inteligencia-artificial]
+    priority: 1
+    content: summary
+  - id: mit-tr-ai
+    name: MIT Technology Review (IA)
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+    lang: en
+    categories: [inteligencia-artificial]
+    priority: 1
+    content: summary
+  - id: the-verge-ai
+    name: The Verge AI
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    lang: en
+    categories: [inteligencia-artificial, tecnologia]
+    priority: 2
+    content: summary
+    note: "No verificado desde el entorno de investigación (bloqueado); comprobar en producción."
+  - id: arstechnica-ai
+    name: Ars Technica AI
+    url: https://arstechnica.com/ai/feed/
+    lang: en
+    categories: [inteligencia-artificial]
+    priority: 2
+    content: summary
+    note: "No verificado desde el entorno de investigación (bloqueado); comprobar en producción."
+
+  # --- Inglés: coches eléctricos ---
+  - id: electrek
+    name: Electrek
+    url: https://electrek.co/feed/
+    lang: en
+    categories: [coches-electricos]
+    priority: 1
+    content: summary
+  - id: insideevs
+    name: InsideEVs
+    url: https://insideevs.com/rss/news/all/
+    lang: en
+    categories: [coches-electricos]
+    priority: 1
+    content: summary
+  - id: cleantechnica
+    name: CleanTechnica
+    url: https://cleantechnica.com/feed/
+    lang: en
+    categories: [coches-electricos]
+    priority: 2
+    content: summary
+
+  # --- Fuentes primarias (anuncios oficiales de las empresas de IA) ---
+  - id: openai-news
+    name: OpenAI News
+    url: https://openai.com/news/rss.xml
+    lang: en
+    categories: [inteligencia-artificial]
+    priority: 1
+    content: summary
+    primary: true
+  - id: google-ai-blog
+    name: Google — The Keyword (IA)
+    url: https://blog.google/technology/ai/rss/
+    lang: en
+    categories: [inteligencia-artificial]
+    priority: 1
+    content: summary
+    primary: true
+  - id: deepmind-blog
+    name: Google DeepMind Blog
+    url: https://deepmind.google/blog/rss.xml
+    lang: en
+    categories: [inteligencia-artificial]
+    priority: 1
+    content: summary
+    primary: true
+  - id: huggingface-blog
+    name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    lang: en
+    categories: [inteligencia-artificial]
+    priority: 2
+    content: summary
+    primary: true
+  - id: nvidia-blog
+    name: NVIDIA Blog
+    url: https://blogs.nvidia.com/feed/
+    lang: en
+    categories: [inteligencia-artificial, tecnologia]
+    priority: 2
+    content: summary
+    primary: true
+  # Anthropic no publica RSS oficial (https://www.anthropic.com/rss.xml devuelve 404):
+  # cubrir sus anuncios vía Google News (consulta "Anthropic Claude").
+
+# ---------------------------------------------------------------------------
+# 2. Google News RSS (búsquedas): detecta lo que se está hablando hoy.
+#    Gratis y sin clave. Los enlaces son redirecciones de Google
+#    (news.google.com/rss/articles/...): resolverlas antes de citar la fuente.
+#    Uso personal/no comercial según condiciones de Google: usar solo para
+#    detectar temas, nunca republicar sus titulares tal cual.
+# ---------------------------------------------------------------------------
+google_news:
+  base_url: https://news.google.com/rss/search
+  queries:
+    - { id: gn-ia-es, q: '"inteligencia artificial" when:1d', hl: es, gl: ES, ceid: "ES:es", categories: [inteligencia-artificial] }
+    - { id: gn-ev-es, q: '"coche eléctrico" OR "coches eléctricos" when:1d', hl: es, gl: ES, ceid: "ES:es", categories: [coches-electricos] }
+    - { id: gn-ia-en, q: 'artificial intelligence when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [inteligencia-artificial] }
+    - { id: gn-ev-en, q: '"electric vehicle" when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [coches-electricos] }
+    - { id: gn-anthropic, q: 'Anthropic Claude when:2d', hl: en-US, gl: US, ceid: "US:en", categories: [inteligencia-artificial] }
+
+# ---------------------------------------------------------------------------
+# 3. APIs de noticias (opcionales; requieren clave en variables de entorno)
+# ---------------------------------------------------------------------------
+apis:
+  - id: gdelt
+    name: GDELT DOC 2.0
+    url: https://api.gdeltproject.org/api/v2/doc/doc
+    auth: none
+    enabled: true
+    note: "Gratis y sin clave. Filtrar con sourcelang:spanish. Útil para medir volumen de un tema."
+  - id: currents
+    name: Currents API
+    url: https://api.currentsapi.services/v1/search
+    auth: env:CURRENTS_API_KEY
+    enabled: false
+    note: "Plan gratis 250 peticiones/día; uso comercial permitido con atribución y enlace."
+  - id: newsdata
+    name: NewsData.io
+    url: https://newsdata.io/api/1/latest
+    auth: env:NEWSDATA_API_KEY
+    enabled: false
+    note: "Plan gratis 200 créditos/día. Admite language=es."
+  - id: newsapi
+    name: NewsAPI.org
+    url: https://newsapi.org/v2/everything
+    auth: env:NEWSAPI_KEY
+    enabled: false
+    note: "NO usar en producción con el plan gratis: solo desarrollo, 24 h de retraso. Business 449 $/mes."
+
+# ---------------------------------------------------------------------------
+# 4. Canales de YouTube
+#    Feed RSS público: https://www.youtube.com/feeds/videos.xml?channel_id=<ID>
+#    (gratis, sin clave, últimos 15 vídeos). Todos verificados el 2026-12-05.
+#    last_video = fecha del vídeo más reciente en el feed ese día.
+#    Uso: detectar temas y citar el vídeo (embed o enlace). La transcripción
+#    se puede resumir/comentar, nunca copiar; atribuir siempre al creador.
+# ---------------------------------------------------------------------------
+youtube:
+  feed_template: https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}
+  channels:
+    # --- IA en español ---
+    - id: jon-hernandez
+      name: Inteligencia Artificial (Jon Hernández)
+      handle: "@la_inteligencia_artificial"
+      channel_id: UCl5-lvQyfILb-l2abPk4Ntg
+      lang: es
+      categories: [inteligencia-artificial]
+      priority: 1
+      last_video: 2026-12-04
+      note: "Canal principal de Jon Hernández (~835 mil suscriptores). Tiene canal doblado al inglés: @JonHernandezAI (UC9y_ZjPLCPMbkaDJ6gYop2w), no hace falta seguirlo."
+    - id: dotcsv
+      name: Dot CSV (Carlos Santana)
+      handle: "@DotCSV"
+      channel_id: UCy5znSnfMsDwaLlROnZ7Qbg
+      lang: es
+      categories: [inteligencia-artificial]
+      priority: 1
+      last_video: 2026-05-21
+      note: "Publica poco pero con mucha repercusión; sus directos/vídeos marcan agenda."
+    - id: xavier-mitjana
+      name: Xavier Mitjana
+      handle: "@XavierMitjana"
+      channel_id: UCp2Zmdh40GJJJ2T5vWsMZDA
+      lang: es
+      categories: [inteligencia-artificial]
+      priority: 1
+      last_video: 2026-12-03
+    - id: javadex
+      name: Javier Santos | Javadex
+      handle: "@JavadexAI"
+      channel_id: UCqa2W1aRZ9m9fqrXwH0wgLg
+      lang: es
+      categories: [inteligencia-artificial]
+      priority: 3
+      last_video: 2026-12-04
+    - id: dw-tecnologia
+      name: DW Tecnología y mundo digital
+      handle: "@DWTecnologiaymundodigital"
+      channel_id: UCJicZ7CJGEwPtG4-mYYdZZQ
+      lang: es
+      categories: [tecnologia, inteligencia-artificial]
+      priority: 2
+      last_video: 2026-12-04
+    - id: hipertextual-yt
+      name: Hipertextual
+      handle: "@hipertextual"
+      channel_id: UC5IpV5KrC7lKuknx4r-dIKQ
+      lang: es
+      categories: [tecnologia]
+      priority: 3
+      last_video: 2026-12-04
+
+    # --- IA en inglés (marcan la agenda internacional) ---
+    - id: ai-daily-brief
+      name: The AI Daily Brief
+      handle: "@AIDailyBrief"
+      channel_id: UCKelCK4ZaO6HeEI1KQjqzWA
+      lang: en
+      categories: [inteligencia-artificial]
+      priority: 1
+      last_video: 2026-12-05
+    - id: ai-explained
+      name: AI Explained
+      handle: "@aiexplained-official"
+      channel_id: UCNJ1Ymd5yFuUPtn21xtRbbw
+      lang: en
+      categories: [inteligencia-artificial]
+      priority: 1
+      last_video: 2026-11-19
+    - id: matt-wolfe
+      name: Matt Wolfe
+      handle: "@mreflow"
+      channel_id: UChpleBmo18P08aKCIgti38g
+      lang: en
+      categories: [inteligencia-artificial]
+      priority: 1
+      last_video: 2026-12-04
+    - id: two-minute-papers
+      name: Two Minute Papers
+      handle: "@TwoMinutePapers"
+      channel_id: UCbfYPyITQ-7l4upoX8nvctg
+      lang: en
+      categories: [inteligencia-artificial]
+      priority: 2
+      last_video: 2026-12-03
+    - id: matthew-berman
+      name: Matthew Berman
+      handle: "@matthew_berman"
+      channel_id: UCawZsQWqfGSbCI5yjkdVkTA
+      lang: en
+      categories: [inteligencia-artificial]
+      priority: 2
+      last_video: 2026-12-04
+    - id: wes-roth
+      name: Wes Roth
+      handle: "@WesRoth"
+      channel_id: UCqcbQf6yw5KzRoDDcZ_wBSw
+      lang: en
+      categories: [inteligencia-artificial]
+      priority: 2
+      last_video: 2026-11-30
+    - id: theaigrid
+      name: TheAIGRID
+      handle: "@TheAiGrid"
+      channel_id: UCbY9xX3_jW5c2fjlZVBI4cg
+      lang: en
+      categories: [inteligencia-artificial]
+      priority: 3
+      last_video: 2026-12-03
+    - id: fireship
+      name: Fireship
+      handle: "@Fireship"
+      channel_id: UCsBjURrPoezykLs9EqgamOA
+      lang: en
+      categories: [tecnologia, inteligencia-artificial]
+      priority: 2
+      last_video: 2026-12-04
+
+    # --- Coches eléctricos en español ---
+    - id: todos-electricos
+      name: Todos Eléctricos
+      handle: "@TodosElectricos"
+      channel_id: UCw6NrgPij8jXaVtXiQ6j0vw
+      lang: es
+      categories: [coches-electricos]
+      priority: 1
+      last_video: 2026-12-04
+    - id: testcoches
+      name: TestCoches - Carlos González
+      handle: "@TestCoches"
+      channel_id: UCGd6AQd1pZQfPKcPXMPTvCA
+      lang: es
+      categories: [coches-electricos]
+      priority: 2
+      last_video: 2026-12-05
+    - id: kilometros-electricos
+      name: Kilómetros Eléctricos
+      handle: "@KmElectricos"
+      channel_id: UCUigQMFqRZmenFb3dsORXyw
+      lang: es
+      categories: [coches-electricos]
+      priority: 2
+      last_video: 2026-12-04
+    - id: vehiculos-electricos-y-mas-alla
+      name: Vehículos Eléctricos y Más Allá
+      handle: "@EMILIO_VEMA"
+      channel_id: UCs6RZR58ziUkOw102q4gGhA
+      lang: es
+      categories: [coches-electricos]
+      priority: 2
+      last_video: 2026-11-28
+    - id: modo-electrico
+      name: Modo eléctrico
+      handle: "@Modoelectrico"
+      channel_id: UCVZGriM8CBMVjivmrFQ0x4g
+      lang: es
+      categories: [coches-electricos]
+      priority: 3
+      last_video: 2026-11-30
+
+    # --- Coches eléctricos en inglés ---
+    - id: electrek-yt
+      name: Electrek.co
+      handle: "@Electrek"
+      channel_id: UCcOIZzJgLCyMPILY7-1Vsdg
+      lang: en
+      categories: [coches-electricos]
+      priority: 2
+      last_video: 2026-12-04
+    - id: everything-electric
+      name: Everything Electric CARS (Fully Charged)
+      handle: "@fullychargedshow"
+      channel_id: UCzz4CoEgSgWNs9ZAvRMhW2A
+      lang: en
+      categories: [coches-electricos]
+      priority: 2
+      last_video: 2026-12-01
+
+# Descartados en la verificación (no añadir):
+#   - @xataka (UCxMTtnvzzvOvGbxpsjWQ04A): canal antiguo sin vídeos recientes en el feed.
+#   - @Autopiatv (UCBrPW3kloMNm_LsZ9taR4Cw): último vídeo en 2018.
+#   - @machinelearnear (UCqBmdYxgzoi_NqARHe-j6og): sin vídeos desde 2025-10.
