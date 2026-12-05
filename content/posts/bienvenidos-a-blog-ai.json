@@ -21,7 +21,7 @@
   "seo": {
     "title": "Bienvenidos a GoTrends: IA, tecnología y coches eléctricos",
     "description": "Presentamos GoTrends: noticias diarias en español sobre inteligencia artificial, tecnología avanzada y coches eléctricos.",
-    "noindex": false,
+    "noindex": true,
     "focusKeyword": "GoTrends"
   },
   "sources": [],

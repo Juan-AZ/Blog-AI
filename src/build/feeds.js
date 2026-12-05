@@ -125,8 +125,30 @@ Sitemap: ${absoluteUrl(site, '/news-sitemap.xml')}
 `;
 }
 
-/** Política CSP del sitio público (sin JS inline, sin terceros). */
-export function buildCsp(styleHash, { forMeta = false, analyticsOrigin = '' } = {}) {
+/**
+ * Política CSP del sitio público (sin JS inline, sin terceros).
+ * Con anuncios activos (ads=true) se usa la política permisiva que Google admite para AdSense: el código
+ * de anuncios y el mensaje de consentimiento cargan scripts, marcos e imágenes de dominios que cambian,
+ * y una lista cerrada los rompería sin avisar. Se mantienen object-src, base-uri y form-action.
+ */
+export function buildCsp(styleHash, { forMeta = false, analyticsOrigin = '', ads = false } = {}) {
+  if (ads) {
+    const directives = [
+      "default-src 'self' https:",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
+      "style-src 'self' 'unsafe-inline' https:",
+      "img-src 'self' data: https:",
+      "font-src 'self' https: data:",
+      "connect-src 'self' https:",
+      'frame-src https:',
+      "manifest-src 'self'",
+      "base-uri 'none'",
+      "form-action 'self'",
+      "object-src 'none'",
+    ];
+    if (!forMeta) directives.push('upgrade-insecure-requests');
+    return directives.join('; ');
+  }
   // La medición (GoatCounter) solo necesita poder enviar a su dominio: el script es propio (/assets/gt.js).
   const extra = /^https:\/\/[a-z0-9-]+\.goatcounter\.com$/.test(analyticsOrigin) ? ` ${analyticsOrigin}` : '';
   const directives = [
@@ -147,15 +169,17 @@ export function buildCsp(styleHash, { forMeta = false, analyticsOrigin = '' } = 
 }
 
 /** Fichero _headers (Cloudflare Pages y Netlify lo entienden igual). */
-export function buildHeadersFile(csp) {
+export function buildHeadersFile(csp, { ads = false } = {}) {
+  // Con anuncios no se bloquea la API Topics (la usa Google para anuncios no basados en cookies).
+  const privacyApis = ads ? '' : ', interest-cohort=(), browsing-topics=()';
   return `/*
   Content-Security-Policy: ${csp}
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()
-  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()${privacyApis}
+  Cross-Origin-Opener-Policy: ${ads ? 'same-origin-allow-popups' : 'same-origin'}
   Cross-Origin-Resource-Policy: same-site
   X-Permitted-Cross-Domain-Policies: none
 

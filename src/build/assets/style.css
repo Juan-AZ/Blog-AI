@@ -272,3 +272,9 @@ a.pill:hover{background:var(--accent);color:var(--accent-fg)}
 .cookie-opt input{appearance:auto;-webkit-appearance:checkbox;flex:none;margin-top:.25rem;width:1.1rem;height:1.1rem;accent-color:var(--accent)}
 @media (max-width:520px){.cookie-actions{grid-template-columns:1fr}.cookie-banner{bottom:76px}}
 
+/* Anuncios (solo con AdSense activo) y presentación del autor */
+.ad-slot{margin:1.6rem auto;max-width:var(--read);text-align:center;min-height:120px}
+.ad-label{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.ad-ins{display:block;min-height:100px}
+.author-box{margin:1rem 0}
+.author-box p{margin:.4rem 0}

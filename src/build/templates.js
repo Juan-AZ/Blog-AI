@@ -190,9 +190,11 @@ ${twitterHandle ? html`<meta name="twitter:site" content="${twitterHandle}">` : 
 <meta name="twitter:description" content="${truncate(p.description || site.description, 200)}">
 <meta name="twitter:image" content="${ogImage}">
 <style>${raw(ctx.css)}</style>
+${ctx.ads?.verify ? html`<meta name="google-adsense-account" content="${ctx.ads.client}">` : ''}
+${adsOn(ctx, p) ? html`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ctx.ads.client}" crossorigin="anonymous"></script>` : ''}
 ${p.jsonLd ? raw(`<script type="application/ld+json">${jsonForScript(p.jsonLd)}</script>`) : ''}
 </head>
-<body data-gt="${pageType(p)}"${p.article ? raw(` data-slug="${String(p.path).replace(/[^a-z0-9-]/g, '')}"`) : ''}>
+<body data-gt="${pageType(p)}"${ctx.ads?.active ? raw(' data-cmp="google"') : ''}${p.article ? raw(` data-slug="${String(p.path).replace(/[^a-z0-9-]/g, '')}"`) : ''}>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header"><div class="wrap topbar">
 <a class="brand" href="/" aria-label="${site.name}, ir a la portada"><span class="ic" aria-hidden="true">${site.name.slice(0, 2).toUpperCase()}</span><span>${site.name}</span></a>
@@ -207,7 +209,7 @@ ${raw(p.body)}
 <div class="cols">
 <div><h2>${site.name}</h2><p>${site.tagline}</p></div>
 <div><h2>Secciones</h2><ul>${Object.entries(site.categories).map(([slug, c]) => html`<li><a href="/categoria/${slug}/">${c.name}</a></li>`)}</ul></div>
-<div><h2>Información</h2><ul>${ctx.pages.map((pg) => html`<li><a href="/${pg.slug}/">${pg.title}</a></li>`)}<li><a href="/feed.xml">RSS</a></li>${ctx.analytics?.endpoint ? html`<li><a href="/cookies/" data-cookie-settings>Configurar cookies</a></li>` : ''}</ul></div>
+<div><h2>Información</h2><ul>${ctx.pages.map((pg) => html`<li><a href="/${pg.slug}/">${pg.title}</a></li>`)}<li><a href="/feed.xml">RSS</a></li>${ctx.analytics?.endpoint || ctx.ads?.active ? html`<li><a href="/cookies/" data-cookie-settings>Configurar cookies</a></li>` : ''}</ul></div>
 ${ctx.socialLinks.length ? html`<div><h2>Síguenos</h2><ul>${ctx.socialLinks.map((s) => html`<li><a href="${s.url}" rel="me noopener">${s.name}</a></li>`)}</ul></div>` : ''}
 </div>
 <p class="copy-line">© ${new Date().getFullYear()} ${site.name}. Todos los derechos reservados.</p>
@@ -215,11 +217,52 @@ ${ctx.socialLinks.length ? html`<div><h2>Síguenos</h2><ul>${ctx.socialLinks.map
 ${tabBar(ctx, p.path, p.section)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 ${(p.scripts || []).map((s) => html`<script src="${s}" defer></script>`)}
-${ctx.analytics?.endpoint ? html`${cookieBanner()}
+${ctx.ads?.active ? html`<script src="/assets/ads.js" defer></script>` : ''}
+${ctx.analytics?.endpoint ? html`${cookieBanner(ctx)}
 <script src="/assets/consent.js" defer></script>
 <script src="/assets/gt.js" data-gc="${ctx.analytics.endpoint}" data-vitals="${String(ctx.analytics.vitalsSample)}" data-basic="${ctx.analytics.basicWithoutConsent === false ? '0' : '1'}" defer></script>` : ''}
 </body>
 </html>`}`;
+}
+
+/** ¿Se cargan anuncios en esta página? Nunca en páginas sin contenido propio (panel, 404, buscador, noindex). */
+export function adsOn(ctx, p) {
+  return Boolean(ctx.ads?.active) && !p.noindex;
+}
+
+/**
+ * Hueco de anuncio con la etiqueta «Publicidad» (separa con claridad anuncio y contenido, como pide Google).
+ * Sin código de bloque configurado no pinta nada: los anuncios automáticos de AdSense deciden solos.
+ * La altura mínima reservada evita saltos de diseño (CLS).
+ */
+export function adSlot(ctx, name) {
+  const id = ctx.ads?.active ? ctx.ads.slots?.[name] : '';
+  if (!id) return '';
+  return html`<aside class="ad-slot" aria-label="Publicidad"><span class="ad-label">Publicidad</span><ins class="adsbygoogle ad-ins" data-ad-client="${ctx.ads.client}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`;
+}
+
+/**
+ * Inserta un hueco de anuncio tras el párrafo n del cuerpo (solo si el artículo es largo), nunca dentro
+ * de una cita, lista, tabla o figura: busca el primer cierre de párrafo de nivel superior a partir del n.
+ */
+export function insertAfterParagraph(bodyHtml, slotHtml, n = 3, minParagraphs = 6) {
+  const body = String(bodyHtml ?? '');
+  const slot = String(slotHtml || '');
+  if (!slot) return body;
+  const count = (str, re) => (str.match(re) || []).length;
+  const ends = [];
+  const re = /<\/p>/g;
+  let m;
+  while ((m = re.exec(body))) ends.push(m.index + 4);
+  if (ends.length < minParagraphs) return body;
+  for (let i = n - 1; i < ends.length - 1; i += 1) {
+    const before = body.slice(0, ends[i]);
+    const balanced = ['blockquote', 'ul', 'ol', 'table', 'figure', 'details', 'aside'].every(
+      (tag) => count(before, new RegExp(`<${tag}[\\s>]`, 'g')) === count(before, new RegExp(`</${tag}>`, 'g')),
+    );
+    if (balanced) return body.slice(0, ends[i]) + slot + body.slice(ends[i]);
+  }
+  return body;
 }
 
 /**
@@ -227,10 +270,11 @@ ${ctx.analytics?.endpoint ? html`${cookieBanner()}
  * tienen el mismo aspecto y la misma posición de peso, como pide la AEPD. Sin JavaScript no se guarda
  * nada en el navegador, así que no hace falta mostrarlo.
  */
-export function cookieBanner() {
+export function cookieBanner(ctx = {}) {
+  const adsNote = ctx.ads?.active ? 'La publicidad la gestiona Google con su propio aviso de consentimiento.' : 'No hay publicidad ni seguimiento entre webs.';
   return html`<div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-labelledby="cookie-title" hidden>
 <p id="cookie-title" class="cookie-title">Tu privacidad</p>
-<p>Con tu permiso guardamos en tu navegador un dato anónimo para medir cómo se usa GoTrends (sesiones, visitas que vuelven, lectura) y mejorar la web. No hay publicidad ni seguimiento entre webs. Puedes cambiar de opinión cuando quieras en «Configurar cookies», al pie de la página. <a href="/cookies/">Más información</a></p>
+<p>Con tu permiso guardamos en tu navegador un dato anónimo para medir cómo se usa GoTrends (sesiones, visitas que vuelven, lectura) y mejorar la web. ${adsNote} Puedes cambiar de opinión cuando quieras en «Configurar cookies», al pie de la página. <a href="/cookies/">Más información</a></p>
 <div id="cookie-prefs" class="cookie-prefs" hidden>
 <label class="cookie-opt"><input type="checkbox" checked disabled> <span><strong>Necesarias</strong> (siempre activas): recuerdan tu elección de cookies y el tema claro u oscuro.</span></label>
 <label class="cookie-opt"><input type="checkbox" id="cookie-stats"> <span><strong>Estadísticas</strong>: sesiones, usuarios nuevos y recurrentes, tiempo de lectura y clics, de forma agregada y sin identificarte.</span></label>
@@ -322,20 +366,31 @@ ${stories.length ? html`<nav class="stories" aria-label="Secciones y temas">${st
 ${featured}
 ${posts.length === 0 ? html`<p>Todavía no hay artículos publicados.</p>` : ''}
 ${list.length ? html`<div class="sec-h"><h2>${page === 1 ? 'Para ti' : 'Más noticias'}</h2></div><section class="feed" aria-label="Últimos artículos">${list.map((p) => postCard(ctx, p))}</section>` : ''}
+${posts.length >= 6 ? adSlot(ctx, 'home') : ''}
 </div>
 ${pager(prev, next)}`;
 }
 
-export function archiveBody(ctx, { title, description, posts, prev, next, crumbs, total, chipsFrom, path: current }) {
+export function archiveBody(ctx, { title, description, posts, prev, next, crumbs, total, chipsFrom, path: current, author = null }) {
   const chips = chipsFrom ? topTags(chipsFrom, 12) : [];
   return html`<div class="wrap">
 ${crumbs ? breadcrumbs(crumbs) : ''}
 <section class="chead">${typeof total === 'number' ? html`<span class="pill">${String(total)} ${total === 1 ? 'noticia' : 'noticias'}</span>` : ''}<h1 class="page-title">${title}</h1>${description ? html`<p>${description}</p>` : ''}</section>
+${author ? authorIntro(ctx, author) : ''}
 ${chips.length ? html`<nav class="chips" aria-label="Temas de esta sección">${chips.map((t) => html`<a href="/etiqueta/${t.slug}/"${raw(current === `/etiqueta/${t.slug}/` ? ' aria-current="page"' : '')}>${t.name}</a>`)}</nav>` : ''}
 ${posts.length === 0 ? html`<p>No hay artículos todavía.</p>` : ''}
 <section class="feed">${posts.map((p) => postCard(ctx, p))}</section>
 </div>
 ${pager(prev, next)}`;
+}
+
+/** Presentación del autor (E-E-A-T): quién escribe, cómo trabaja y cómo contactar. */
+function authorIntro(ctx, author) {
+  const { site } = ctx;
+  return html`<section class="box author-box">
+${author.about ? html`<p>${author.about}</p>` : ''}
+<p>Cómo trabajamos, qué papel tiene la inteligencia artificial y cómo corregimos los errores: <a href="/politica-editorial/">política editorial</a>. Para correcciones o sugerencias: <a href="/contacto/">contacto</a>${site.contactEmail ? html` o <a href="mailto:${site.contactEmail}">${site.contactEmail}</a>` : ''}.</p>
+</section>`;
 }
 
 export function breadcrumbs(items) {
@@ -378,6 +433,8 @@ export function articleBody(ctx, post, { contentHtml, toc, minutes, infographic,
     bodyHtml = bodyHtml.replace('<p>[[infografia]]</p>', '');
   }
 
+  // Sin anuncios en piezas fuera del índice (coherente con adsOn: ahí no se carga el script).
+  const slot = (name) => (post.seo?.noindex ? '' : adSlot(ctx, name));
   const initials = String(author?.name || site.name).replace(/^Redacción\s+/i, '').slice(0, 2).toUpperCase();
   return html`<div class="article wrap">
 ${breadcrumbs([{ name: 'Portada', url: '/' }, { name: cat?.name || 'Artículos', url: `/categoria/${post.category}/` }, { name: truncate(post.title, 60), url: `/${post.slug}/` }])}
@@ -393,15 +450,16 @@ ${post.excerpt ? html`<p class="lead">${post.excerpt}</p>` : ''}
 <button type="button" class="copy" data-copy data-url="${url}">Copiar enlace</button></div>
 </header>
 ${toc.length >= 2 ? html`<nav class="keys" aria-label="Contenido del artículo"><b>Lo que vas a leer</b><ol>${toc.map((h) => html`<li class="l${String(h.level)}"><a href="#${h.id}">${h.text}</a></li>`)}</ol></nav>` : ''}
-<div class="content">${raw(bodyHtml)}</div>
+<div class="content">${raw(insertAfterParagraph(bodyHtml, slot('inArticle')))}</div>
 ${post.faq?.length ? html`<section class="box faq"><h2>Preguntas frecuentes</h2>${post.faq.map((f) => html`<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</section>` : ''}
 ${post.sources?.length ? html`<section class="box"><h2>Fuentes consultadas</h2><ul>${post.sources.map((s) => html`<li><a href="${s.url}" rel="noopener noreferrer nofollow" target="_blank">${s.title || s.url}</a>${s.name ? html` · ${s.name}` : ''}</li>`)}</ul></section>` : ''}
 ${post.tags.length ? html`<div class="tags">${post.tags.map((t) => html`<a class="pill" href="/etiqueta/${slugify(t)}/" rel="tag">#${t}</a>`)}</div>` : ''}
 ${shareLinks(site, url, post.title, post.slug)}
 ${cat?.disclaimer ? html`<p class="disclosure disclaimer" role="note"><strong>Aviso:</strong> ${cat.disclaimer}</p>` : ''}
-${post.origin === 'auto' ? html`<p class="disclosure">Este artículo ha sido elaborado por la redacción de ${site.name} con ayuda de herramientas de inteligencia artificial, a partir de las fuentes citadas, y está sujeto a revisión editorial.</p>` : ''}
+${post.origin === 'auto' ? html`<p class="disclosure">Este artículo ha sido elaborado por la redacción de ${site.name} con ayuda de herramientas de inteligencia artificial, a partir de las fuentes citadas, y sus datos se han contrastado con ellas antes de publicarlo. Así trabajamos: <a href="/politica-editorial/">política editorial</a>. ¿Ves un error? <a href="/contacto/">Avísanos</a>.</p>` : ''}
 </div>
 </article>
+${slot('articleEnd')}
 </div>
 ${related.length ? html`<section class="related wrap" aria-label="Artículos relacionados"><div class="sec-h"><h2>Te puede interesar</h2><a href="/categoria/${post.category}/">Ver más</a></div><div class="feed">${related.map((p) => postCard(ctx, p, { heading: 'h3' }))}</div></section>` : ''}`;
 }
@@ -444,7 +502,7 @@ ${latest.length ? html`<h2>Últimas noticias</h2><ul>${latest.map((p) => html`<l
  */
 export function controlPanelBody(ctx, data) {
   const { site } = ctx;
-  const { rows, briefs, avgScore, builtAt, repoUrl, queueSize, report, journalEntries = [], published = new Set() } = data;
+  const { rows, briefs, avgScore, builtAt, repoUrl, queueSize, report, journalEntries = [], published = new Set(), readiness = null } = data;
   const fmt = (iso) => (iso ? `${formatDateEs(iso, site.timezone)} ${new Intl.DateTimeFormat('es-ES', { timeStyle: 'short', timeZone: site.timezone }).format(new Date(iso))}` : '—');
   const grade = (s) => (s >= 85 ? 'good' : s >= 65 ? 'ok' : 'bad');
   const statusLabel = { published: 'Publicado', scheduled: 'Programado', draft: 'Borrador', archived: 'Archivado' };
@@ -460,6 +518,7 @@ export function controlPanelBody(ctx, data) {
 <div><strong class="seo ${grade(avgScore)}">${String(avgScore)}</strong><span>nota SEO media</span></div>
 <div><strong>${String(queueSize)}</strong><span>noticias recogidas</span></div>
 </div>
+${readiness ? adsenseSection(readiness) : ''}
 ${journalSection(ctx, journalEntries, published)}
 ${statsSection(ctx, report, repoUrl)}
 <h2>Acciones</h2>
@@ -486,6 +545,17 @@ ${rows.map(
 </tbody></table></div>
 ${briefs.length ? html`<h2>Temas pendientes de redactar</h2><ul class="panel-briefs">${briefs.map((b) => html`<li>${b}</li>`)}</ul>` : ''}
 </div>`;
+}
+
+/** Lista de comprobación para pedir AdSense sin riesgo de rechazo ni de penalización por contenido IA. */
+export function adsenseSection(readiness) {
+  const mine = readiness.items.filter((i) => !i.ok && i.owner === 'Juan');
+  return html`<h2>Anuncios (AdSense) y confianza de Google</h2>
+<p class="panel-note">${String(readiness.done)} de ${String(readiness.total)} puntos listos.${mine.length ? ` Te tocan a ti: ${mine.map((i) => i.label).join('; ')}.` : ''} Los anuncios siguen apagados hasta que todo esté en verde y la cuenta esté aprobada.</p>
+<div class="panel-table"><table>
+<thead><tr><th>Estado</th><th>Requisito</th><th>Quién</th><th>Detalle</th></tr></thead>
+<tbody>${readiness.items.map((i) => html`<tr><td><span class="seo ${i.ok ? 'good' : 'bad'}">${i.ok ? 'Sí' : 'No'}</span></td><td>${i.label}</td><td>${i.owner}</td><td>${i.detail}</td></tr>`)}</tbody>
+</table></div>`;
 }
 
 // La CSP no permite estilos en línea: los tamaños de las barras van en clases de 5 en 5 (p0…p100).

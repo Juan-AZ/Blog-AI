@@ -23,7 +23,9 @@
   "authors": {
     "redaccion": {
       "name": "Redacción GoTrends",
-      "bio": "Equipo editorial especializado en inteligencia artificial, tecnología y movilidad eléctrica.",
+      "type": "organization",
+      "bio": "Equipo editorial de GoTrends: noticias y análisis sobre inteligencia artificial, tecnología, movilidad eléctrica y finanzas, contrastados con sus fuentes.",
+      "about": "La Redacción GoTrends selecciona cada día las noticias más relevantes de fuentes especializadas y oficiales, las explica con contexto propio y enlaza siempre las fuentes consultadas. Usamos inteligencia artificial como apoyo en la redacción y lo indicamos en cada artículo; los datos se contrastan con las fuentes antes de publicar.",
       "sameAs": []
     }
   },
@@ -70,6 +72,14 @@
     "basicWithoutConsent": true,
     "vitalsSample": 0.25,
     "periodDays": 30
+  },
+  "ads": {
+    "_comment": "Google AdSense. Fases: 1) client vacío = nada de anuncios. 2) client = 'ca-pub-…' (al solicitar la cuenta) = se publican la meta de verificación y ads.txt, sin anuncios. 3) enabled = true (cuenta aprobada) = se cargan los anuncios y el mensaje de consentimiento de Google (TCF). slots: códigos de bloque opcionales (inArticle, articleEnd, home); sin ellos, anuncios automáticos. consentMessageReady = true cuando el mensaje de reglamentos europeos esté publicado en AdSense → Privacidad y mensajes. Requisitos en /panel/ y docs/adsense.md.",
+    "enabled": false,
+    "client": "",
+    "slots": { "inArticle": "", "articleEnd": "", "home": "" },
+    "consentMessageReady": false,
+    "minPostsForReview": 30
   },
   "experiments": {
     "_comment": "Experimentos automáticos. Las decisiones se guardan en data/analytics/decisions.json y se ven en /panel/. publishHours solo elige entre 'candidates' (horas de Madrid; la publicación se lanza cada hora). enabled:false lo congela todo.",

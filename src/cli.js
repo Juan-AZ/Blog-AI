@@ -6,6 +6,7 @@
 //   node src/cli.js generate --max=2 --dry-run
 //   node src/cli.js generate --max=15 --ignore-limit   (tanda grande, sin límite diario)
 //   node src/cli.js seo [--fix]                  (notas SEO; --fix añade enlaces internos)
+//   node src/cli.js adsense                      (qué falta para pedir AdSense; ver docs/adsense.md)
 //   node src/cli.js briefs                       (lista los encargos pendientes)
 //   node src/cli.js import-article --brief=data/briefs/x.json --article=/tmp/x.json [--update=<slug>]
 //   node src/cli.js discard-brief --brief=data/briefs/x.json --reason="tema ya cubierto"
@@ -78,6 +79,15 @@ const COMMANDS = {
     const updated = await regenerateCovers(await listPosts(), site, { onlySlug: typeof flags.slug === 'string' ? flags.slug : undefined });
     for (const post of updated) await savePost(post, site, { previousSlug: post.slug, keepUpdatedAt: true });
     log.info(`${updated.length} portadas regeneradas.`);
+  },
+  async adsense() {
+    // Lista de comprobación para pedir AdSense sin riesgo de rechazo (ver docs/adsense.md).
+    const { listPosts, listPages } = await import('./lib/posts.js');
+    const { adsenseReadiness } = await import('./lib/monetization.js');
+    const site = await getSiteConfig();
+    const r = adsenseReadiness(site, await listPosts(), await listPages());
+    for (const i of r.items) console.log(`${i.ok ? '[x]' : '[ ]'} ${i.label}  (${i.owner})\n      ${i.detail}`);
+    console.log(`\n${r.done}/${r.total} listos${r.ready ? ': se puede solicitar AdSense.' : '.'}`);
   },
   async seo(flags) {
     // Informe de notas SEO. Con --fix añade enlaces internos a artículos relacionados.

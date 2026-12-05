@@ -23,6 +23,7 @@ import * as SEO from './seo.js';
 import { buildRss, buildSitemaps, buildNewsSitemap, buildRobots, buildCsp, buildHeadersFile } from './feeds.js';
 import { analyticsSettings, readReport } from '../analytics/state.js';
 import { readJournal } from '../lib/journal.js';
+import { adsSettings, adsTxt, applyAdsBlocks, adsenseReadiness } from '../lib/monetization.js';
 
 const log = createLogger('build');
 const ASSETS_DIR = path.join(PATHS.root, 'src', 'build', 'assets');
@@ -63,7 +64,7 @@ async function writePage(dist, urlPath, content) {
 }
 
 /** Escribe la página de control /panel/ (noindex) con el estado del blog. */
-async function writeControlPanel(dist, ctx, site, allPosts, now) {
+async function writeControlPanel(dist, ctx, site, allPosts, now, allPages = []) {
   try {
     const rows = allPosts
       .map((p) => {
@@ -93,7 +94,13 @@ async function writeControlPanel(dist, ctx, site, allPosts, now) {
     const report = await readReport();
     const journalEntries = await readJournal({ days: 30, now });
     const published = new Set(allPosts.filter((p) => p.status === 'published').map((p) => p.slug));
-    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize, report, journalEntries, published }));
+    let readiness = null;
+    try {
+      readiness = adsenseReadiness(site, allPosts, allPages, now);
+    } catch (err) {
+      log.warn(`No se pudo calcular la preparación para AdSense: ${err.message}`);
+    }
+    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize, report, journalEntries, published, readiness }));
     await writePage(dist, '/panel/', T.layout(ctx, { path: '/panel/', title: 'Panel de control', description: '', noindex: true, body }));
   } catch (err) {
     log.warn(`No se pudo generar el panel de control: ${err.message}`);
@@ -200,7 +207,8 @@ export async function build(options = {}) {
 
   const allPosts = await listPosts();
   const posts = publishedPosts(allPosts, now);
-  const pages = (await listPages()).filter((p) => p.status !== 'draft');
+  const allPages = await listPages();
+  const pages = allPages.filter((p) => p.status !== 'draft');
   log.info(`Artículos publicados: ${posts.length} (de ${allPosts.length}); páginas: ${pages.length}`);
 
   await fs.rm(dist, { recursive: true, force: true });
@@ -214,12 +222,14 @@ export async function build(options = {}) {
     .map(([name, url]) => ({ name: name.charAt(0).toUpperCase() + name.slice(1), url }));
 
   const analytics = analyticsSettings(site);
+  const ads = adsSettings(site);
   const experimentsCfg = site.experiments && typeof site.experiments === 'object' ? site.experiments : {};
   const ctx = {
     site,
     css,
-    cspMeta: buildCsp(styleHash, { forMeta: true, analyticsOrigin: analytics.origin }),
+    cspMeta: buildCsp(styleHash, { forMeta: true, analyticsOrigin: analytics.origin, ads: ads.active }),
     analytics,
+    ads,
     experiments: {
       headlinesEnabled: experimentsCfg.enabled !== false && experimentsCfg.headlines?.enabled !== false,
       headlines: site.experimentDecisions?.headlines || {},
@@ -415,6 +425,7 @@ export async function build(options = {}) {
       description: a.bio || '',
       posts: posts.filter((p) => p.author === slug),
       crumbs: [{ name: 'Portada', url: '/' }, { name: a.name, url: `/autor/${slug}/` }],
+      author: { slug, ...a },
     })),
   ];
   for (const arch of archives) {
@@ -435,9 +446,9 @@ export async function build(options = {}) {
           noindex: arch.noindex || arch.posts.length === 0,
           prev,
           next,
-          jsonLd: SEO.graph(SEO.collectionLd(site, { url: SEO.absoluteUrl(site, p), name: title, description: arch.description }), SEO.breadcrumbLd(site, arch.crumbs)),
+          jsonLd: SEO.graph(SEO.collectionLd(site, { url: SEO.absoluteUrl(site, p), name: title, description: arch.description }), SEO.breadcrumbLd(site, arch.crumbs), arch.author ? SEO.authorLd(site, arch.author.slug) : null),
           section: arch.section,
-          body: String(T.archiveBody(ctx, { title, description: n === 1 ? arch.description : '', posts: chunks[i], prev, next, crumbs: arch.crumbs, total: arch.posts.length, chipsFrom: arch.section ? arch.posts : null, path: p })),
+          body: String(T.archiveBody(ctx, { title, description: n === 1 ? arch.description : '', posts: chunks[i], prev, next, crumbs: arch.crumbs, total: arch.posts.length, chipsFrom: arch.section ? arch.posts : null, path: p, author: n === 1 ? arch.author : null })),
         }),
       );
     }
@@ -451,7 +462,7 @@ export async function build(options = {}) {
 
   // 5) Páginas estáticas (aviso legal, privacidad, sobre nosotros...).
   for (const page of pages) {
-    const { html: contentHtml } = renderMarkdown(page.body, { resolveImage, siteHost });
+    const { html: contentHtml } = renderMarkdown(applyAdsBlocks(page.body, ads.active), { resolveImage, siteHost });
     await writePage(
       dist,
       `/${page.slug}/`,
@@ -460,7 +471,10 @@ export async function build(options = {}) {
         title: page.title,
         description: page.description || truncate(contentHtml.replace(/<[^>]+>/g, ' '), 160),
         noindex: Boolean(page.noindex),
-        jsonLd: SEO.graph(SEO.breadcrumbLd(site, [{ name: 'Portada', url: '/' }, { name: page.title, url: `/${page.slug}/` }])),
+        jsonLd: SEO.graph(
+          SEO.breadcrumbLd(site, [{ name: 'Portada', url: '/' }, { name: page.title, url: `/${page.slug}/` }]),
+          ['sobre-nosotros', 'politica-editorial', 'contacto'].includes(page.slug) ? SEO.organizationLd(site) : null,
+        ),
         body: String(T.staticPageBody(ctx, page, contentHtml)),
       }),
     );
@@ -468,7 +482,7 @@ export async function build(options = {}) {
 
   // 6) Buscador, 404, feeds, sitemaps, robots, cabeceras, IndexNow.
   await writePage(dist, '/buscar/', T.layout(ctx, { path: '/buscar/', title: 'Buscar', description: `Busca en todas las noticias de ${site.name}.`, noindex: true, body: String(T.searchBody()), scripts: ['/assets/search.js'] }));
-  await writeControlPanel(dist, ctx, site, allPosts, now);
+  await writeControlPanel(dist, ctx, site, allPosts, now, allPages);
   await writeFileAtomic(path.join(dist, '404.html'), applyBasePath(T.layout(ctx, { path: '/404.html', title: 'Página no encontrada', description: '', noindex: true, body: String(T.notFoundBody(ctx, posts.slice(0, 5))) })));
   await ensureDir(path.join(dist, 'assets'));
   await fs.copyFile(path.join(ASSETS_DIR, 'search.js'), path.join(dist, 'assets', 'search.js'));
@@ -479,13 +493,16 @@ export async function build(options = {}) {
     await fs.copyFile(path.join(ASSETS_DIR, 'gt.js'), path.join(dist, 'assets', 'gt.js'));
     await fs.copyFile(path.join(ASSETS_DIR, 'consent.js'), path.join(dist, 'assets', 'consent.js'));
   }
+  // Anuncios: ads.txt en cuanto hay código ca-pub (verificación de AdSense); el script, solo con la cuenta aprobada.
+  if (ads.verify) await writeFileAtomic(path.join(dist, 'ads.txt'), adsTxt(ads));
+  if (ads.active) await fs.copyFile(path.join(ASSETS_DIR, 'ads.js'), path.join(dist, 'assets', 'ads.js'));
   await writeFileAtomic(path.join(dist, 'search-index.json'), JSON.stringify(searchIndex));
   await writeFileAtomic(path.join(dist, 'feed.xml'), buildRss(site, posts, { title: site.name, description: site.description, selfPath: '/feed.xml' }, contentById, coverUrl));
   const sitemaps = buildSitemaps(site, { posts, pages, tags: new Map([...tagMap].filter(([, t]) => t.posts.length >= 2)), coverUrl });
   for (const [name, xml] of Object.entries(sitemaps)) await writeFileAtomic(path.join(dist, name), xml);
   await writeFileAtomic(path.join(dist, 'news-sitemap.xml'), buildNewsSitemap(site, posts, now));
   await writeFileAtomic(path.join(dist, 'robots.txt'), buildRobots(site));
-  await writeFileAtomic(path.join(dist, '_headers'), buildHeadersFile(buildCsp(styleHash, { analyticsOrigin: analytics.origin })));
+  await writeFileAtomic(path.join(dist, '_headers'), buildHeadersFile(buildCsp(styleHash, { analyticsOrigin: analytics.origin, ads: ads.active }), { ads: ads.active }));
   // GitHub Pages: sin procesado Jekyll (sirve tal cual los ficheros que empiezan por _).
   await writeFileAtomic(path.join(dist, '.nojekyll'), '');
   const indexNowKey = process.env.INDEXNOW_KEY || site.indexnow?.key;
