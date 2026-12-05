@@ -1,0 +1,67 @@
+{
+  "name": "Blog AI",
+  "tagline": "Inteligencia artificial, tecnología avanzada y coches eléctricos, explicados cada día",
+  "description": "Noticias y análisis en español sobre inteligencia artificial, tecnología de vanguardia y movilidad eléctrica, elaborados por nuestra redacción.",
+  "url": "https://example.com",
+  "language": "es",
+  "locale": "es_ES",
+  "timezone": "Europe/Madrid",
+  "postsPerPage": 12,
+  "publisher": {
+    "name": "Blog AI",
+    "logo": "/assets/logo.png",
+    "logoWidth": 512,
+    "logoHeight": 512
+  },
+  "defaultAuthor": "redaccion",
+  "authors": {
+    "redaccion": {
+      "name": "Redacción Blog AI",
+      "bio": "Equipo editorial especializado en inteligencia artificial, tecnología y movilidad eléctrica.",
+      "sameAs": []
+    }
+  },
+  "categories": {
+    "inteligencia-artificial": {
+      "name": "Inteligencia artificial",
+      "description": "Últimas noticias sobre modelos de IA, empresas, investigación y regulación.",
+      "color": "#6d28d9"
+    },
+    "tecnologia": {
+      "name": "Tecnología",
+      "description": "Chips, robótica, computación cuántica y la tecnología más avanzada.",
+      "color": "#0369a1"
+    },
+    "coches-electricos": {
+      "name": "Coches eléctricos",
+      "description": "Movilidad eléctrica, baterías, autonomía, carga y lanzamientos.",
+      "color": "#047857"
+    }
+  },
+  "social": {
+    "twitter": "",
+    "instagram": "",
+    "tiktok": "",
+    "youtube": "",
+    "facebook": ""
+  },
+  "schedule": {
+    "collectHours": [8, 12],
+    "publishSlots": ["16:00", "16:45", "17:30", "18:15", "19:00", "19:45"],
+    "maxArticlesPerRun": 3,
+    "maxArticlesPerDay": 6
+  },
+  "generation": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "minWords": 700,
+    "maxWords": 1400,
+    "autoPublish": true
+  },
+  "cover": {
+    "provider": "template"
+  },
+  "indexnow": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,46 @@
+# .github/workflows/deploy.yml
+# Despliegue cuando cambian contenido, código o configuración en main
+# (por ejemplo, al sincronizar desde el panel de administración).
+name: Desplegar
+
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'src/**', 'config/**', 'package-lock.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-content
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.CF_PAGES_PROJECT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+      - run: npm test
+      - uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: media-${{ hashFiles('content/media/**') }}
+          restore-keys: media-
+      - run: node src/cli.js build
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=main --commit-dirty=true

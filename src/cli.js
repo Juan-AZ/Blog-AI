@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+// src/cli.js
+// Punto de entrada de las tareas: build, collect, generate, publish, indexnow, social, video-script.
+// Ejemplos:
+//   node src/cli.js collect --force
+//   node src/cli.js generate --max=2 --dry-run
+//   node src/cli.js video-script --slug=mi-articulo
+//   node src/cli.js is-local-hour 8 12   (sale con código 0 si en Madrid es una de esas horas)
+
+import { loadDotEnv, getSiteConfig } from './lib/config.js';
+import { zonedParts } from './lib/time.js';
+import { createLogger } from './lib/log.js';
+
+loadDotEnv();
+const log = createLogger('cli');
+
+function parseArgs(argv) {
+  const flags = {};
+  const positional = [];
+  for (const a of argv) {
+    const m = /^--([a-z-]+)(?:=(.*))?$/.exec(a);
+    if (m) flags[m[1]] = m[2] === undefined ? true : m[2];
+    else positional.push(a);
+  }
+  return { flags, positional };
+}
+
+const COMMANDS = {
+  async build() {
+    const { build } = await import('./build/build.js');
+    await build();
+  },
+  async collect(flags) {
+    const { collect } = await import('./pipeline/collect.js');
+    await collect({ force: Boolean(flags.force) });
+  },
+  async generate(flags) {
+    const { generate } = await import('./pipeline/generate.js');
+    const max = flags.max !== undefined ? Number(flags.max) : undefined;
+    if (max !== undefined && (!Number.isInteger(max) || max < 0 || max > 20)) throw new Error('--max debe ser un entero entre 0 y 20');
+    await generate({ max, dryRun: Boolean(flags['dry-run']) });
+  },
+  async publish() {
+    const { publishDue } = await import('./pipeline/publish.js');
+    await publishDue();
+  },
+  async indexnow() {
+    const { notifyIndexNow } = await import('./pipeline/indexnow.js');
+    await notifyIndexNow();
+  },
+  async social(flags) {
+    const { publishSocial } = await import('./social/index.js');
+    await publishSocial({ dryRun: Boolean(flags['dry-run']), slug: typeof flags.slug === 'string' ? flags.slug : undefined });
+  },
+  async 'video-script'(flags) {
+    const { generateVideoScript } = await import('./video/script.js');
+    await generateVideoScript({ slug: typeof flags.slug === 'string' ? flags.slug : undefined, weekly: Boolean(flags.weekly) });
+  },
+  async 'is-local-hour'(flags, positional) {
+    const site = await getSiteConfig();
+    const hours = positional.map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 23);
+    const now = zonedParts(new Date(), site.timezone);
+    const match = hours.includes(now.hour);
+    log.info(`Hora local (${site.timezone}): ${now.hour}:${String(now.minute).padStart(2, '0')}. ${match ? 'Coincide' : 'No coincide'} con ${hours.join(', ')}`);
+    process.exitCode = match ? 0 : 3;
+  },
+};
+
+async function main() {
+  const [command, ...rest] = process.argv.slice(2);
+  const { flags, positional } = parseArgs(rest);
+  const fn = COMMANDS[command];
+  if (!fn) {
+    console.error(`Uso: node src/cli.js <${Object.keys(COMMANDS).join('|')}> [opciones]`);
+    process.exit(2);
+  }
+  await fn(flags, positional);
+}
+
+main().catch((err) => {
+  log.error(err);
+  process.exit(1);
+});

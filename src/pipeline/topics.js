@@ -1,0 +1,125 @@
+// src/pipeline/topics.js
+// Agrupa noticias de distintas fuentes por tema (similitud de titulares) y puntúa cada tema.
+// Un tema es candidato si lo cubren al menos N fuentes distintas (las primarias cuentan doble).
+
+const STOPWORDS = new Set(
+  (
+    'el la los las un una unos unas de del al a en y o u que se su sus por para con sin sobre entre ' +
+    'es son ser ha han hay fue era como mas más pero ya muy este esta estos estas ese esa eso lo le les ' +
+    'nuevo nueva nuevos nuevas the a an of to in and or for on with by is are was be has have it its from ' +
+    'at as this that new now how why what will can about after into vs ya aqui así asi'
+  ).split(/\s+/),
+);
+
+export function tokenize(text) {
+  return [
+    ...new Set(
+      String(text || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter((t) => t.length > 2 && !STOPWORDS.has(t)),
+    ),
+  ];
+}
+
+export function jaccard(a, b) {
+  if (!a.length || !b.length) return 0;
+  const setB = new Set(b);
+  let inter = 0;
+  for (const t of a) if (setB.has(t)) inter += 1;
+  return inter / (a.length + b.length - inter);
+}
+
+/** Asigna categoría por palabras clave cuando la fuente cubre varias. */
+const CATEGORY_HINTS = {
+  'coches-electricos': ['electrico', 'electricos', 'electric', 'tesla', 'byd', 'bateria', 'battery', 'baterias', 'autonomia', 'carga', 'charging', 'cargador', 'vehiculo', 'vehicle', 'coche', 'coches', 'car', 'cars', 'robotaxi', 'waymo', 'rivian', 'polestar', 'hibrido'],
+  'inteligencia-artificial': ['inteligencia', 'artificial', 'openai', 'chatgpt', 'anthropic', 'claude', 'gemini', 'deepmind', 'llm', 'modelo', 'model', 'agente', 'agentes', 'agents', 'copilot', 'grok', 'mistral', 'llama', 'genai', 'generativa'],
+  tecnologia: ['chip', 'chips', 'semiconductor', 'robot', 'robotica', 'cuantico', 'cuantica', 'quantum', 'procesador', 'gpu', 'nvidia', 'satelite', 'smartphone', 'apple', 'samsung'],
+};
+
+export function guessCategory(tokens, fallbackCategories, validCategories) {
+  let best = null;
+  let bestScore = 0;
+  for (const [cat, hints] of Object.entries(CATEGORY_HINTS)) {
+    if (!validCategories.includes(cat)) continue;
+    const score = tokens.filter((t) => hints.includes(t)).length;
+    if (score > bestScore) {
+      best = cat;
+      bestScore = score;
+    }
+  }
+  if (best) return best;
+  return fallbackCategories.find((c) => validCategories.includes(c)) || validCategories[0];
+}
+
+/**
+ * Agrupa elementos por similitud de título.
+ * @param {Array} items elementos de la cola (con title, feedId, primary, priority, kind, publishedAt...)
+ * @param {{threshold?: number, minSources?: number, now?: Date, validCategories: string[]}} opts
+ */
+export function clusterTopics(items, opts) {
+  const threshold = opts.threshold ?? 0.34;
+  const minSources = opts.minSources ?? 2;
+  const now = (opts.now || new Date()).getTime();
+  const clusters = [];
+
+  const sorted = [...items].sort((a, b) => (a.priority ?? 2) - (b.priority ?? 2));
+  for (const item of sorted) {
+    const tokens = tokenize(item.title);
+    if (tokens.length < 2) continue;
+    let target = null;
+    let bestSim = 0;
+    for (const c of clusters) {
+      const sim = jaccard(tokens, c.tokens);
+      if (sim > bestSim) {
+        bestSim = sim;
+        target = c;
+      }
+    }
+    if (target && bestSim >= threshold) {
+      target.items.push(item);
+      // El vocabulario del tema se amplía con moderación (intersección + nuevas palabras clave fuertes).
+      target.tokens = [...new Set([...target.tokens, ...tokens])].slice(0, 40);
+    } else {
+      clusters.push({ tokens, items: [item] });
+    }
+  }
+
+  return clusters
+    .map((c) => {
+      const sources = new Map();
+      for (const it of c.items) {
+        const key = it.publisher || it.feedId;
+        const weight = it.primary || (it.kind === 'youtube' && it.priority === 1) ? 2 : 1;
+        sources.set(key, Math.max(sources.get(key) || 0, weight));
+      }
+      const sourceScore = [...sources.values()].reduce((a, b) => a + b, 0);
+      const newest = Math.max(...c.items.map((i) => new Date(i.publishedAt || i.collectedAt).getTime() || 0));
+      const ageHours = Math.max(0, (now - newest) / 3600_000);
+      const bestPriority = Math.min(...c.items.map((i) => i.priority ?? 3));
+      const score = sourceScore * 10 + (4 - bestPriority) * 3 - ageHours * 0.5;
+      const cats = c.items.flatMap((i) => i.categories || []);
+      const category = guessCategory(c.tokens, cats, opts.validCategories);
+      const lead = [...c.items].sort((a, b) => (a.priority ?? 3) - (b.priority ?? 3) || (b.summary?.length || 0) - (a.summary?.length || 0))[0];
+      return {
+        key: c.tokens.slice(0, 8).sort().join('-'),
+        title: lead.title,
+        tokens: c.tokens,
+        category,
+        sourceScore,
+        distinctSources: sources.size,
+        score: Math.round(score * 10) / 10,
+        items: c.items,
+        eligible: sourceScore >= minSources,
+      };
+    })
+    .sort((a, b) => b.score - a.score);
+}
+
+/** true si el tema ya se ha cubierto (similitud con titulares recientes de artículos propios). */
+export function isAlreadyCovered(topic, coveredTitles, threshold = 0.3) {
+  return coveredTitles.some((t) => jaccard(topic.tokens, tokenize(t)) >= threshold);
+}

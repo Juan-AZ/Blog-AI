@@ -1,0 +1,391 @@
+// src/build/build.js
+// Generador del sitio estático. Produce dist/ con HTML, imágenes optimizadas, feeds,
+// sitemaps, robots.txt, cabeceras de seguridad e índice de búsqueda.
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import sharp from 'sharp';
+import { PATHS, ensureDir, writeFileAtomic, safeJoin, shortHash, fileExists } from '../lib/fsutil.js';
+import { getSiteConfig } from '../lib/config.js';
+import { listPosts, listPages, publishedPosts, normalizeMediaPath } from '../lib/posts.js';
+import { renderMarkdown, extractImageSources, readingStats } from '../lib/markdown.js';
+import { processResponsive, makeOgImage, srcsetOf } from '../lib/images.js';
+import { renderInfographicSvg } from '../lib/infographic.js';
+import { slugify } from '../lib/slug.js';
+import { toIsoWithOffset } from '../lib/time.js';
+import { truncate } from '../lib/html.js';
+import { createLogger } from '../lib/log.js';
+import * as T from './templates.js';
+import * as SEO from './seo.js';
+import { buildRss, buildSitemaps, buildNewsSitemap, buildRobots, buildCsp, buildHeadersFile } from './feeds.js';
+
+const log = createLogger('build');
+const ASSETS_DIR = path.join(PATHS.root, 'src', 'build', 'assets');
+const MEDIA_CACHE = path.join(PATHS.cache, 'media');
+
+async function writePage(dist, urlPath, content) {
+  const clean = urlPath.replace(/^\/+|\/+$/g, '');
+  const file = clean ? safeJoin(dist, clean, 'index.html') : path.join(dist, 'index.html');
+  await writeFileAtomic(file, content);
+}
+
+/** Procesa una imagen de content/media a variantes en caché y devuelve la info pública. */
+async function processMedia(relPath, cacheMap) {
+  const rel = normalizeMediaPath(relPath);
+  if (cacheMap.has(rel)) return cacheMap.get(rel);
+  const source = safeJoin(PATHS.media, rel);
+  if (!(await fileExists(source))) {
+    log.warn(`Imagen no encontrada: content/media/${rel}`);
+    cacheMap.set(rel, null);
+    return null;
+  }
+  const st = await fs.stat(source);
+  const dir = path.dirname(rel) === '.' ? '' : path.dirname(rel);
+  const base = `${path.basename(rel, path.extname(rel))}-${shortHash(`${rel}:${st.size}:${st.mtimeMs}`, 8)}`;
+  const outDir = safeJoin(MEDIA_CACHE, dir);
+  const info = await processResponsive(source, outDir, `/media${dir ? `/${dir}` : ''}`, base);
+  info.source = source;
+  info.base = base;
+  info.dir = dir;
+  cacheMap.set(rel, info);
+  return info;
+}
+
+async function buildBrandAssets(site, dist) {
+  const initial = (site.name.trim()[0] || 'B').toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4f46e5"/><text x="256" y="345" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="300" font-weight="800" fill="#ffffff">${initial}</text></svg>`;
+  const assets = path.join(dist, 'assets');
+  await ensureDir(assets);
+  await writeFileAtomic(path.join(dist, 'favicon.svg'), svg);
+  const buf = Buffer.from(svg);
+  await sharp(buf).resize(512, 512).png().toFile(path.join(assets, 'logo.png'));
+  await sharp(buf).resize(180, 180).png().toFile(path.join(assets, 'apple-touch-icon.png'));
+  await sharp(buf).resize(192, 192).png().toFile(path.join(assets, 'icon-192.png'));
+  await sharp(buf).resize(32, 32).png().toFile(path.join(assets, 'favicon-32.png'));
+  // Los navegadores aceptan PNG servido como /favicon.ico; evita 404 en cada visita.
+  await sharp(buf).resize(32, 32).png().toFile(path.join(dist, 'favicon.ico'));
+  const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/><text x="80" y="300" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="88" font-weight="800" fill="#fff">${site.name.replace(/[<>&"']/g, '')}</text><text x="80" y="380" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="34" fill="#e0e7ff">${truncate(site.tagline, 60).replace(/[<>&"']/g, '')}</text></svg>`;
+  await sharp(Buffer.from(ogSvg)).jpeg({ quality: 85, mozjpeg: true }).toFile(path.join(assets, 'og-default.jpg'));
+  const manifest = {
+    name: site.name,
+    short_name: site.name.slice(0, 12),
+    description: site.description,
+    lang: site.language || 'es',
+    start_url: '/',
+    display: 'standalone',
+    background_color: '#ffffff',
+    theme_color: '#4f46e5',
+    icons: [
+      { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/assets/logo.png', sizes: '512x512', type: 'image/png' },
+    ],
+  };
+  await writeFileAtomic(path.join(dist, 'site.webmanifest'), JSON.stringify(manifest));
+}
+
+function paginate(items, perPage) {
+  const pages = [];
+  for (let i = 0; i < Math.max(items.length, 1); i += perPage) pages.push(items.slice(i, i + perPage));
+  return pages;
+}
+
+function pagePath(basePath, n) {
+  return n === 1 ? basePath : `${basePath}page/${n}/`;
+}
+
+/** Artículos relacionados por categoría y etiquetas compartidas. */
+function relatedPosts(post, all, limit = 3) {
+  const tags = new Set(post.tags.map((t) => slugify(t)));
+  return all
+    .filter((p) => p.id !== post.id)
+    .map((p) => ({ p, score: (p.category === post.category ? 2 : 0) + p.tags.filter((t) => tags.has(slugify(t))).length * 3 }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || new Date(b.p.publishedAt) - new Date(a.p.publishedAt))
+    .slice(0, limit)
+    .map((x) => x.p);
+}
+
+/**
+ * Construye el sitio completo.
+ * @param {{now?: Date}} [options]
+ * @returns {Promise<{pages: number, posts: number, dist: string}>}
+ */
+export async function build(options = {}) {
+  const started = Date.now();
+  const now = options.now || new Date();
+  const site = await getSiteConfig();
+  const dist = PATHS.dist;
+  const siteHost = new URL(site.url).host;
+
+  const allPosts = await listPosts();
+  const posts = publishedPosts(allPosts, now);
+  const pages = (await listPages()).filter((p) => p.status !== 'draft');
+  log.info(`Artículos publicados: ${posts.length} (de ${allPosts.length}); páginas: ${pages.length}`);
+
+  await fs.rm(dist, { recursive: true, force: true });
+  await ensureDir(dist);
+
+  const css = await fs.readFile(path.join(ASSETS_DIR, 'style.css'), 'utf8');
+  const styleHash = `sha256-${crypto.createHash('sha256').update(css).digest('base64')}`;
+  const socialLinks = Object.entries(site.social || {})
+    .filter(([, url]) => typeof url === 'string' && /^https:\/\//.test(url))
+    .map(([name, url]) => ({ name: name.charAt(0).toUpperCase() + name.slice(1), url }));
+
+  const ctx = {
+    site,
+    css,
+    cspMeta: buildCsp(styleHash, { forMeta: true }),
+    pages: pages.filter((p) => p.footer !== false),
+    socialLinks,
+    coverInfo: new Map(),
+  };
+
+  // 1) Imágenes: portadas, imágenes del cuerpo e imágenes OG.
+  const mediaMap = new Map();
+  const ogDir = path.join(MEDIA_CACHE, 'og');
+  for (const post of posts) {
+    if (post.cover?.src) {
+      try {
+        const info = await processMedia(post.cover.src, mediaMap);
+        if (info) {
+          ctx.coverInfo.set(post.slug, info);
+          const ogFile = path.join(ogDir, `${post.slug}-${info.base.slice(-8)}.jpg`);
+          await makeOgImage(info.source, ogFile);
+          info.og = `/media/og/${path.basename(ogFile)}`;
+        }
+      } catch (err) {
+        log.warn(`Portada de "${post.slug}" no procesada: ${err.message}`);
+      }
+    }
+    for (const src of extractImageSources(post.body)) {
+      if (!src.startsWith('/media/')) continue;
+      try {
+        await processMedia(src, mediaMap);
+      } catch (err) {
+        log.warn(`Imagen ${src} de "${post.slug}" no procesada: ${err.message}`);
+      }
+    }
+  }
+  // Copia a dist solo los ficheros en uso (la caché puede contener versiones antiguas).
+  const usedMedia = new Set();
+  for (const info of mediaMap.values()) {
+    if (!info) continue;
+    for (const v of [...info.avif, ...info.webp]) usedMedia.add(v.src);
+    usedMedia.add(info.fallback);
+    if (info.og) usedMedia.add(info.og);
+  }
+  for (const publicPath of usedMedia) {
+    const rel = publicPath.replace(/^\/media\//, '');
+    const target = safeJoin(dist, 'media', rel);
+    await ensureDir(path.dirname(target));
+    await fs.copyFile(safeJoin(MEDIA_CACHE, rel), target);
+  }
+
+  const resolveImage = (src) => {
+    if (!src.startsWith('/media/')) return null;
+    try {
+      const info = mediaMap.get(normalizeMediaPath(src));
+      if (!info) return null;
+      return { src: info.fallback, srcset: srcsetOf(info.webp), sizes: '(max-width: 780px) 100vw, 740px', width: info.width, height: info.height };
+    } catch {
+      return null;
+    }
+  };
+  const coverUrl = (p) => {
+    const info = ctx.coverInfo.get(p.slug);
+    return info?.og ? SEO.absoluteUrl(site, info.og) : '';
+  };
+
+  // 2) Artículos.
+  const contentById = new Map();
+  const searchIndex = [];
+  const tagMap = new Map();
+  const infographicDir = path.join(dist, 'media', 'infografias');
+  for (const post of posts) {
+    const url = SEO.absoluteUrl(site, `/${post.slug}/`);
+    const { html: contentHtml, toc, text } = renderMarkdown(post.body, { resolveImage, siteHost });
+    const stats = readingStats(text);
+    contentById.set(post.id, contentHtml);
+    for (const tag of post.tags) {
+      const ts = slugify(tag);
+      if (!tagMap.has(ts)) tagMap.set(ts, { name: tag, posts: [] });
+      tagMap.get(ts).posts.push(post);
+    }
+
+    let infographic = null;
+    if (post.infographic) {
+      const svg = renderInfographicSvg(post.infographic, site.categories[post.category]?.color);
+      const file = `${post.slug}-${shortHash(svg, 8)}.svg`;
+      await writeFileAtomic(path.join(infographicDir, file), svg);
+      const dims = /viewBox="0 0 (\d+) (\d+)"/.exec(svg);
+      infographic = { ...post.infographic, src: `/media/infografias/${file}`, width: Number(dims[1]), height: Number(dims[2]) };
+    }
+
+    const info = ctx.coverInfo.get(post.slug);
+    const images = info ? [SEO.absoluteUrl(site, info.og), SEO.absoluteUrl(site, info.fallback)] : [SEO.absoluteUrl(site, '/assets/og-default.jpg')];
+    const cat = site.categories[post.category];
+    const jsonLd = SEO.graph(
+      SEO.newsArticleLd(site, post, { url, images, wordCount: stats.words }),
+      SEO.breadcrumbLd(site, [
+        { name: 'Portada', url: '/' },
+        { name: cat?.name || post.category, url: `/categoria/${post.category}/` },
+        { name: post.title, url: `/${post.slug}/` },
+      ]),
+      SEO.faqLd(post.faq),
+      SEO.organizationLd(site),
+    );
+    const body = String(
+      T.articleBody(ctx, post, { contentHtml, toc, minutes: stats.minutes, infographic, related: relatedPosts(post, posts), url }),
+    );
+    await writePage(
+      dist,
+      `/${post.slug}/`,
+      T.layout(ctx, {
+        path: `/${post.slug}/`,
+        title: post.seo?.title || post.title,
+        description: post.seo?.description || post.excerpt,
+        noindex: post.seo?.noindex,
+        ogType: 'article',
+        image: info ? { src: info.og, alt: post.cover?.alt || post.title } : null,
+        preloadImage: info,
+        article: {
+          published: toIsoWithOffset(post.publishedAt, site.timezone),
+          modified: toIsoWithOffset(post.updatedAt || post.publishedAt, site.timezone),
+          section: cat?.name || '',
+          tags: post.tags,
+        },
+        jsonLd,
+        body,
+      }),
+    );
+    searchIndex.push({
+      u: `/${post.slug}/`,
+      t: post.title,
+      e: truncate(post.excerpt || text, 200),
+      c: cat?.name || '',
+      k: post.tags,
+      p: post.publishedAt,
+      f: new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: site.timezone }).format(new Date(post.publishedAt)),
+    });
+  }
+
+  // 3) Portada y paginación.
+  const homePages = paginate(posts, site.postsPerPage);
+  for (let i = 0; i < homePages.length; i += 1) {
+    const n = i + 1;
+    const p = pagePath('/', n);
+    const prev = n > 1 ? pagePath('/', n - 1) : null;
+    const next = n < homePages.length ? pagePath('/', n + 1) : null;
+    await writePage(
+      dist,
+      p,
+      T.layout(ctx, {
+        path: p,
+        title: n === 1 ? site.name : `${site.name} · Página ${n}`,
+        description: site.description,
+        prev,
+        next,
+        jsonLd: n === 1 ? SEO.graph(SEO.websiteLd(site), SEO.organizationLd(site)) : SEO.graph(SEO.collectionLd(site, { url: SEO.absoluteUrl(site, p), name: `${site.name} · Página ${n}`, description: site.description })),
+        body: String(T.homeBody(ctx, homePages[i], { page: n, prev, next })),
+      }),
+    );
+  }
+
+  // 4) Archivos: categorías, etiquetas y autores.
+  const archives = [
+    ...Object.entries(site.categories).map(([slug, c]) => ({
+      base: `/categoria/${slug}/`,
+      title: c.name,
+      description: c.description || '',
+      posts: posts.filter((p) => p.category === slug),
+      crumbs: [{ name: 'Portada', url: '/' }, { name: c.name, url: `/categoria/${slug}/` }],
+      feed: { slug },
+    })),
+    ...[...tagMap.entries()].map(([slug, t]) => ({
+      base: `/etiqueta/${slug}/`,
+      title: `Noticias sobre ${t.name}`,
+      description: `Todas las noticias y análisis de ${site.name} sobre ${t.name}.`,
+      posts: t.posts,
+      crumbs: [{ name: 'Portada', url: '/' }, { name: `#${t.name}`, url: `/etiqueta/${slug}/` }],
+      // Las etiquetas con un solo artículo se marcan noindex para evitar contenido escaso.
+      noindex: t.posts.length < 2,
+    })),
+    ...Object.entries(site.authors).map(([slug, a]) => ({
+      base: `/autor/${slug}/`,
+      title: a.name,
+      description: a.bio || '',
+      posts: posts.filter((p) => p.author === slug),
+      crumbs: [{ name: 'Portada', url: '/' }, { name: a.name, url: `/autor/${slug}/` }],
+    })),
+  ];
+  for (const arch of archives) {
+    const chunks = paginate(arch.posts, site.postsPerPage);
+    for (let i = 0; i < chunks.length; i += 1) {
+      const n = i + 1;
+      const p = pagePath(arch.base, n);
+      const prev = n > 1 ? pagePath(arch.base, n - 1) : null;
+      const next = n < chunks.length ? pagePath(arch.base, n + 1) : null;
+      const title = n === 1 ? arch.title : `${arch.title} · Página ${n}`;
+      await writePage(
+        dist,
+        p,
+        T.layout(ctx, {
+          path: p,
+          title,
+          description: arch.description,
+          noindex: arch.noindex || arch.posts.length === 0,
+          prev,
+          next,
+          jsonLd: SEO.graph(SEO.collectionLd(site, { url: SEO.absoluteUrl(site, p), name: title, description: arch.description }), SEO.breadcrumbLd(site, arch.crumbs)),
+          body: String(T.archiveBody(ctx, { title, description: n === 1 ? arch.description : '', posts: chunks[i], prev, next, crumbs: arch.crumbs })),
+        }),
+      );
+    }
+    if (arch.feed) {
+      await writeFileAtomic(
+        safeJoin(dist, 'categoria', arch.feed.slug, 'feed.xml'),
+        buildRss(site, arch.posts, { title: `${arch.title} · ${site.name}`, description: arch.description, selfPath: `${arch.base}feed.xml`, linkPath: arch.base }, contentById, coverUrl),
+      );
+    }
+  }
+
+  // 5) Páginas estáticas (aviso legal, privacidad, sobre nosotros...).
+  for (const page of pages) {
+    const { html: contentHtml } = renderMarkdown(page.body, { resolveImage, siteHost });
+    await writePage(
+      dist,
+      `/${page.slug}/`,
+      T.layout(ctx, {
+        path: `/${page.slug}/`,
+        title: page.title,
+        description: page.description || truncate(contentHtml.replace(/<[^>]+>/g, ' '), 160),
+        noindex: Boolean(page.noindex),
+        jsonLd: SEO.graph(SEO.breadcrumbLd(site, [{ name: 'Portada', url: '/' }, { name: page.title, url: `/${page.slug}/` }])),
+        body: String(T.staticPageBody(ctx, page, contentHtml)),
+      }),
+    );
+  }
+
+  // 6) Buscador, 404, feeds, sitemaps, robots, cabeceras, IndexNow.
+  await writePage(dist, '/buscar/', T.layout(ctx, { path: '/buscar/', title: 'Buscar', description: `Busca en todas las noticias de ${site.name}.`, noindex: true, body: String(T.searchBody()), scripts: ['/assets/search.js'] }));
+  await writeFileAtomic(path.join(dist, '404.html'), T.layout(ctx, { path: '/404.html', title: 'Página no encontrada', description: '', noindex: true, body: String(T.notFoundBody(ctx, posts.slice(0, 5))) }));
+  await ensureDir(path.join(dist, 'assets'));
+  await fs.copyFile(path.join(ASSETS_DIR, 'search.js'), path.join(dist, 'assets', 'search.js'));
+  await writeFileAtomic(path.join(dist, 'search-index.json'), JSON.stringify(searchIndex));
+  await writeFileAtomic(path.join(dist, 'feed.xml'), buildRss(site, posts, { title: site.name, description: site.description, selfPath: '/feed.xml' }, contentById, coverUrl));
+  const sitemaps = buildSitemaps(site, { posts, pages, tags: new Map([...tagMap].filter(([, t]) => t.posts.length >= 2)), coverUrl });
+  for (const [name, xml] of Object.entries(sitemaps)) await writeFileAtomic(path.join(dist, name), xml);
+  await writeFileAtomic(path.join(dist, 'news-sitemap.xml'), buildNewsSitemap(site, posts, now));
+  await writeFileAtomic(path.join(dist, 'robots.txt'), buildRobots(site));
+  await writeFileAtomic(path.join(dist, '_headers'), buildHeadersFile(buildCsp(styleHash)));
+  const indexNowKey = process.env.INDEXNOW_KEY;
+  if (indexNowKey && /^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey)) {
+    await writeFileAtomic(path.join(dist, `${indexNowKey}.txt`), indexNowKey);
+  }
+  await buildBrandAssets(site, dist);
+
+  const ms = Date.now() - started;
+  log.info(`Sitio generado en ${path.relative(PATHS.root, dist) || dist} (${posts.length} artículos) en ${ms} ms`);
+  return { posts: posts.length, pages: pages.length, dist };
+}
