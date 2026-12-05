@@ -26,12 +26,13 @@ const ICONS = {
   'inteligencia-artificial': '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
   tecnologia: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
   'coches-electricos': '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  finanzas: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   dot: '<circle cx="12" cy="12" r="6"/>',
 };
-const SHORT_NAMES = { 'inteligencia-artificial': 'IA', 'coches-electricos': 'Eléctricos' };
+const SHORT_NAMES = { 'inteligencia-artificial': 'IA', tecnologia: 'Tecno', 'coches-electricos': 'Eléctricos', finanzas: 'Finanzas' };
 
 function icon(name) {
   return raw(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name] || ICONS.dot}</svg>`);
@@ -292,7 +293,7 @@ ${first.excerpt ? html`<p class="quick"><b>En 30 segundos</b>${first.excerpt}</p
     : '';
   const list = page === 1 ? rest : posts;
   return html`<div class="wrap">
-<section class="hi"><h1>${page === 1 ? ctx.site.tagline : `Últimas noticias · Página ${page}`}</h1>${page === 1 ? html`<p>Lo que se mueve hoy en inteligencia artificial, tecnología y coches eléctricos.</p>` : ''}</section>
+<section class="hi"><h1>${page === 1 ? ctx.site.tagline : `Últimas noticias · Página ${page}`}</h1>${page === 1 ? html`<p>Lo que se mueve hoy en inteligencia artificial, tecnología, coches eléctricos y finanzas.</p>` : ''}</section>
 ${stories.length ? html`<nav class="stories" aria-label="Secciones y temas">${stories}</nav>` : ''}
 ${featured}
 ${posts.length === 0 ? html`<p>Todavía no hay artículos publicados.</p>` : ''}
@@ -373,6 +374,7 @@ ${post.faq?.length ? html`<section class="box faq"><h2>Preguntas frecuentes</h2>
 ${post.sources?.length ? html`<section class="box"><h2>Fuentes consultadas</h2><ul>${post.sources.map((s) => html`<li><a href="${s.url}" rel="noopener noreferrer nofollow" target="_blank">${s.title || s.url}</a>${s.name ? html` · ${s.name}` : ''}</li>`)}</ul></section>` : ''}
 ${post.tags.length ? html`<div class="tags">${post.tags.map((t) => html`<a class="pill" href="/etiqueta/${slugify(t)}/" rel="tag">#${t}</a>`)}</div>` : ''}
 ${shareLinks(site, url, post.title, post.slug)}
+${cat?.disclaimer ? html`<p class="disclosure disclaimer" role="note"><strong>Aviso:</strong> ${cat.disclaimer}</p>` : ''}
 ${post.origin === 'auto' ? html`<p class="disclosure">Este artículo ha sido elaborado por la redacción de ${site.name} con ayuda de herramientas de inteligencia artificial, a partir de las fuentes citadas, y está sujeto a revisión editorial.</p>` : ''}
 </div>
 </article>

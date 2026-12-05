@@ -292,6 +292,35 @@ async function writeBrief(topic, site, now, { posts = [], updateOf = null, selec
   return { file, brief };
 }
 
+/**
+ * Ordena los temas alternando secciones: primero el mejor de cada categoría que aún no tenga
+ * artículo hoy, luego el resto por rondas. Dentro de cada categoría se mantiene el orden por puntuación.
+ * @param {Array<{category: string}>} topics ya ordenados por puntuación
+ * @param {string[]} usedToday categorías con artículo (o encargo) hoy, con repeticiones
+ */
+export function balanceByCategory(topics, usedToday = []) {
+  const byCat = new Map();
+  for (const t of topics || []) {
+    const key = t?.category || '';
+    if (!byCat.has(key)) byCat.set(key, []);
+    byCat.get(key).push(t);
+  }
+  const used = new Map();
+  for (const c of usedToday || []) used.set(c, (used.get(c) || 0) + 1);
+  const out = [];
+  while (out.length < (topics || []).length) {
+    // En cada ronda, las categorías con menos artículos hoy van primero; a igualdad, la de mejor tema.
+    const cats = [...byCat.entries()]
+      .filter(([, list]) => list.length)
+      .sort(([a, la], [b, lb]) => (used.get(a) || 0) - (used.get(b) || 0) || (lb[0].score ?? 0) - (la[0].score ?? 0));
+    if (!cats.length) break;
+    const [cat, list] = cats[0];
+    out.push(list.shift());
+    used.set(cat, (used.get(cat) || 0) + 1);
+  }
+  return out;
+}
+
 /** Horas mínimas entre dos actualizaciones (o publicación y actualización) del mismo artículo. */
 export const UPDATE_COOLDOWN_HOURS = 12;
 
@@ -353,6 +382,13 @@ export async function generate(options = {}) {
     // Exige al menos una fuente con URL directa citable (no solo Google News).
     .filter((t) => t.items.some((i) => i.kind !== 'google_news'));
   applyCategoryWeights(topics, site.experimentDecisions?.categoryWeights);
+
+  // Reparto diario: se alternan las secciones (IA, tecnología, eléctricos, finanzas...) y las que ya
+  // tienen artículo hoy van detrás, para que todas entren en el día.
+  const usedToday = [...autoToday.map((p) => p.category), ...pendingBriefs.map((b) => b.brief.topic?.category).filter(Boolean)];
+  const balanced = balanceByCategory(topics, usedToday);
+  topics.length = 0;
+  topics.push(...balanced);
 
   log.info(`Temas candidatos: ${topics.length}. Modo de redacción: ${mode}. Se prepararán hasta ${max}.`);
   const entries = [];

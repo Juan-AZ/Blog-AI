@@ -289,11 +289,52 @@ function shield(p) {
 ${[0, 1, 2].map((i) => `<path d="M-300 ${-120 + i * 120} H-240 M240 ${-60 + i * 120} H300" stroke="${p.b}" stroke-width="5" stroke-opacity="0.6" stroke-linecap="round"/>`).join('')}`;
 }
 
-export const MOTIFS = { brain, chip, wafer, battery, robot, car, charger, factory, chart, money, law, sign, chat, brake, music, shield };
+/** Velas japonesas de bolsa con flecha de tendencia (mercados, acciones). */
+function candles(p, r) {
+  const out = [];
+  let level = 60;
+  for (let i = 0; i < 9; i += 1) {
+    const x = -300 + i * 72;
+    const delta = (r() - 0.35) * 90;
+    const open = level;
+    const close = Math.max(-200, Math.min(170, level - delta));
+    level = close;
+    const top = Math.min(open, close);
+    const h = Math.max(18, Math.abs(open - close));
+    const up = close < open;
+    out.push(`<path d="M${x} ${f1(top - 30 - r() * 30)} V${f1(top + h + 30 + r() * 30)}" stroke="#ffffff" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/>`);
+    out.push(`<rect x="${x - 22}" y="${f1(top)}" width="44" height="${f1(h)}" rx="6" fill="${up ? p.b : p.a}" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>`);
+  }
+  return `<path d="M-340 230 H340" stroke="#ffffff" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/>
+${[0, 1, 2, 3].map((i) => `<path d="M-340 ${130 - i * 100} H340" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>`).join('')}
+${out.join('')}
+<g filter="url(#glow)" fill="none" stroke="${p.b}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-320 170 L-140 60 L-20 110 L160 -90 L300 -200"/><path d="M220 -210 L300 -200 L290 -120"/></g>`;
+}
+
+/** Moneda digital genérica sobre una red de bloques (criptomonedas, blockchain). */
+function coin(p) {
+  const nodes = [[-260, -170], [-280, 120], [260, -200], [280, 150], [-120, 250], [120, -280]];
+  const links = nodes.map(([x, y]) => `<path d="M0 0 L${x} ${y}" stroke="${p.b}" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="10 10"/>`).join('');
+  const blocks = nodes.map(([x, y]) => `<rect x="${x - 34}" y="${y - 34}" width="68" height="68" rx="12" fill="${p.bg2}" stroke="${p.b}" stroke-width="5"/>`).join('');
+  const hex = [0, 1, 2, 3, 4, 5].map((i) => {
+    const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
+    return `${f1(95 * Math.cos(a))} ${f1(95 * Math.sin(a))}`;
+  });
+  return `${links}${blocks}
+<circle r="190" fill="${p.bg2}" stroke="${p.a}" stroke-width="12"/>
+<circle r="160" fill="url(#duo)" fill-opacity="0.3" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3"/>
+<g filter="url(#glow)"><path d="M${hex.join(' L')} Z" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round"/>
+<path d="M0 -95 V95 M-82 -47 L82 47 M82 -47 L-82 47" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5"/></g>`;
+}
+
+export const MOTIFS = { brain, chip, wafer, battery, robot, car, charger, factory, chart, money, law, sign, chat, brake, music, shield, candles, coin };
 export const MOTIF_NAMES = Object.keys(MOTIFS);
 
 // Reglas por palabras clave (en orden de prioridad). Se aplican al titular y las etiquetas.
 const RULES = [
+  ['coin', /bitcoin|cripto|ethereum|blockchain|stablecoin|\btoken/],
+  ['candles', /\bbolsa\b|acciones en bolsa|sus acciones|acciones de la (compa|empresa|firma|tecnol)|wall street|nasdaq|ibex|cotiza|burs[aá]til|dividendo|\bopv\b|\bipo\b|s&p ?500|mercados? financier/],
   ['battery', /bater[ií]a|celdas?\b|litio|azufre|sodio|estado s[oó]lido|wh\/kg/],
   ['charger', /\bcarga\b|cargador|recarga|supercargador|enchufe|electrolinera/],
   ['brake', /fren[oa]|neum[aá]tic|euro 7|suspensi[oó]n/],
@@ -309,7 +350,7 @@ const RULES = [
   ['chart', /gr[aá]fico|encuesta|estudio|informe|ranking|porcentaje|\d+\s?%/],
   ['money', /millones|euros|d[oó]lares|inversi[oó]n|ingresos|gasto|precio|ahorr|bolsa|financ|valoraci/],
 ];
-const CATEGORY_DEFAULT = { 'inteligencia-artificial': 'brain', tecnologia: 'chip', 'coches-electricos': 'car' };
+const CATEGORY_DEFAULT = { 'inteligencia-artificial': 'brain', tecnologia: 'chip', 'coches-electricos': 'car', finanzas: 'candles' };
 
 /**
  * Elige el motivo de la portada: el indicado explícitamente si es válido; si no, por palabras clave;

@@ -34,6 +34,8 @@ categories:
     name: Tecnología avanzada
   - id: coches-electricos
     name: Coches eléctricos y movilidad
+  - id: finanzas
+    name: Finanzas e inversión (enfoque tecnológico)
 
 # ---------------------------------------------------------------------------
 # 1. Feeds RSS de medios y blogs oficiales
@@ -149,6 +151,38 @@ rss:
     priority: 2
     content: summary
 
+  # --- Finanzas e inversión (enfoque tecnológico: IA, tecnológicas en bolsa, Tesla/BYD, cripto) ---
+  # Verificados el 2026-12-05 con contenido reciente: coindesk, techcrunch-fintech, marketwatch.
+  - id: marketwatch
+    name: MarketWatch
+    url: https://feeds.content.dowjones.io/public/rss/mw_topstories
+    lang: en
+    categories: [finanzas]
+    priority: 1
+    content: summary
+  - id: techcrunch-fintech
+    name: TechCrunch Fintech
+    url: https://techcrunch.com/category/fintech/feed/
+    lang: en
+    categories: [finanzas]
+    priority: 2
+    content: summary
+  - id: coindesk
+    name: CoinDesk
+    url: https://www.coindesk.com/arc/outboundfeeds/rss/
+    lang: en
+    categories: [finanzas]
+    priority: 2
+    content: summary
+  - id: cincodias
+    name: Cinco Días
+    url: https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada
+    lang: es
+    categories: [finanzas]
+    priority: 1
+    content: summary
+    note: "No verificado desde el entorno de investigación (bloqueado); comprobar en producción."
+
   # --- Fuentes primarias (anuncios oficiales de las empresas de IA) ---
   - id: openai-news
     name: OpenAI News
@@ -208,6 +242,9 @@ google_news:
     - { id: gn-ia-en, q: 'artificial intelligence when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [inteligencia-artificial] }
     - { id: gn-ev-en, q: '"electric vehicle" when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [coches-electricos] }
     - { id: gn-anthropic, q: 'Anthropic Claude when:2d', hl: en-US, gl: US, ceid: "US:en", categories: [inteligencia-artificial] }
+    - { id: gn-fin-es, q: 'bolsa (tecnológicas OR Nvidia OR Tesla OR "inteligencia artificial") when:1d', hl: es, gl: ES, ceid: "ES:es", categories: [finanzas] }
+    - { id: gn-cripto-es, q: 'bitcoin OR criptomonedas when:1d', hl: es, gl: ES, ceid: "ES:es", categories: [finanzas] }
+    - { id: gn-fin-en, q: '"tech stocks" OR "AI stocks" OR "Nvidia shares" OR "Tesla shares" when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [finanzas] }
 
 # ---------------------------------------------------------------------------
 # 3. APIs de noticias (opcionales; requieren clave en variables de entorno)

@@ -1,7 +1,7 @@
 {
   "name": "GoTrends",
-  "tagline": "Inteligencia artificial, tecnología avanzada y coches eléctricos, explicados cada día",
-  "description": "Noticias y análisis en español sobre inteligencia artificial, tecnología de vanguardia y movilidad eléctrica, elaborados por nuestra redacción.",
+  "tagline": "Inteligencia artificial, tecnología, coches eléctricos y finanzas, explicados cada día",
+  "description": "Noticias y análisis en español sobre inteligencia artificial, tecnología de vanguardia, movilidad eléctrica y finanzas e inversión, elaborados por nuestra redacción.",
   "url": "https://juan-az.github.io/Blog-AI",
   "repository": "Juan-AZ/Blog-AI",
   "language": "es",
@@ -42,6 +42,13 @@
       "name": "Coches eléctricos",
       "description": "Movilidad eléctrica, baterías, autonomía, carga y lanzamientos.",
       "color": "#047857"
+    },
+    "finanzas": {
+      "name": "Finanzas e inversión",
+      "short": "Finanzas",
+      "description": "Mercados, tecnológicas en bolsa, inversión en IA y coche eléctrico, criptomonedas y economía digital.",
+      "color": "#b45309",
+      "disclaimer": "Este artículo es informativo y no constituye asesoramiento financiero ni una recomendación de compra o venta. Invertir conlleva riesgos, incluida la pérdida del capital invertido. Consulta con un profesional antes de tomar decisiones de inversión."
     }
   },
   "social": {
