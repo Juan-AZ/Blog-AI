@@ -70,7 +70,7 @@ async function writeControlPanel(dist, ctx, site, allPosts, now, allPages = []) 
       .map((p) => {
         const { score, checks } = scoreArticle(p, { siteUrl: site.url });
         const tips = checks.filter((c) => !c.ok).slice(0, 3).map((c) => c.tip).join(' ');
-        return { slug: p.slug, title: p.title, status: p.status, score, tips, date: p.status === 'scheduled' ? p.publishAt : p.publishedAt || p.updatedAt };
+        return { slug: p.slug, title: p.title, author: p.author, status: p.status, score, tips, date: p.status === 'scheduled' ? p.publishAt : p.publishedAt || p.updatedAt };
       })
       .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
     const briefs = [];

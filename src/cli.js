@@ -6,6 +6,7 @@
 //   node src/cli.js generate --max=2 --dry-run
 //   node src/cli.js generate --max=15 --ignore-limit   (tanda grande, sin límite diario)
 //   node src/cli.js seo [--fix]                  (notas SEO; --fix añade enlaces internos)
+//   node src/cli.js assign-authors [--all] [--dry-run]  (reparte los artículos entre las firmas de cada sección)
 //   node src/cli.js adsense                      (qué falta para pedir AdSense; ver docs/adsense.md)
 //   node src/cli.js briefs                       (lista los encargos pendientes)
 //   node src/cli.js import-article --brief=data/briefs/x.json --article=/tmp/x.json [--update=<slug>]
@@ -108,6 +109,30 @@ const COMMANDS = {
       console.log(`${String(score).padStart(3)}  ${current.slug}${pending ? `  (mejorable: ${pending})` : ''}`);
     }
     if (posts.length) console.log(`Media: ${Math.round(total / posts.length)}/100 en ${posts.length} artículos`);
+  },
+  async 'assign-authors'(flags) {
+    // Reparte los artículos automáticos entre las firmas de su sección (config/site.json → authors).
+    // Sin --all solo toca los que no tienen una firma de su sección; los manuales no se tocan nunca.
+    const { listPosts, savePost } = await import('./lib/posts.js');
+    const { planAuthorAssignments } = await import('./lib/authors.js');
+    const site = await getSiteConfig();
+    const posts = await listPosts();
+    const changes = planAuthorAssignments(site, posts, { all: Boolean(flags.all) });
+    let failed = 0;
+    for (const c of changes) {
+      console.log(`${c.slug}: ${site.authors[c.from]?.name || c.from} → ${site.authors[c.to]?.name || c.to}`);
+      if (flags['dry-run']) continue;
+      try {
+        const post = posts.find((p) => p.slug === c.slug);
+        // keepUpdatedAt: cambiar la firma no es una actualización del contenido.
+        await savePost({ ...post, author: c.to }, site, { previousSlug: post.slug, keepUpdatedAt: true });
+      } catch (err) {
+        failed += 1;
+        log.error(`No se pudo reasignar "${c.slug}": ${err.message}`);
+      }
+    }
+    console.log(`${changes.length} artículos ${flags['dry-run'] ? 'por reasignar (simulación)' : 'reasignados'}${failed ? `, ${failed} con error` : ''}.`);
+    if (failed) process.exitCode = 1;
   },
   async publish() {
     const { publishDue } = await import('./pipeline/publish.js');

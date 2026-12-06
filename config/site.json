@@ -20,12 +20,59 @@
     "logoHeight": 512
   },
   "defaultAuthor": "redaccion",
+  "_authors_comment": "Firmas de los artículos. \"categories\": secciones que cubre cada firma; los artículos nuevos se asignan solos al autor de su sección (al que menos lleva si hay varios). type: organization (la Redacción), pen-name (seudónimo editorial declarado como tal, sin foto ni currículum inventado) o person (persona real). Reasignar los existentes: node src/cli.js assign-authors.",
   "authors": {
     "redaccion": {
       "name": "Redacción GoTrends",
       "type": "organization",
       "bio": "Equipo editorial de GoTrends: noticias y análisis sobre inteligencia artificial, tecnología, movilidad eléctrica y finanzas, contrastados con sus fuentes.",
       "about": "La Redacción GoTrends selecciona cada día las noticias más relevantes de fuentes especializadas y oficiales, las explica con contexto propio y enlaza siempre las fuentes consultadas. Usamos inteligencia artificial como apoyo en la redacción y lo indicamos en cada artículo; los datos se contrastan con las fuentes antes de publicar.",
+      "sameAs": []
+    },
+    "lucia-ferrer": {
+      "name": "Lucía Ferrer",
+      "type": "pen-name",
+      "role": "Firma editorial (seudónimo) de GoTrends",
+      "categories": [
+        "inteligencia-artificial"
+      ],
+      "bio": "Firma editorial de GoTrends para inteligencia artificial: modelos, empresas, investigación y regulación.",
+      "about": "Lucía Ferrer es la firma editorial con la que GoTrends publica la sección de inteligencia artificial: lanzamientos de modelos, movimientos de las empresas del sector, investigación y regulación europea. Los artículos con esta firma se elaboran con apoyo de herramientas de inteligencia artificial a partir de las fuentes citadas y se contrastan con ellas antes de publicarse.",
+      "sameAs": []
+    },
+    "pablo-ibarra": {
+      "name": "Pablo Ibarra",
+      "type": "pen-name",
+      "role": "Firma editorial (seudónimo) de GoTrends",
+      "categories": [
+        "tecnologia",
+        "inteligencia-artificial"
+      ],
+      "bio": "Firma editorial de GoTrends para tecnología e IA aplicada: chips, robótica, computación cuántica y plataformas.",
+      "about": "Pablo Ibarra es la firma editorial con la que GoTrends publica la tecnología de vanguardia y la IA aplicada: semiconductores, robótica, computación cuántica, plataformas digitales y su regulación. Los artículos con esta firma se elaboran con apoyo de herramientas de inteligencia artificial a partir de las fuentes citadas y se contrastan con ellas antes de publicarse.",
+      "sameAs": []
+    },
+    "marta-llorente": {
+      "name": "Marta Llorente",
+      "type": "pen-name",
+      "role": "Firma editorial (seudónimo) de GoTrends",
+      "categories": [
+        "coches-electricos"
+      ],
+      "bio": "Firma editorial de GoTrends para coches eléctricos: lanzamientos, baterías, autonomía, carga y normativa.",
+      "about": "Marta Llorente es la firma editorial con la que GoTrends publica la sección de movilidad eléctrica: lanzamientos, baterías, autonomía, infraestructura de carga, conducción autónoma y normativa en España y Europa. Los artículos con esta firma se elaboran con apoyo de herramientas de inteligencia artificial a partir de las fuentes citadas y se contrastan con ellas antes de publicarse.",
+      "sameAs": []
+    },
+    "alvaro-serrano": {
+      "name": "Álvaro Serrano",
+      "type": "pen-name",
+      "role": "Firma editorial (seudónimo) de GoTrends",
+      "categories": [
+        "finanzas",
+        "coches-electricos"
+      ],
+      "bio": "Firma editorial de GoTrends para finanzas e inversión: mercados, tecnológicas en bolsa, criptomonedas y el negocio del coche eléctrico.",
+      "about": "Álvaro Serrano es la firma editorial con la que GoTrends publica finanzas e inversión: mercados, resultados de las tecnológicas, criptomonedas, economía digital y el negocio del coche eléctrico. Sus artículos son informativos y no constituyen asesoramiento financiero. Los artículos con esta firma se elaboran con apoyo de herramientas de inteligencia artificial a partir de las fuentes citadas y se contrastan con ellas antes de publicarse.",
       "sameAs": []
     }
   },

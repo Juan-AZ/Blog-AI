@@ -10,6 +10,8 @@ Sin `ANTHROPIC_API_KEY`, el blog no paga por artículo. El trabajo se reparte as
 3. **GitHub Actions** publica los programados por la tarde (16:00, 17:00 y 18:00) y despliega
    en GitHub Pages.
 
+- Firma: `import-article` asigna sola la firma editorial de la sección (ver docs/autores.md); no pongas `author` en el JSON.
+
 ## Pasos para la sesión que redacta
 
 1. Trabaja sobre lo último de `main`: `git fetch origin main && git checkout -B <tu-rama> origin/main`, y luego `npm ci`.
