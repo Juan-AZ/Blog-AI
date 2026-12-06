@@ -47,6 +47,7 @@
     },
     "finanzas": {
       "name": "Finanzas e inversión",
+      "nav": "Finanzas",
       "short": "Finanzas",
       "description": "Mercados, tecnológicas en bolsa, inversión en IA y coche eléctrico, criptomonedas y economía digital.",
       "color": "#b45309",
