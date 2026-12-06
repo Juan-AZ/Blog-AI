@@ -7,7 +7,8 @@ const STOPWORDS = new Set(
     'el la los las un una unos unas de del al a en y o u que se su sus por para con sin sobre entre ' +
     'es son ser ha han hay fue era como mas más pero ya muy este esta estos estas ese esa eso lo le les ' +
     'nuevo nueva nuevos nuevas the a an of to in and or for on with by is are was be has have it its from ' +
-    'at as this that new now how why what will can about after into vs ya aqui así asi'
+    'at as this that new now how why what will can about after into vs ya aqui así asi ' +
+    'says said could would should over more than its their they you your our not but just first back up out off'
   ).split(/\s+/),
 );
 
@@ -35,10 +36,10 @@ export function jaccard(a, b) {
 
 /** Asigna categoría por palabras clave cuando la fuente cubre varias. */
 const CATEGORY_HINTS = {
-  'coches-electricos': ['electrico', 'electricos', 'electric', 'tesla', 'byd', 'bateria', 'battery', 'baterias', 'autonomia', 'carga', 'charging', 'cargador', 'vehiculo', 'vehicle', 'coche', 'coches', 'car', 'cars', 'robotaxi', 'waymo', 'rivian', 'polestar', 'hibrido'],
-  'inteligencia-artificial': ['inteligencia', 'artificial', 'openai', 'chatgpt', 'anthropic', 'claude', 'gemini', 'deepmind', 'llm', 'modelo', 'model', 'agente', 'agentes', 'agents', 'copilot', 'grok', 'mistral', 'llama', 'genai', 'generativa'],
-  finanzas: ['bolsa', 'acciones', 'bursatil', 'cotizacion', 'nasdaq', 'wall', 'stock', 'stocks', 'shares', 'earnings', 'ipo', 'opv', 'bitcoin', 'cripto', 'criptomonedas', 'criptomoneda', 'crypto', 'ethereum', 'inversores', 'investors', 'dividendo', 'dividendos', 'mercados', 'markets', 'trading', 'etf', 'fondos', 'ibex', 'beneficios', 'trimestrales', 'fed', 'bce', 'valoracion'],
-  tecnologia: ['chip', 'chips', 'semiconductor', 'robot', 'robotica', 'cuantico', 'cuantica', 'quantum', 'procesador', 'gpu', 'nvidia', 'satelite', 'smartphone', 'apple', 'samsung'],
+  'coches-electricos': ['electrico', 'electricos', 'electric', 'tesla', 'byd', 'bateria', 'battery', 'baterias', 'autonomia', 'carga', 'charging', 'cargador', 'vehiculo', 'vehicle', 'coche', 'coches', 'car', 'cars', 'robotaxi', 'waymo', 'rivian', 'polestar', 'hibrido', 'electrek', 'evs', 'hybrid', 'lucid', 'nio', 'xpeng', 'range', 'chargers', 'supercharger', 'autonomous', 'driverless', 'fsd'],
+  'inteligencia-artificial': ['inteligencia', 'artificial', 'openai', 'chatgpt', 'anthropic', 'claude', 'gemini', 'deepmind', 'llm', 'modelo', 'model', 'agente', 'agentes', 'agents', 'copilot', 'grok', 'mistral', 'llama', 'genai', 'generativa', 'intelligence', 'chatbot', 'chatbots', 'models', 'agentic', 'xai', 'perplexity', 'deepseek', 'qwen'],
+  finanzas: ['bolsa', 'acciones', 'bursatil', 'cotizacion', 'nasdaq', 'wall', 'stock', 'stocks', 'shares', 'earnings', 'ipo', 'opv', 'bitcoin', 'cripto', 'criptomonedas', 'criptomoneda', 'crypto', 'ethereum', 'inversores', 'investors', 'dividendo', 'dividendos', 'mercados', 'markets', 'trading', 'etf', 'fondos', 'ibex', 'beneficios', 'trimestrales', 'fed', 'bce', 'valoracion', 'market', 'wall street', 'revenue', 'profit', 'valuation', 'funding', 'raises', 'investment', 'inflation', 'rates', 'dow', 's&p', 'payrolls', 'jobs', 'treasury', 'bonds', 'coinbase'],
+  tecnologia: ['chip', 'chips', 'semiconductor', 'robot', 'robotica', 'cuantico', 'cuantica', 'quantum', 'procesador', 'gpu', 'nvidia', 'satelite', 'smartphone', 'apple', 'samsung', 'robots', 'robotics', 'humanoid', 'processor', 'semiconductors', 'tsmc', 'intel', 'amd', 'qualcomm', 'satellite', 'spacex', 'iphone', 'android', 'qubit', 'qubits'],
 };
 
 export function guessCategory(tokens, fallbackCategories, validCategories) {

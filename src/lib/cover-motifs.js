@@ -333,22 +333,22 @@ export const MOTIF_NAMES = Object.keys(MOTIFS);
 
 // Reglas por palabras clave (en orden de prioridad). Se aplican al titular y las etiquetas.
 const RULES = [
-  ['coin', /bitcoin|cripto|ethereum|blockchain|stablecoin|\btoken/],
-  ['candles', /\bbolsa\b|acciones en bolsa|sus acciones|acciones de la (compa|empresa|firma|tecnol)|wall street|nasdaq|ibex|cotiza|burs[aá]til|dividendo|\bopv\b|\bipo\b|s&p ?500|mercados? financier/],
-  ['battery', /bater[ií]a|celdas?\b|litio|azufre|sodio|estado s[oó]lido|wh\/kg/],
-  ['charger', /\bcarga\b|cargador|recarga|supercargador|enchufe|electrolinera/],
-  ['brake', /fren[oa]|neum[aá]tic|euro 7|suspensi[oó]n/],
-  ['sign', /etiqueta|\bzbe\b|bajas emisiones|\bdgt\b|tr[aá]fico|circulando|circular por/],
-  ['wafer', /tsmc|semiconductor|oblea|fundici[oó]n|nan[oó]metro|asml/],
-  ['chip', /\bchips?\b|procesador|\bgpu|nvidia|\bhw\d|hardware|cu[aá]ntic|superordenador/],
-  ['robot', /robot|humanoide|raspberry|automatizaci/],
-  ['factory', /f[aá]brica|planta de|producci[oó]n|gigafactor|ensambl/],
-  ['music', /m[uú]sica|canci[oó]n|spotify|audio|sonido|podcast/],
-  ['chat', /chatgpt|chatbot|asistente|gemini|copilot|conversaci/],
-  ['law', /\bley\b|regulaci|bruselas|comisi[oó]n europea|\bue\b|tribunal|\bdsa\b|\bdma\b|ai act|demanda|sanci[oó]n/],
-  ['shield', /ciberseg|ciberataque|hacke|fraude|privacidad|estafa|seguridad/],
-  ['chart', /gr[aá]fico|encuesta|estudio|informe|ranking|porcentaje|\d+\s?%/],
-  ['money', /millones|euros|d[oó]lares|inversi[oó]n|ingresos|gasto|precio|ahorr|bolsa|financ|valoraci/],
+  ['coin', /bitcoin|cripto|crypto|ethereum|blockchain|stablecoin|\btoken/],
+  ['candles', /\bbolsa\b|acciones en bolsa|sus acciones|acciones de la (compa|empresa|firma|tecnol)|wall street|nasdaq|ibex|cotiza|burs[aá]til|dividend|\bopv\b|\bipo\b|s&p ?500|mercados? financier|\bstocks?\b|\bshares\b|stock market|dow jones/],
+  ['battery', /bater[ií]a|batter(y|ies)|celdas?\b|\bcells?\b|litio|lithium|azufre|sulfur|sulphur|sodio|sodium|estado s[oó]lido|solid-state|wh\/kg/],
+  ['charger', /\bcarga\b|cargador|recarga|supercargador|enchufe|electrolinera|charging|charger|supercharger/],
+  ['brake', /fren[oa]|\bbrakes?\b|neum[aá]tic|\btyres?\b|\btires?\b|euro 7|suspensi[oó]n|suspension/],
+  ['sign', /etiqueta|\bzbe\b|bajas emisiones|low-emission zone|emissions sticker|\bdgt\b|tr[aá]fico|traffic|circulando|circular por/],
+  ['wafer', /tsmc|semiconductor|oblea|wafer|fundici[oó]n|foundry|nan[oó]metro|nanometer|asml/],
+  ['chip', /\bchips?\b|procesador|processor|\bgpu|nvidia|\bhw\d|hardware|cu[aá]ntic|quantum|superordenador|supercomputer/],
+  ['robot', /robot|humanoide|humanoid|raspberry|automatizaci|automation/],
+  ['factory', /f[aá]brica|factory|planta de|\bplant\b|producci[oó]n|production|gigafactor|ensambl|assembly/],
+  ['music', /m[uú]sica|music|canci[oó]n|\bsongs?\b|spotify|audio|sonido|podcast/],
+  ['chat', /chatgpt|chatbot|asistente|assistant|gemini|copilot|conversaci/],
+  ['law', /\bley\b|\blaw\b|regulaci|regulat|bruselas|brussels|comisi[oó]n europea|european commission|\bue\b|\beu\b|tribunal|court|lawsuit|\bdsa\b|\bdma\b|ai act|demanda|sanci[oó]n|\bfine[ds]?\b|antitrust|\bsec\b/],
+  ['shield', /ciberseg|cyber|ciberataque|hacke|fraude|fraud|privacidad|privacy|estafa|\bscams?\b|seguridad|security/],
+  ['chart', /gr[aá]fico|\bchart\b|encuesta|survey|\bpoll\b|estudio|\bstudy\b|informe|\breport\b|ranking|porcentaje|percent|\d+\s?%/],
+  ['money', /millones|millions?|billions?|euros|d[oó]lares|dollars|\$\d|inversi[oó]n|investment|ingresos|revenue|gasto|spending|precio|price|ahorr|saving|bolsa|financ|valoraci|valuation/],
 ];
 const CATEGORY_DEFAULT = { 'inteligencia-artificial': 'brain', tecnologia: 'chip', 'coches-electricos': 'car', finanzas: 'candles' };
 

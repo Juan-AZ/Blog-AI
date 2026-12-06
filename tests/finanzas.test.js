@@ -13,8 +13,9 @@ test('la categoría finanzas existe con aviso de no asesoramiento', async () => 
   const site = await getSiteConfig();
   const cat = site.categories.finanzas;
   assert.ok(cat, 'falta la categoría finanzas');
-  assert.equal(cat.name, 'Finanzas e inversión');
-  assert.match(cat.disclaimer, /no constituye asesoramiento financiero/);
+  assert.equal(cat.name, 'Finance and investing');
+  assert.equal(cat.slug, 'finance');
+  assert.match(cat.disclaimer, /not financial advice/);
 });
 
 test('hay fuentes de finanzas en sources.yaml', async () => {

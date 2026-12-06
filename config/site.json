@@ -1,15 +1,18 @@
 {
   "name": "GoTrends",
-  "tagline": "Inteligencia artificial, tecnología, coches eléctricos y finanzas, explicados cada día",
-  "description": "Noticias y análisis en español sobre inteligencia artificial, tecnología de vanguardia, movilidad eléctrica y finanzas e inversión, elaborados por nuestra redacción.",
+  "tagline": "Artificial intelligence, tech, electric cars and finance, explained every day",
+  "description": "News and analysis on artificial intelligence, cutting-edge technology, electric mobility, and finance and investing, produced by the GoTrends newsroom.",
   "url": "https://juan-az.github.io/Blog-AI",
   "repository": "Juan-AZ/Blog-AI",
-  "language": "es",
-  "locale": "es_ES",
+  "language": "en",
+  "locale": "en_US",
   "contactEmail": "gotrendses@gmail.com",
   "languages": {
-    "_comment": "Idiomas del sitio. El español vive en la raíz (URLs actuales); un idioma nuevo irá en su prefijo, p. ej. /en/. Ver docs/idiomas.md.",
-    "es": { "locale": "es_ES", "prefix": "" }
+    "_comment": "Idiomas del sitio. Desde 2026-12-06 la web es solo en inglés, en la raíz. Ver docs/idiomas.md.",
+    "en": {
+      "locale": "en_US",
+      "prefix": ""
+    }
   },
   "timezone": "Europe/Madrid",
   "postsPerPage": 12,
@@ -23,82 +26,92 @@
   "_authors_comment": "Firmas de los artículos. \"categories\": secciones que cubre cada firma; los artículos nuevos se asignan solos al autor de su sección (al que menos lleva si hay varios). type: organization (la Redacción), pen-name (seudónimo editorial declarado como tal, sin foto ni currículum inventado) o person (persona real). Reasignar los existentes: node src/cli.js assign-authors.",
   "authors": {
     "redaccion": {
-      "name": "Redacción GoTrends",
+      "name": "GoTrends Newsroom",
       "type": "organization",
-      "bio": "Equipo editorial de GoTrends: noticias y análisis sobre inteligencia artificial, tecnología, movilidad eléctrica y finanzas, contrastados con sus fuentes.",
-      "about": "La Redacción GoTrends selecciona cada día las noticias más relevantes de fuentes especializadas y oficiales, las explica con contexto propio y enlaza siempre las fuentes consultadas. Usamos inteligencia artificial como apoyo en la redacción y lo indicamos en cada artículo; los datos se contrastan con las fuentes antes de publicar.",
+      "bio": "The GoTrends editorial team: news and analysis on artificial intelligence, technology, electric mobility and finance, checked against their sources.",
+      "about": "The GoTrends Newsroom picks the most relevant stories every day from specialist and official sources, explains them with its own context and always links to the sources it used. We use artificial intelligence to help with writing and say so in every article; facts are checked against the sources before publication.",
       "sameAs": []
     },
     "lucia-ferrer": {
       "name": "Lucía Ferrer",
       "type": "pen-name",
-      "role": "Firma editorial (seudónimo) de GoTrends",
+      "role": "Editorial byline (pen name) of GoTrends",
       "categories": [
         "inteligencia-artificial"
       ],
-      "bio": "Firma editorial de GoTrends para inteligencia artificial: modelos, empresas, investigación y regulación.",
-      "about": "Lucía Ferrer es la firma editorial con la que GoTrends publica la sección de inteligencia artificial: lanzamientos de modelos, movimientos de las empresas del sector, investigación y regulación europea. Los artículos con esta firma se elaboran con apoyo de herramientas de inteligencia artificial a partir de las fuentes citadas y se contrastan con ellas antes de publicarse.",
+      "bio": "GoTrends editorial byline for artificial intelligence: models, companies, research and regulation.",
+      "about": "Lucía Ferrer is the editorial byline GoTrends uses for its artificial intelligence section: model launches, moves by the companies in the industry, research and regulation. Articles under this byline are produced with the help of artificial intelligence tools from the sources cited and checked against them before publication.",
       "sameAs": []
     },
     "pablo-ibarra": {
       "name": "Pablo Ibarra",
       "type": "pen-name",
-      "role": "Firma editorial (seudónimo) de GoTrends",
+      "role": "Editorial byline (pen name) of GoTrends",
       "categories": [
         "tecnologia",
         "inteligencia-artificial"
       ],
-      "bio": "Firma editorial de GoTrends para tecnología e IA aplicada: chips, robótica, computación cuántica y plataformas.",
-      "about": "Pablo Ibarra es la firma editorial con la que GoTrends publica la tecnología de vanguardia y la IA aplicada: semiconductores, robótica, computación cuántica, plataformas digitales y su regulación. Los artículos con esta firma se elaboran con apoyo de herramientas de inteligencia artificial a partir de las fuentes citadas y se contrastan con ellas antes de publicarse.",
+      "bio": "GoTrends editorial byline for technology and applied AI: chips, robotics, quantum computing and platforms.",
+      "about": "Pablo Ibarra is the editorial byline GoTrends uses for cutting-edge technology and applied AI: semiconductors, robotics, quantum computing, digital platforms and how they are regulated. Articles under this byline are produced with the help of artificial intelligence tools from the sources cited and checked against them before publication.",
       "sameAs": []
     },
     "marta-llorente": {
       "name": "Marta Llorente",
       "type": "pen-name",
-      "role": "Firma editorial (seudónimo) de GoTrends",
+      "role": "Editorial byline (pen name) of GoTrends",
       "categories": [
         "coches-electricos"
       ],
-      "bio": "Firma editorial de GoTrends para coches eléctricos: lanzamientos, baterías, autonomía, carga y normativa.",
-      "about": "Marta Llorente es la firma editorial con la que GoTrends publica la sección de movilidad eléctrica: lanzamientos, baterías, autonomía, infraestructura de carga, conducción autónoma y normativa en España y Europa. Los artículos con esta firma se elaboran con apoyo de herramientas de inteligencia artificial a partir de las fuentes citadas y se contrastan con ellas antes de publicarse.",
+      "bio": "GoTrends editorial byline for electric cars: launches, batteries, range, charging and regulation.",
+      "about": "Marta Llorente is the editorial byline GoTrends uses for its electric mobility section: launches, batteries, range, charging infrastructure, autonomous driving and regulation in the US, Europe and China. Articles under this byline are produced with the help of artificial intelligence tools from the sources cited and checked against them before publication.",
       "sameAs": []
     },
     "alvaro-serrano": {
       "name": "Álvaro Serrano",
       "type": "pen-name",
-      "role": "Firma editorial (seudónimo) de GoTrends",
+      "role": "Editorial byline (pen name) of GoTrends",
       "categories": [
         "finanzas",
         "coches-electricos"
       ],
-      "bio": "Firma editorial de GoTrends para finanzas e inversión: mercados, tecnológicas en bolsa, criptomonedas y el negocio del coche eléctrico.",
-      "about": "Álvaro Serrano es la firma editorial con la que GoTrends publica finanzas e inversión: mercados, resultados de las tecnológicas, criptomonedas, economía digital y el negocio del coche eléctrico. Sus artículos son informativos y no constituyen asesoramiento financiero. Los artículos con esta firma se elaboran con apoyo de herramientas de inteligencia artificial a partir de las fuentes citadas y se contrastan con ellas antes de publicarse.",
+      "bio": "GoTrends editorial byline for finance and investing: markets, tech stocks, crypto and the business of electric cars.",
+      "about": "Álvaro Serrano is the editorial byline GoTrends uses for finance and investing: markets, tech earnings, cryptocurrencies, the digital economy and the business of electric cars. These articles are for information only and are not financial advice. Articles under this byline are produced with the help of artificial intelligence tools from the sources cited and checked against them before publication.",
       "sameAs": []
     }
   },
   "categories": {
     "inteligencia-artificial": {
-      "name": "Inteligencia artificial",
-      "description": "Últimas noticias sobre modelos de IA, empresas, investigación y regulación.",
-      "color": "#6d28d9"
+      "slug": "artificial-intelligence",
+      "name": "Artificial intelligence",
+      "description": "The latest news on AI models, companies, research and regulation.",
+      "color": "#6d28d9",
+      "nav": "AI",
+      "short": "AI"
     },
     "tecnologia": {
-      "name": "Tecnología",
-      "description": "Chips, robótica, computación cuántica y la tecnología más avanzada.",
-      "color": "#0369a1"
+      "slug": "technology",
+      "name": "Technology",
+      "description": "Chips, robotics, quantum computing and the most advanced technology.",
+      "color": "#0369a1",
+      "nav": "Tech",
+      "short": "Tech"
     },
     "coches-electricos": {
-      "name": "Coches eléctricos",
-      "description": "Movilidad eléctrica, baterías, autonomía, carga y lanzamientos.",
-      "color": "#047857"
+      "slug": "electric-cars",
+      "name": "Electric cars",
+      "description": "Electric mobility, batteries, range, charging and new launches.",
+      "color": "#047857",
+      "nav": "EVs",
+      "short": "EVs"
     },
     "finanzas": {
-      "name": "Finanzas e inversión",
-      "nav": "Finanzas",
-      "short": "Finanzas",
-      "description": "Mercados, tecnológicas en bolsa, inversión en IA y coche eléctrico, criptomonedas y economía digital.",
+      "slug": "finance",
+      "name": "Finance and investing",
+      "nav": "Finance",
+      "short": "Finance",
+      "description": "Markets, tech stocks, investing in AI and electric cars, crypto and the digital economy.",
       "color": "#b45309",
-      "disclaimer": "Este artículo es informativo y no constituye asesoramiento financiero ni una recomendación de compra o venta. Invertir conlleva riesgos, incluida la pérdida del capital invertido. Consulta con un profesional antes de tomar decisiones de inversión."
+      "disclaimer": "This article is for information only and is not financial advice or a recommendation to buy or sell. Investing involves risk, including the loss of the capital invested. Consult a qualified professional before making investment decisions."
     }
   },
   "social": {
@@ -109,14 +122,23 @@
     "facebook": ""
   },
   "schedule": {
-    "collectHours": [8, 12],
-    "publishSlots": ["16:00", "17:00", "18:00"],
+    "collectHours": [
+      8,
+      12
+    ],
+    "publishSlots": [
+      "16:00",
+      "17:00",
+      "18:00"
+    ],
     "maxArticlesPerRun": 2,
     "maxArticlesPerDay": 3
   },
   "analytics": {
     "_comment": "Medición sin cookies con GoatCounter (gratis). 'code' es el subdominio público (code.goatcounter.com); vacío = medición apagada. El informe diario lee los datos con el secreto GOATCOUNTER_TOKEN. Ver docs/estadisticas.md.",
-    "goatcounter": { "code": "" },
+    "goatcounter": {
+      "code": ""
+    },
     "basicWithoutConsent": true,
     "vitalsSample": 0.25,
     "periodDays": 30
@@ -125,7 +147,11 @@
     "_comment": "Google AdSense. Fases: 1) client vacío = nada de anuncios. 2) client = 'ca-pub-…' (al solicitar la cuenta) = se publican la meta de verificación y ads.txt, sin anuncios. 3) enabled = true (cuenta aprobada) = se cargan los anuncios y el mensaje de consentimiento de Google (TCF). slots: códigos de bloque opcionales (inArticle, articleEnd, home); sin ellos, anuncios automáticos. consentMessageReady = true cuando el mensaje de reglamentos europeos esté publicado en AdSense → Privacidad y mensajes. Requisitos en /panel/ y docs/adsense.md.",
     "enabled": false,
     "client": "",
-    "slots": { "inArticle": "", "articleEnd": "", "home": "" },
+    "slots": {
+      "inArticle": "",
+      "articleEnd": "",
+      "home": ""
+    },
     "consentMessageReady": false,
     "minPostsForReview": 30
   },
@@ -133,9 +159,32 @@
     "_comment": "Experimentos automáticos. Las decisiones se guardan en data/analytics/decisions.json y se ven en /panel/. publishHours solo elige entre 'candidates' (horas de Madrid; la publicación se lanza cada hora). enabled:false lo congela todo.",
     "enabled": true,
     "minViews": 100,
-    "publishHours": { "enabled": true, "candidates": ["10:00", "12:00", "14:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"], "slots": 3, "minSamples": 3 },
-    "headlines": { "enabled": true, "minClicks": 20, "maxDays": 21 },
-    "categoryWeights": { "enabled": true, "min": 0.8, "max": 1.3 }
+    "publishHours": {
+      "enabled": true,
+      "candidates": [
+        "10:00",
+        "12:00",
+        "14:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00"
+      ],
+      "slots": 3,
+      "minSamples": 3
+    },
+    "headlines": {
+      "enabled": true,
+      "minClicks": 20,
+      "maxDays": 21
+    },
+    "categoryWeights": {
+      "enabled": true,
+      "min": 0.8,
+      "max": 1.3
+    }
   },
   "generation": {
     "_comment": "Modo de coste mínimo. Para más calidad: model claude-sonnet-5-5 o claude-opus-5-5 y webResearch true.",
@@ -157,5 +206,6 @@
     "_comment": "La clave de IndexNow es pública por diseño (se publica como fichero en la web); por eso puede ir aquí.",
     "enabled": true,
     "key": "8df8da53bc6d5ba2dedd1cd3bc4925b0"
-  }
+  },
+  "homeIntro": "What is moving today in artificial intelligence, technology, electric cars and finance."
 }

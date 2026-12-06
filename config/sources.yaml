@@ -1,6 +1,9 @@
 # config/sources.yaml
 # Fuentes de información para el buscador/generador de noticias de GoTrends.
-# Verificado el 2026-12-05: cada feed respondió con contenido reciente
+# Verificado el 2026-12-05: cada feed respondió con contenido reciente.
+# 2026-12-06: la web pasa a publicarse SOLO EN INGLÉS para un público internacional. Mandan las
+# fuentes en inglés; las españolas quedan desactivadas (enabled: false) o solo para confirmar temas
+# (priority: 3). Los feeds añadidos ese día están marcados «sin verificar» hasta la primera recogida.
 # (ver docs/investigacion-fuentes-y-youtube.md para el detalle y las condiciones).
 #
 # Reglas para el código que consuma este fichero:
@@ -49,6 +52,7 @@ rss:
     url: https://www.xataka.com/feedburner.xml
     lang: es
     categories: [tecnologia, inteligencia-artificial, coches-electricos]
+    enabled: false  # 2026-12-06: web solo en inglés
     priority: 1
     content: full
   - id: genbeta
@@ -56,6 +60,7 @@ rss:
     url: https://www.genbeta.com/feedburner.xml
     lang: es
     categories: [tecnologia, inteligencia-artificial]
+    enabled: false  # 2026-12-06: web solo en inglés
     priority: 1
     content: full
   - id: hipertextual
@@ -63,6 +68,7 @@ rss:
     url: https://hipertextual.com/feed
     lang: es
     categories: [tecnologia, inteligencia-artificial]
+    enabled: false  # 2026-12-06: web solo en inglés
     priority: 1
     content: full
 
@@ -72,6 +78,7 @@ rss:
     url: https://forococheselectricos.com/feed
     lang: es
     categories: [coches-electricos]
+    enabled: false  # 2026-12-06: web solo en inglés
     priority: 1
     content: full
   - id: motorpasion
@@ -79,6 +86,7 @@ rss:
     url: https://www.motorpasion.com/feedburner.xml
     lang: es
     categories: [coches-electricos]
+    enabled: false  # 2026-12-06: web solo en inglés
     priority: 2
     content: full
   - id: diariomotor
@@ -86,6 +94,7 @@ rss:
     url: https://www.diariomotor.com/feed/
     lang: es
     categories: [coches-electricos]
+    enabled: false  # 2026-12-06: web solo en inglés
     priority: 2
     content: summary
   - id: movilidadelectrica
@@ -93,6 +102,7 @@ rss:
     url: https://movilidadelectrica.com/feed/
     lang: es
     categories: [coches-electricos]
+    enabled: false  # 2026-12-06: web solo en inglés
     priority: 2
     content: summary
 
@@ -179,6 +189,7 @@ rss:
     url: https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada
     lang: es
     categories: [finanzas]
+    enabled: false  # 2026-12-06: web solo en inglés
     priority: 1
     content: summary
     note: "No verificado desde el entorno de investigación (bloqueado); comprobar en producción."
@@ -227,6 +238,64 @@ rss:
   # Anthropic no publica RSS oficial (https://www.anthropic.com/rss.xml devuelve 404):
   # cubrir sus anuncios vía Google News (consulta "Anthropic Claude").
 
+  # --- Inglés: añadidos el 2026-12-06 para la web en inglés (sin verificar hasta la primera recogida) ---
+  - id: the-verge
+    name: The Verge
+    url: https://www.theverge.com/rss/index.xml
+    lang: en
+    categories: [tecnologia, inteligencia-artificial, coches-electricos]
+    priority: 1
+    content: summary
+  - id: arstechnica
+    name: Ars Technica
+    url: https://feeds.arstechnica.com/arstechnica/index
+    lang: en
+    categories: [tecnologia, inteligencia-artificial]
+    priority: 1
+    content: summary
+  - id: ieee-spectrum
+    name: IEEE Spectrum
+    url: https://spectrum.ieee.org/feeds/feed.rss
+    lang: en
+    categories: [tecnologia, inteligencia-artificial]
+    priority: 2
+    content: summary
+  - id: venturebeat-ai
+    name: VentureBeat AI
+    url: https://venturebeat.com/category/ai/feed/
+    lang: en
+    categories: [inteligencia-artificial]
+    priority: 2
+    content: summary
+  - id: the-decoder
+    name: The Decoder
+    url: https://the-decoder.com/feed/
+    lang: en
+    categories: [inteligencia-artificial]
+    priority: 2
+    content: summary
+  - id: techcrunch-transportation
+    name: TechCrunch Transportation
+    url: https://techcrunch.com/category/transportation/feed/
+    lang: en
+    categories: [coches-electricos]
+    priority: 1
+    content: summary
+  - id: cnbc-tech
+    name: CNBC Technology
+    url: https://www.cnbc.com/id/19854910/device/rss/rss.html
+    lang: en
+    categories: [finanzas, tecnologia]
+    priority: 1
+    content: summary
+  - id: cointelegraph
+    name: Cointelegraph
+    url: https://cointelegraph.com/rss
+    lang: en
+    categories: [finanzas]
+    priority: 2
+    content: summary
+
 # ---------------------------------------------------------------------------
 # 2. Google News RSS (búsquedas): detecta lo que se está hablando hoy.
 #    Gratis y sin clave. Los enlaces son redirecciones de Google
@@ -237,14 +306,14 @@ rss:
 google_news:
   base_url: https://news.google.com/rss/search
   queries:
-    - { id: gn-ia-es, q: '"inteligencia artificial" when:1d', hl: es, gl: ES, ceid: "ES:es", categories: [inteligencia-artificial] }
-    - { id: gn-ev-es, q: '"coche eléctrico" OR "coches eléctricos" when:1d', hl: es, gl: ES, ceid: "ES:es", categories: [coches-electricos] }
-    - { id: gn-ia-en, q: 'artificial intelligence when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [inteligencia-artificial] }
-    - { id: gn-ev-en, q: '"electric vehicle" when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [coches-electricos] }
+    # 2026-12-06: búsquedas en inglés (EE. UU. y Reino Unido) para la web en inglés.
+    - { id: gn-ia-en, q: '"artificial intelligence" OR "AI model" when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [inteligencia-artificial] }
     - { id: gn-anthropic, q: 'Anthropic Claude when:2d', hl: en-US, gl: US, ceid: "US:en", categories: [inteligencia-artificial] }
-    - { id: gn-fin-es, q: 'bolsa (tecnológicas OR Nvidia OR Tesla OR "inteligencia artificial") when:1d', hl: es, gl: ES, ceid: "ES:es", categories: [finanzas] }
-    - { id: gn-cripto-es, q: 'bitcoin OR criptomonedas when:1d', hl: es, gl: ES, ceid: "ES:es", categories: [finanzas] }
+    - { id: gn-tech-en, q: 'chips OR semiconductors OR robotics OR "quantum computing" when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [tecnologia] }
+    - { id: gn-ev-en, q: '"electric vehicle" OR "electric car" OR EV when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [coches-electricos] }
+    - { id: gn-ev-uk, q: '"electric car" OR "electric vehicle" when:1d', hl: en-GB, gl: GB, ceid: "GB:en", categories: [coches-electricos] }
     - { id: gn-fin-en, q: '"tech stocks" OR "AI stocks" OR "Nvidia shares" OR "Tesla shares" when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [finanzas] }
+    - { id: gn-crypto-en, q: 'bitcoin OR crypto when:1d', hl: en-US, gl: US, ceid: "US:en", categories: [finanzas] }
 
 # ---------------------------------------------------------------------------
 # 3. APIs de noticias (opcionales; requieren clave en variables de entorno)
@@ -293,16 +362,24 @@ youtube:
       channel_id: UCl5-lvQyfILb-l2abPk4Ntg
       lang: es
       categories: [inteligencia-artificial]
-      priority: 1
+      priority: 2  # 2026-12-06: en español, para confirmar temas
       last_video: 2026-12-04
       note: "Canal principal de Jon Hernández (~835 mil suscriptores). Tiene canal doblado al inglés: @JonHernandezAI (UC9y_ZjPLCPMbkaDJ6gYop2w), no hace falta seguirlo."
+    - id: jon-hernandez-en
+      name: Jon Hernández AI (English)
+      handle: "@JonHernandezAI"
+      channel_id: UC9y_ZjPLCPMbkaDJ6gYop2w
+      lang: en
+      categories: [inteligencia-artificial]
+      priority: 1
+      note: "Canal de Jon Hernández doblado al inglés (añadido 2026-12-06, sin verificar hasta la primera recogida)."
     - id: dotcsv
       name: Dot CSV (Carlos Santana)
       handle: "@DotCSV"
       channel_id: UCy5znSnfMsDwaLlROnZ7Qbg
       lang: es
       categories: [inteligencia-artificial]
-      priority: 1
+      priority: 2  # 2026-12-06: en español, para confirmar temas
       last_video: 2026-05-21
       note: "Publica poco pero con mucha repercusión; sus directos/vídeos marcan agenda."
     - id: xavier-mitjana
@@ -313,6 +390,7 @@ youtube:
       categories: [inteligencia-artificial]
       priority: 1
       last_video: 2026-12-03
+      enabled: false  # 2026-12-06: web solo en inglés
     - id: javadex
       name: Javier Santos | Javadex
       handle: "@JavadexAI"
@@ -321,6 +399,7 @@ youtube:
       categories: [inteligencia-artificial]
       priority: 3
       last_video: 2026-12-04
+      enabled: false  # 2026-12-06: web solo en inglés
     - id: dw-tecnologia
       name: DW Tecnología y mundo digital
       handle: "@DWTecnologiaymundodigital"
@@ -329,6 +408,7 @@ youtube:
       categories: [tecnologia, inteligencia-artificial]
       priority: 2
       last_video: 2026-12-04
+      enabled: false  # 2026-12-06: web solo en inglés
     - id: hipertextual-yt
       name: Hipertextual
       handle: "@hipertextual"
@@ -337,6 +417,7 @@ youtube:
       categories: [tecnologia]
       priority: 3
       last_video: 2026-12-04
+      enabled: false  # 2026-12-06: web solo en inglés
 
     # --- IA en inglés (marcan la agenda internacional) ---
     - id: ai-daily-brief
@@ -413,6 +494,7 @@ youtube:
       categories: [coches-electricos]
       priority: 1
       last_video: 2026-12-04
+      enabled: false  # 2026-12-06: web solo en inglés
     - id: testcoches
       name: TestCoches - Carlos González
       handle: "@TestCoches"
@@ -421,6 +503,7 @@ youtube:
       categories: [coches-electricos]
       priority: 2
       last_video: 2026-12-05
+      enabled: false  # 2026-12-06: web solo en inglés
     - id: kilometros-electricos
       name: Kilómetros Eléctricos
       handle: "@KmElectricos"
@@ -429,6 +512,7 @@ youtube:
       categories: [coches-electricos]
       priority: 2
       last_video: 2026-12-04
+      enabled: false  # 2026-12-06: web solo en inglés
     - id: vehiculos-electricos-y-mas-alla
       name: Vehículos Eléctricos y Más Allá
       handle: "@EMILIO_VEMA"
@@ -437,6 +521,7 @@ youtube:
       categories: [coches-electricos]
       priority: 2
       last_video: 2026-11-28
+      enabled: false  # 2026-12-06: web solo en inglés
     - id: modo-electrico
       name: Modo eléctrico
       handle: "@Modoelectrico"
@@ -445,6 +530,7 @@ youtube:
       categories: [coches-electricos]
       priority: 3
       last_video: 2026-11-30
+      enabled: false  # 2026-12-06: web solo en inglés
 
     # --- Coches eléctricos en inglés ---
     - id: electrek-yt

@@ -50,6 +50,14 @@ export const FILLER_PHRASES = [
   'un mundo cada vez mas', 'el futuro es prometedor', 'el futuro parece', 'solo el tiempo dira', 'queda por ver',
   'adentrarnos', 'sumergete', 'descubre como', 'desbloquear', 'abre la puerta a', 'abre un abanico', 'un sinfin de',
   'en un giro', 'navegar por', 'panorama actual', 'en el panorama', 'no es solo', 'mas que nunca', 'de vital importancia',
+  // Inglés (la web se publica en inglés desde 2026-12-06): las muletillas típicas del texto automático.
+  "in today's world", 'in the digital age', "in today's fast-paced", 'it is important to note', "it's important to note", 'it is worth noting',
+  "it's worth noting", 'it is crucial', 'plays a crucial role', 'plays a pivotal role', 'plays a vital role', 'in conclusion',
+  'in summary,', 'ultimately,', 'without a doubt', 'game-changer', 'game changer', 'groundbreaking',
+  'revolutionize', 'revolutionise', 'revolutionary', 'transformative', 'delve into', 'delves into', 'dive into', 'deep dive',
+  'unlock the', 'unleash', 'paves the way', 'pave the way', 'a testament to', 'ever-evolving', 'ever-changing', 'landscape of',
+  'the landscape', 'navigate the', 'navigating the', 'in the realm of', 'only time will tell', 'remains to be seen', 'tapestry',
+  'moreover,', 'furthermore,', 'that being said', 'needless to say', 'more than ever', 'seamless', 'seamlessly',
 ];
 
 /** Muletillas encontradas en un texto (sin tildes, en minúsculas). */
@@ -177,7 +185,7 @@ export function scoreArticle(post, options = {}) {
   add('excerpt', 'Entradilla de 80 a 300 caracteres', 3, el >= 80 && el <= 300 ? 3 : el >= 40 ? 1 : 0, `Ajusta la entradilla a 80-300 caracteres (ahora tiene ${el}).`);
 
   // 13. Estilo natural, escrito por y para personas (contenido «people-first» y E-E-A-T de Google).
-  const bodyNoRelated = body.split('\n').filter((l) => !l.startsWith(RELATED_MARK)).join('\n');
+  const bodyNoRelated = body.split('\n').filter((l) => !isRelatedLine(l)).join('\n');
   const fillers = fillerPhrasesIn(plainText(bodyNoRelated));
   const emDashes = (bodyNoRelated.match(/—/g) || []).length;
   // Negrita a cada línea es otro rasgo de texto de plantilla: en prensa se reserva para lo esencial.
@@ -215,7 +223,10 @@ export function scoreGrade(score) {
   return 'bad';
 }
 
-const RELATED_MARK = '**Te puede interesar:**';
+const RELATED_MARK = '**You may also like:**';
+// Marca de la etapa en español: se reconoce para poder sustituirla.
+const OLD_RELATED_MARKS = ['**Te puede interesar:**'];
+const isRelatedLine = (l) => l.startsWith(RELATED_MARK) || OLD_RELATED_MARKS.some((m) => l.startsWith(m));
 
 /**
  * Añade (o actualiza) al final del cuerpo una línea de enlaces internos a artículos relacionados.
@@ -223,7 +234,7 @@ const RELATED_MARK = '**Te puede interesar:**';
  */
 export function withRelatedLinks(post, allPosts, max = 3) {
   const body = String(post.body || '');
-  const base = body.split('\n').filter((l) => !l.startsWith(RELATED_MARK)).join('\n').replace(/\s+$/, '');
+  const base = body.split('\n').filter((l) => !isRelatedLine(l)).join('\n').replace(/\s+$/, '');
   const tags = new Set((post.tags || []).map(norm));
   const candidates = (allPosts || [])
     .filter((p) => p && p.slug && p.slug !== post.slug && p.status === 'published')
