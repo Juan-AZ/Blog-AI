@@ -2,7 +2,7 @@
   "name": "GoTrends",
   "tagline": "Artificial intelligence, tech, electric cars and finance, explained every day",
   "description": "News and analysis on artificial intelligence, cutting-edge technology, electric mobility, and finance and investing, produced by the GoTrends newsroom.",
-  "url": "https://juan-az.github.io/Blog-AI",
+  "url": "https://gotrends.net",
   "repository": "Juan-AZ/Blog-AI",
   "language": "en",
   "locale": "en_US",
@@ -209,5 +209,5 @@
   },
   "homeIntro": "What is moving today in artificial intelligence, technology, electric cars and finance.",
   "googleSiteVerification": "S3gQQZlGZfi7YTg-PdppQj0GVkLESq3ehwIVqMwlp1o",
-  "searchConsole": { "property": "https://juan-az.github.io/Blog-AI/" }
+  "searchConsole": { "property": "https://gotrends.net/" }
 }

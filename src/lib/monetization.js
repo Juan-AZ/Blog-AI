@@ -109,7 +109,7 @@ export function adsenseReadiness(site, allPosts = [], pages = [], now = new Date
   const pageBySlug = new Map(pages.filter((p) => p && p.status !== 'draft').map((p) => [p.slug, p]));
 
   const ownDomain = hasOwnDomain(site.url);
-  add('domain', 'Dominio propio (p. ej. gotrends.es)', ownDomain, ownDomain ? site.url : 'AdSense no acepta subdominios de GitHub Pages: hay que comprar el dominio y apuntarlo a la web.', 'Juan');
+  add('domain', 'Dominio propio (gotrends.net)', ownDomain, ownDomain ? site.url : 'AdSense no acepta subdominios de GitHub Pages: hay que comprar el dominio y apuntarlo a la web.', 'Juan');
 
   const legal = pageBySlug.get(roleSlug(site, 'legal'));
   const legalOk = Boolean(legal) && !PLACEHOLDER_RE.test(String(legal.body || ''));
