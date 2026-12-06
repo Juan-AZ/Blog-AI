@@ -19,9 +19,14 @@ a:hover{text-decoration-thickness:2px}
 .topbar{display:flex;align-items:center;gap:14px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:var(--fg);text-decoration:none}
 .brand .ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:.95rem;font-weight:800;letter-spacing:.01em}
-.nav{margin-left:auto}
-.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
-.nav a{display:block;padding:8px 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.94rem}
+.brand{flex:none;white-space:nowrap}
+.nav{margin-left:auto;min-width:0}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;flex-wrap:nowrap}
+.nav a{display:block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.94rem;white-space:nowrap}
+.nav .ns{display:none}
+.topbar .icon-btn,.topbar .mode{flex:none}
+/* anchos intermedios de escritorio: etiquetas cortas para que el menú no salte a una segunda línea */
+@media (max-width:1100px){.nav .nl{display:none}.nav .ns{display:inline}}
 .nav a:hover{color:var(--fg)}
 .nav a[aria-current=page]{background:var(--fg);color:var(--bg)}
 .icon-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:999px;background:var(--card);color:var(--fg);box-shadow:var(--sh)}

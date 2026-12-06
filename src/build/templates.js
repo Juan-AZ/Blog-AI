@@ -45,11 +45,18 @@ function isCurrent(url, currentPath, section) {
 }
 
 function navItems(ctx) {
-  return [{ url: '/', name: 'Para ti', short: 'Para ti', icon: 'home' }, ...Object.entries(ctx.site.categories).map(([slug, c]) => ({ url: `/categoria/${slug}/`, name: c.name, short: c.short || SHORT_NAMES[slug] || c.name, icon: slug }))];
+  const cats = ctx.site && ctx.site.categories && typeof ctx.site.categories === 'object' ? ctx.site.categories : {};
+  return [{ url: '/', name: 'Para ti', label: 'Para ti', short: 'Para ti', icon: 'home' }, ...Object.entries(cats).filter(([, c]) => c && typeof c === 'object' && c.name).map(([slug, c]) => ({ url: `/categoria/${slug}/`, name: c.name, label: c.nav || c.name, short: c.short || SHORT_NAMES[slug] || c.name, icon: slug }))];
 }
 
+/**
+ * Menú de escritorio. Cada enlace lleva dos etiquetas: la de menú (`nav` en site.json o el nombre)
+ * y la corta (la de las pestañas de móvil). El CSS enseña la corta en anchos intermedios para que
+ * la cabecera quepa siempre en una sola línea; la oculta con display:none, así que los lectores de
+ * pantalla solo leen una. `title` conserva el nombre completo de la sección.
+ */
 function navLinks(ctx, currentPath, section) {
-  return html`<ul>${navItems(ctx).map((i) => html`<li><a href="${i.url}"${raw(isCurrent(i.url, currentPath, section) ? ' aria-current="page"' : '')}>${i.name}</a></li>`)}</ul>`;
+  return html`<ul>${navItems(ctx).map((i) => html`<li><a href="${i.url}" title="${i.name}"${raw(isCurrent(i.url, currentPath, section) ? ' aria-current="page"' : '')}><span class="nl">${i.label}</span><span class="ns">${i.short}</span></a></li>`)}</ul>`;
 }
 
 function tabBar(ctx, currentPath, section) {
