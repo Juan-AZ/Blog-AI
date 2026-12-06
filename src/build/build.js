@@ -87,13 +87,32 @@ async function writeControlPanel(dist, ctx, site, allPosts, now) {
     } catch {
       queueSize = 0;
     }
+    // Estado de Google Search Console (lo escribe `node src/cli.js gsc` en data/gsc/status.json).
+    let gsc = null;
+    try {
+      const raw = JSON.parse(await fs.readFile(path.join(PATHS.data, 'gsc', 'status.json'), 'utf8'));
+      const bySlug = new Map();
+      for (const [url, info] of Object.entries(raw.pages || {})) {
+        try {
+          const segs = new URL(url).pathname.split('/').filter(Boolean);
+          const slug = segs.length > basePathOf(site.url).split('/').filter(Boolean).length ? segs[segs.length - 1] : '';
+          bySlug.set(slug, info);
+        } catch {
+          // URL inválida en el fichero de estado: se ignora.
+        }
+      }
+      for (const r of rows) r.gsc = r.status === 'published' ? bySlug.get(r.slug) || null : null;
+      gsc = { ...raw, home: bySlug.get('') || null };
+    } catch {
+      gsc = null;
+    }
     const avgScore = rows.length ? Math.round(rows.reduce((a, r) => a + r.score, 0) / rows.length) : 0;
     const repo = process.env.GITHUB_REPOSITORY || site.repository || '';
     const repoUrl = /^[\w.-]+\/[\w.-]+$/.test(repo) ? `https://github.com/${repo}` : 'https://github.com';
     const report = await readReport();
     const journalEntries = await readJournal({ days: 30, now });
     const published = new Set(allPosts.filter((p) => p.status === 'published').map((p) => p.slug));
-    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize, report, journalEntries, published }));
+    const body = String(T.controlPanelBody(ctx, { rows, briefs, avgScore, builtAt: now.toISOString(), repoUrl, queueSize, report, journalEntries, published, gsc }));
     await writePage(dist, '/panel/', T.layout(ctx, { path: '/panel/', title: 'Panel de control', description: '', noindex: true, body }));
   } catch (err) {
     log.warn(`No se pudo generar el panel de control: ${err.message}`);

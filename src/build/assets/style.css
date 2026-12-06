@@ -193,6 +193,10 @@ a.pill:hover{background:var(--accent);color:var(--accent-fg)}
 .panel-stats strong{font-size:1.8rem;line-height:1.1}
 .panel-stats span{color:var(--muted);font-size:.88rem}
 .panel-actions{list-style:none;padding:0}
+.gsc{display:inline-block;padding:.1rem .5rem;border-radius:999px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.gsc.yes{background:#dcfce7;color:#166534}
+.gsc.no{background:#fee2e2;color:#991b1b}
+.gsc.pending{background:#f1f5f9;color:#475569}
 .panel-actions li{margin:.6rem 0;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
 .panel-actions span{color:var(--muted);font-size:.9rem}
 .panel-table{overflow-x:auto}
