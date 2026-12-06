@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // src/cli.js
-// Punto de entrada de las tareas: build, collect, generate, briefs, import-article, covers, publish, indexnow, social, video-script.
+// Punto de entrada de las tareas: build, collect, generate, briefs, import-article, covers, publish, indexnow, gsc, social, video-script.
 // Ejemplos:
 //   node src/cli.js collect --force
 //   node src/cli.js generate --max=2 --dry-run
@@ -141,6 +141,12 @@ const COMMANDS = {
   async indexnow() {
     const { notifyIndexNow } = await import('./pipeline/indexnow.js');
     await notifyIndexNow();
+  },
+  async gsc() {
+    // Consulta Google Search Console (indexación, sitemaps, clics) y guarda data/gsc/status.json.
+    const { checkSearchConsole } = await import('./pipeline/search-console.js');
+    const res = await checkSearchConsole();
+    if (!res.ok && res.skipped !== 'sin clave') process.exitCode = 1;
   },
   async social(flags) {
     const { publishSocial } = await import('./social/index.js');
