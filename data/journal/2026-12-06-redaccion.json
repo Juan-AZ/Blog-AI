@@ -1,0 +1,19 @@
+[
+  {
+    "at": "2026-12-06T08:20:57.159Z",
+    "type": "encargo-descartado",
+    "title": "🤖 Europa, no tires la toalla 🤖 #ia #europa #mistral",
+    "reason": "Short de YouTube sin descripción: no hay hechos verificables"
+  },
+  {
+    "at": "2026-12-06T08:21:53.011Z",
+    "type": "articulo-nuevo",
+    "title": "Denuncian a OpenAI ante la ONU por las emisiones de sus centros de datos",
+    "reason": "Lo cuentan 2 fuentes distintas; la noticia más reciente es de hace 1 h; es el tema nº 4 de 32 candidatos por relevancia (puntuación 25.6).",
+    "slug": "emisiones-openai-denuncia-onu-derechos-humanos",
+    "details": [
+      "Se publicará el domingo, 6 de diciembre, 16:00: primera franja libre entre 16:00, 17:00, 18:00.",
+      "Titular alternativo en prueba A/B: «Más CO2 que Noruega e Irlanda juntas: la cuenta climática que la ONU pide a OpenAI»"
+    ]
+  }
+]
