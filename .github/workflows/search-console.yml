@@ -3,7 +3,8 @@
 # está indexada (URL Inspection API) y descarga clics/impresiones. Guarda el resultado en
 # data/gsc/status.json y regenera la web para que la página /panel/ lo muestre.
 # Sin claves: GitHub se identifica ante Google Cloud con identidad federada (OIDC) y recibe un
-# token de 1 hora. Datos no secretos en variables del repo: GCP_WIF_PROVIDER y GCP_SERVICE_ACCOUNT.
+# token de 1 hora. Datos no secretos (proyecto gotrends-1748204400053 de gotrendses@gmail.com, sin
+# facturación): valores por defecto abajo; las variables GCP_WIF_PROVIDER/GCP_SERVICE_ACCOUNT los sustituyen.
 # Alternativa: clave JSON en el secreto GSC_SERVICE_ACCOUNT (nunca en el repo).
 name: Search Console
 
@@ -33,11 +34,10 @@ jobs:
       - run: npm ci --omit=dev
       - name: Identificarse en Google Cloud (sin claves)
         id: gcp
-        if: vars.GCP_WIF_PROVIDER != '' && vars.GCP_SERVICE_ACCOUNT != ''
         uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
-          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER || 'projects/206966011156/locations/global/workloadIdentityPools/github/providers/blog-ai' }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT || 'gotrends-gsc@gotrends-1748204400053.iam.gserviceaccount.com' }}
           token_format: access_token
           access_token_lifetime: 3600s
           access_token_scopes: https://www.googleapis.com/auth/webmasters
