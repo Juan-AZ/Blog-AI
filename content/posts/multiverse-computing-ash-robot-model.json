@@ -1,0 +1,82 @@
+{
+  "id": "48c1acce-b49f-4f96-bdf5-686f9106f1f0",
+  "slug": "multiverse-computing-ash-robot-model",
+  "title": "Multiverse Computing unveils Ash, a robot model that fits on a Raspberry Pi",
+  "excerpt": "The company compresses the π0.5 robot model and cuts its parameters by almost 60%. In its simulation tests, it performs better and responds twice as fast.",
+  "titleAlt": "Ash, the Multiverse Computing model that brings robot AI to a Raspberry Pi",
+  "body": "Letting a robot reason without relying on a big cloud server is one of the goals of so-called **physical AI**. **Multiverse Computing** has unveiled **Ash**, a compact **vision-language-action (VLA)** model for robots, published on [Hugging Face](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model) on December 4, 2026. It is designed to run on modest hardware, even a Raspberry Pi.\n\n## What Ash is\n\nAsh starts from **π0.5**, a robot model from Physical Intelligence, and compresses it with Multiverse's CompactifAI technology. There are two versions:\n\n- Ash-Droid, a generalist trained on real robot data from the DROID dataset.\n- Ash-Libero, specialized in tabletop manipulation tasks in the LIBERO simulated environment.\n\n## Less than half the size\n\nThe compression is significant:\n\n[[infografia]]\n\n- Original π0.5: 3.62 billion parameters and 7.47 GB.\n- Ash-Droid: 1.51 billion (58% fewer) and 3.02 GB.\n- Ash-Libero: 1.46 billion (60% fewer) and 2.92 GB.\n\n## Better performance in the company's tests\n\nAccording to Multiverse's tests, the compressed model not only keeps its abilities but improves:\n\n- On MolmoSpaces (9 tasks), Ash-Droid reaches a 30.8% success rate against 20.5% for the original.\n- On RoboLab (120 tasks), 41.8% against 30.6%.\n- On LIBERO-PRO, Ash-Libero reaches 58.1% against 53.7%.\n\nIt is also faster. On an NVIDIA RTX 5080 card, each decision goes from about 54 milliseconds to about 26. On an 8 GB Jetson Orin Nano Super, where the original does not fit at full precision, Ash responds in about 230 milliseconds using 2.9 GB of memory. And on a Raspberry Pi 5, with quantization, it takes 7.1 seconds per decision against 16.9 for the original.\n\n## The limits to keep in mind\n\nAll the success rates come from simulation tests, not physical robots, and the company ran them itself. Multiverse says comparing with real robots is the next step. Until then, the figures should be taken with caution.\n\n## License and availability\n\nBoth models are available on Hugging Face. They are free for any use, including commercial, for organizations with annual revenue below $20 million. Above that, they are free for non-commercial use and require a commercial license for anything else.\n\n## Why Multiverse Computing is betting on edge AI\n\nMultiverse Computing, based in San Sebastián, Spain, specializes in compressing AI models. Running models on the device itself, without a cloud connection, reduces latency, power use and privacy risks, which is key for home, industrial and logistics robots. If the results hold up on real robots, models like Ash could make smart robotics much cheaper for small companies.\n\n**You may also like:** [OpenAI will burn about $45 billion in 2026 as its revenue stalls near $50 billion a year](/openai-45-billion-cash-burn-2026/) · [The more a country uses artificial intelligence, the more it worries: what a new chart reveals](/artificial-intelligence-use-and-concern-by-country/) · [YouTube will stop paying AI-made music from subscription revenue](/youtube-ai-music-subscription-payouts/)",
+  "status": "published",
+  "category": "inteligencia-artificial",
+  "tags": [
+    "Multiverse Computing",
+    "Robotics",
+    "Physical AI",
+    "Hugging Face",
+    "Edge computing"
+  ],
+  "author": "lucia-ferrer",
+  "cover": {
+    "src": "covers/2026/12/multiverse-computing-ash-robot-model.jpg",
+    "alt": "Small robotic arm next to a single-board computer",
+    "caption": "",
+    "credit": "",
+    "motif": "robot"
+  },
+  "seo": {
+    "title": "Multiverse Computing launches Ash, AI for robots",
+    "description": "Multiverse Computing launches Ash, a robot model compressed by 58% that runs on Jetson and Raspberry Pi boards. The numbers, the license and the limits.",
+    "noindex": false,
+    "focusKeyword": "Multiverse Computing"
+  },
+  "sources": [
+    {
+      "name": "Hugging Face Blog",
+      "title": "Ash: a leading Physical AI model built for the edge",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a VLA model?",
+      "a": "A vision-language-action model: it interprets what the robot sees and instructions in natural language, and decides which movements to make."
+    },
+    {
+      "q": "Can Ash be used for free?",
+      "a": "Yes, for any use by organizations with annual revenue below $20 million. Above that, only for non-commercial use without a license."
+    }
+  ],
+  "infographic": {
+    "title": "Model size (millions of parameters)",
+    "unit": "million",
+    "source": "Multiverse Computing (Hugging Face)",
+    "items": [
+      {
+        "label": "Original π0.5",
+        "value": 3620
+      },
+      {
+        "label": "Ash-Droid",
+        "value": 1510
+      },
+      {
+        "label": "Ash-Libero",
+        "value": 1460
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "1537365fa124e06d"
+  ],
+  "socialText": {
+    "twitter": "Multiverse Computing unveils Ash, a robot model compressed by almost 60% that runs even on a Raspberry Pi. In its simulation tests it beats the original. #AI #robotics",
+    "instagram": "Robot AI that fits on a Raspberry Pi. Spain's Multiverse Computing compresses the π0.5 model and launches Ash: less than half the size, twice as fast and better results in simulation. #AI #robotics #MultiverseComputing #HuggingFace #edge #tech",
+    "facebook": "Multiverse Computing launches Ash, an AI model for robots that runs on modest hardware. Here are its numbers, its license and its limits.",
+    "linkedin": "With Ash, Multiverse Computing shows that compressing VLA models can cut parameters by 58% and double speed without losing performance in simulation. Key to bringing physical AI to the edge."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:58.098Z",
+  "updatedAt": "2026-12-05T11:26:19.455Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:57.915Z"
+}

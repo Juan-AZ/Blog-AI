@@ -1,6 +1,6 @@
 # GoTrends
 
-Blog de noticias en español sobre **inteligencia artificial, tecnología avanzada y coches eléctricos**. Funciona de forma autónoma: recoge noticias, redacta artículos originales con IA, genera las portadas, publica y lo comparte en redes. También tiene un panel privado para escribir y editar a mano.
+Blog de noticias **en inglés** (público internacional; desde el 6/12/2026) sobre **inteligencia artificial, tecnología avanzada y coches eléctricos**. Funciona de forma autónoma: recoge noticias, redacta artículos originales con IA, genera las portadas, publica y lo comparte en redes. También tiene un panel privado para escribir y editar a mano.
 
 - **Seguro por diseño.** La web pública es HTML estático: no hay base de datos, PHP ni servidor que atacar. El panel de administración vive aparte, en tu ordenador o detrás de un acceso protegido, y la web no depende de él.
 - **Rápido.** No usa frameworks ni JavaScript en las páginas, salvo el buscador. Las imágenes se sirven en AVIF/WebP responsive y el CSS crítico va en línea.

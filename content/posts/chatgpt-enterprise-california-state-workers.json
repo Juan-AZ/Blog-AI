@@ -1,0 +1,64 @@
+{
+  "id": "ff027910-6fbf-4428-a5c0-fe5a45060099",
+  "slug": "chatgpt-enterprise-california-state-workers",
+  "title": "OpenAI offers ChatGPT Enterprise to California public workers with no monthly fee and half-price usage",
+  "excerpt": "A statewide deal lets California agencies buy ChatGPT Enterprise with no per-user fee and a 50% discount on usage, with no minimum number of licenses.",
+  "titleAlt": "California will put ChatGPT Enterprise in public workers' hands at half price",
+  "body": "**OpenAI** has struck a deal with the **State of California** to spread the use of artificial intelligence among its public employees. Eligible state and local agencies will be able to buy **ChatGPT Enterprise with no monthly per-user fee** and a **50% discount on usage**, the company announced on its [official blog](https://openai.com/index/expanding-ai-access-california-government).\n\n## The terms of the ChatGPT Enterprise deal\n\n- **Who qualifies:** employees of California state and local agencies, from city halls and counties to state departments.\n- What it includes: ChatGPT Enterprise without the monthly per-seat fee and at half the cost for usage.\n- No minimum commitments: there is no minimum number of licenses and no required minimum spend.\n- How to buy it: agencies must request a quote from OpenAI and submit a purchase form from the state catalog. An online information session is planned for December 10.\n\nThe deal is part of OneGov 2.0, OpenAI's initiative for federal, state, local and tribal governments in the United States.\n\n## What other agencies use it for\n\nOpenAI cites two examples from other states to show the potential:\n\n- In Minnesota, government linguists cut document translation times from weeks to under 48 hours.\n- In North Carolina, the state treasurer's team used ChatGPT to identify businesses that might owe unclaimed money to residents.\n\nFelipe Millon, who leads OpenAI's work with the federal civilian government and state and local governments, argues that California's public servants should have access to more affordable advanced AI.\n\n## Why California matters\n\nCalifornia is the most populous US state, with close to 40 million people, and home to much of the tech industry, including OpenAI itself. A deal with its government is a showcase to win over other governments.\n\n## The race for the public sector\n\nThe big AI labs compete for public contracts because governments are stable customers with a huge volume of administrative work. Offering very low prices at first is a way to gain ground on rivals and make sure their tools become the standard inside government.\n\n## What other governments can take from it\n\nGovernments elsewhere are also exploring generative AI for tasks such as answering citizens' questions or managing documents. In Europe they do so under the GDPR and the AI Act, which add conditions. The California case shows the model we are likely to see: framework agreements with reduced prices and no minimum commitments to ease adoption. The key will be guaranteeing the privacy of citizens' data.\n\n**You may also like:** [OpenAI will burn about $45 billion in 2026 as its revenue stalls near $50 billion a year](/openai-45-billion-cash-burn-2026/) · [Multiverse Computing unveils Ash, a robot model that fits on a Raspberry Pi](/multiverse-computing-ash-robot-model/) · [The more a country uses artificial intelligence, the more it worries: what a new chart reveals](/artificial-intelligence-use-and-concern-by-country/)",
+  "status": "published",
+  "category": "inteligencia-artificial",
+  "tags": [
+    "OpenAI",
+    "ChatGPT",
+    "Government",
+    "California",
+    "AI in the public sector"
+  ],
+  "author": "lucia-ferrer",
+  "cover": {
+    "src": "covers/2026/12/chatgpt-enterprise-california-state-workers.jpg",
+    "alt": "Government office with employees working on laptops",
+    "caption": "",
+    "credit": "",
+    "motif": "chat"
+  },
+  "seo": {
+    "title": "ChatGPT Enterprise for California public workers",
+    "description": "OpenAI and California sign a deal to give agencies ChatGPT Enterprise with no per-user fee and 50% off usage. The terms and the bigger picture.",
+    "noindex": false,
+    "focusKeyword": "ChatGPT Enterprise"
+  },
+  "sources": [
+    {
+      "name": "OpenAI News",
+      "title": "Expanding AI access for California’s public servants",
+      "url": "https://openai.com/index/expanding-ai-access-california-government"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is OpenAI offering California agencies?",
+      "a": "ChatGPT Enterprise with no monthly per-user fee and a 50% discount on usage, with no minimum number of licenses or minimum spend."
+    },
+    {
+      "q": "What is OneGov 2.0?",
+      "a": "It is OpenAI's initiative to bring its tools to federal, state, local and tribal governments in the United States."
+    }
+  ],
+  "infographic": null,
+  "origin": "auto",
+  "sourceItemIds": [
+    "1d84e94e14eb4929"
+  ],
+  "socialText": {
+    "twitter": "OpenAI offers ChatGPT Enterprise to California agencies with no per-user fee and 50% off usage. No minimum licenses. #OpenAI #ChatGPT",
+    "instagram": "California public workers will be able to use ChatGPT Enterprise with no monthly fee and half-price usage thanks to a statewide deal with OpenAI. In Minnesota, documents are already translated in under 48 hours. #OpenAI #ChatGPT #AI #government #California #tech",
+    "facebook": "OpenAI and California sign a deal to bring ChatGPT Enterprise to state and local agencies at a reduced price. Here are the terms and what it could mean.",
+    "linkedin": "OpenAI's deal with California (no per-user fee, 50% off usage and no minimums) illustrates AI labs' strategy of becoming the standard in the public sector."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:23.841Z",
+  "updatedAt": "2026-12-05T11:26:19.459Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:23.636Z"
+}

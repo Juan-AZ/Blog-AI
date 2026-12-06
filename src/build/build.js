@@ -24,6 +24,7 @@ import { buildRss, buildSitemaps, buildNewsSitemap, buildRobots, buildCsp, build
 import { analyticsSettings, readReport } from '../analytics/state.js';
 import { readJournal } from '../lib/journal.js';
 import { adsSettings, adsTxt, applyAdsBlocks, adsenseReadiness } from '../lib/monetization.js';
+import { t, routes, categoryPath, categorySlug, tagPath, authorPath, searchPath, pagePath as rolePath, intlLocale, langOf } from '../lib/i18n.js';
 
 const log = createLogger('build');
 const ASSETS_DIR = path.join(PATHS.root, 'src', 'build', 'assets');
@@ -176,7 +177,7 @@ async function buildBrandAssets(site, dist) {
     name: site.name,
     short_name: site.name.slice(0, 12),
     description: site.description,
-    lang: site.language || 'es',
+    lang: langOf(site),
     start_url: `${BASE_PATH}/`,
     display: 'standalone',
     background_color: '#f1f8f4',
@@ -187,6 +188,44 @@ async function buildBrandAssets(site, dist) {
     ],
   };
   await writeFileAtomic(path.join(dist, 'site.webmanifest'), JSON.stringify(manifest));
+}
+
+/**
+ * Redirecciones de URL antiguas (config/redirects.json: { "/ruta-vieja/": "/ruta-nueva/" }).
+ * GitHub Pages no admite redirecciones del servidor: se escribe en cada ruta vieja una página mínima
+ * con canonical a la nueva, noindex y meta refresh inmediato (Google la trata como redirección).
+ * Nunca pisa una página real ni redirige a una ruta que no exista.
+ * @returns {Promise<number>} redirecciones escritas
+ */
+export async function writeRedirects(dist, site, posts = []) {
+  let map = {};
+  try {
+    map = JSON.parse(await fs.readFile(path.join(PATHS.root, 'config', 'redirects.json'), 'utf8'));
+  } catch (err) {
+    if (err.code !== 'ENOENT') log.warn(`config/redirects.json ilegible: ${err.message}`);
+    return 0;
+  }
+  const live = new Set(posts.map((p) => `/${p.slug}/`));
+  let count = 0;
+  for (const [from, to] of Object.entries(map || {})) {
+    try {
+      if (from.startsWith('_') || typeof to !== 'string') continue;
+      if (!/^\/[a-z0-9/-]*\/$/.test(from) || !/^\/[a-z0-9/-]*\/?$/.test(to) || from === to) {
+        log.warn(`Redirección ignorada (ruta no válida): ${from} → ${to}`);
+        continue;
+      }
+      if (live.has(from)) continue;
+      const target = safeJoin(dist, from.replace(/^\/+|\/+$/g, ''), 'index.html');
+      if (await fileExists(target)) continue;
+      const dest = SEO.absoluteUrl(site, to);
+      const page = `<!doctype html>\n<html lang="${langOf(site)}"><head><meta charset="utf-8"><title>${site.name}</title><link rel="canonical" href="${dest}"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=${dest}"></head><body><p><a href="${dest}">${dest}</a></p></body></html>\n`;
+      await writeFileAtomic(target, page);
+      count += 1;
+    } catch (err) {
+      log.warn(`No se pudo escribir la redirección ${from}: ${err.message}`);
+    }
+  }
+  return count;
 }
 
 function paginate(items, perPage) {
@@ -340,7 +379,7 @@ export async function build(options = {}) {
 
     let infographic = null;
     if (post.infographic) {
-      const svg = renderInfographicSvg(post.infographic, site.categories[post.category]?.color, post.category, site.name);
+      const svg = renderInfographicSvg(post.infographic, site.categories[post.category]?.color, post.category, site.name, langOf(site));
       const file = `${post.slug}-${shortHash(svg, 8)}.svg`;
       await writeFileAtomic(path.join(infographicDir, file), svg);
       const dims = /viewBox="0 0 (\d+) (\d+)"/.exec(svg);
@@ -353,8 +392,8 @@ export async function build(options = {}) {
     const jsonLd = SEO.graph(
       SEO.newsArticleLd(site, post, { url, images, wordCount: stats.words }),
       SEO.breadcrumbLd(site, [
-        { name: 'Portada', url: '/' },
-        { name: cat?.name || post.category, url: `/categoria/${post.category}/` },
+        { name: t(site, 'home'), url: '/' },
+        { name: cat?.name || post.category, url: categoryPath(site, post.category) },
         { name: post.title, url: `/${post.slug}/` },
       ]),
       SEO.faqLd(post.faq),
@@ -392,7 +431,7 @@ export async function build(options = {}) {
       c: cat?.name || '',
       k: post.tags,
       p: post.publishedAt,
-      f: new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: site.timezone }).format(new Date(post.publishedAt)),
+      f: new Intl.DateTimeFormat(intlLocale(site), { dateStyle: 'medium', timeZone: site.timezone }).format(new Date(post.publishedAt)),
     });
   }
 
@@ -408,11 +447,11 @@ export async function build(options = {}) {
       p,
       T.layout(ctx, {
         path: p,
-        title: n === 1 ? site.name : `${site.name} · Página ${n}`,
+        title: n === 1 ? site.name : `${site.name} · ${t(site, 'pageN', { n })}`,
         description: site.description,
         prev,
         next,
-        jsonLd: n === 1 ? SEO.graph(SEO.websiteLd(site), SEO.organizationLd(site)) : SEO.graph(SEO.collectionLd(site, { url: SEO.absoluteUrl(site, p), name: `${site.name} · Página ${n}`, description: site.description })),
+        jsonLd: n === 1 ? SEO.graph(SEO.websiteLd(site), SEO.organizationLd(site)) : SEO.graph(SEO.collectionLd(site, { url: SEO.absoluteUrl(site, p), name: `${site.name} · ${t(site, 'pageN', { n })}`, description: site.description })),
         body: String(T.homeBody(ctx, homePages[i], { page: n, prev, next })),
       }),
     );
@@ -421,29 +460,29 @@ export async function build(options = {}) {
   // 4) Archivos: categorías, etiquetas y autores.
   const archives = [
     ...Object.entries(site.categories).map(([slug, c]) => ({
-      base: `/categoria/${slug}/`,
+      base: categoryPath(site, slug),
       title: c.name,
       description: c.description || '',
       posts: posts.filter((p) => p.category === slug),
-      crumbs: [{ name: 'Portada', url: '/' }, { name: c.name, url: `/categoria/${slug}/` }],
-      feed: { slug },
+      crumbs: [{ name: t(site, 'home'), url: '/' }, { name: c.name, url: categoryPath(site, slug) }],
+      feed: { slug: categorySlug(site, slug) },
       section: slug,
     })),
-    ...[...tagMap.entries()].map(([slug, t]) => ({
-      base: `/etiqueta/${slug}/`,
-      title: `Noticias sobre ${t.name}`,
-      description: `Todas las noticias y análisis de ${site.name} sobre ${t.name}.`,
-      posts: t.posts,
-      crumbs: [{ name: 'Portada', url: '/' }, { name: `#${t.name}`, url: `/etiqueta/${slug}/` }],
+    ...[...tagMap.entries()].map(([slug, tg]) => ({
+      base: tagPath(site, slug),
+      title: t(site, 'tagTitle', { tag: tg.name }),
+      description: t(site, 'tagDescription', { site: site.name, tag: tg.name }),
+      posts: tg.posts,
+      crumbs: [{ name: t(site, 'home'), url: '/' }, { name: `#${tg.name}`, url: tagPath(site, slug) }],
       // Las etiquetas con un solo artículo se marcan noindex para evitar contenido escaso.
-      noindex: t.posts.length < 2,
+      noindex: tg.posts.length < 2,
     })),
     ...Object.entries(site.authors).map(([slug, a]) => ({
-      base: `/autor/${slug}/`,
+      base: authorPath(site, slug),
       title: a.name,
       description: a.bio || '',
       posts: posts.filter((p) => p.author === slug),
-      crumbs: [{ name: 'Portada', url: '/' }, { name: a.name, url: `/autor/${slug}/` }],
+      crumbs: [{ name: t(site, 'home'), url: '/' }, { name: a.name, url: authorPath(site, slug) }],
       author: { slug, ...a },
     })),
   ];
@@ -454,7 +493,7 @@ export async function build(options = {}) {
       const p = pagePath(arch.base, n);
       const prev = n > 1 ? pagePath(arch.base, n - 1) : null;
       const next = n < chunks.length ? pagePath(arch.base, n + 1) : null;
-      const title = n === 1 ? arch.title : `${arch.title} · Página ${n}`;
+      const title = n === 1 ? arch.title : `${arch.title} · ${t(site, 'pageN', { n })}`;
       await writePage(
         dist,
         p,
@@ -473,7 +512,7 @@ export async function build(options = {}) {
     }
     if (arch.feed) {
       await writeFileAtomic(
-        safeJoin(dist, 'categoria', arch.feed.slug, 'feed.xml'),
+        safeJoin(dist, routes(site).category, arch.feed.slug, 'feed.xml'),
         buildRss(site, arch.posts, { title: `${arch.title} · ${site.name}`, description: arch.description, selfPath: `${arch.base}feed.xml`, linkPath: arch.base }, contentById, coverUrl),
       );
     }
@@ -491,8 +530,8 @@ export async function build(options = {}) {
         description: page.description || truncate(contentHtml.replace(/<[^>]+>/g, ' '), 160),
         noindex: Boolean(page.noindex),
         jsonLd: SEO.graph(
-          SEO.breadcrumbLd(site, [{ name: 'Portada', url: '/' }, { name: page.title, url: `/${page.slug}/` }]),
-          ['sobre-nosotros', 'politica-editorial', 'contacto'].includes(page.slug) ? SEO.organizationLd(site) : null,
+          SEO.breadcrumbLd(site, [{ name: t(site, 'home'), url: '/' }, { name: page.title, url: `/${page.slug}/` }]),
+          ['about', 'editorial', 'contact'].map((r) => rolePath(site, r)).includes(`/${page.slug}/`) ? SEO.organizationLd(site) : null,
         ),
         body: String(T.staticPageBody(ctx, page, contentHtml)),
       }),
@@ -500,9 +539,9 @@ export async function build(options = {}) {
   }
 
   // 6) Buscador, 404, feeds, sitemaps, robots, cabeceras, IndexNow.
-  await writePage(dist, '/buscar/', T.layout(ctx, { path: '/buscar/', title: 'Buscar', description: `Busca en todas las noticias de ${site.name}.`, noindex: true, body: String(T.searchBody()), scripts: ['/assets/search.js'] }));
+  await writePage(dist, searchPath(site), T.layout(ctx, { path: searchPath(site), title: t(site, 'search'), description: t(site, 'searchDescription', { site: site.name }), noindex: true, body: String(T.searchBody(site)), scripts: ['/assets/search.js'] }));
   await writeControlPanel(dist, ctx, site, allPosts, now, allPages);
-  await writeFileAtomic(path.join(dist, '404.html'), applyBasePath(T.layout(ctx, { path: '/404.html', title: 'Página no encontrada', description: '', noindex: true, body: String(T.notFoundBody(ctx, posts.slice(0, 5))) })));
+  await writeFileAtomic(path.join(dist, '404.html'), applyBasePath(T.layout(ctx, { path: '/404.html', title: t(site, 'notFound'), description: '', noindex: true, body: String(T.notFoundBody(ctx, posts.slice(0, 5))) })));
   await ensureDir(path.join(dist, 'assets'));
   await fs.copyFile(path.join(ASSETS_DIR, 'search.js'), path.join(dist, 'assets', 'search.js'));
   await fs.copyFile(path.join(ASSETS_DIR, 'theme.js'), path.join(dist, 'assets', 'theme.js'));
@@ -529,6 +568,8 @@ export async function build(options = {}) {
     await writeFileAtomic(path.join(dist, `${indexNowKey}.txt`), indexNowKey);
   }
   await buildBrandAssets(site, dist);
+  const redirectCount = await writeRedirects(dist, site, posts);
+  if (redirectCount) log.info(`Redirecciones de URL antiguas: ${redirectCount}`);
 
   const ms = Date.now() - started;
   log.info(`Sitio generado en ${path.relative(PATHS.root, dist) || dist} (${posts.length} artículos) en ${ms} ms`);

@@ -1,0 +1,68 @@
+{
+  "id": "4350a202-1e3f-46a1-9b4e-8a4d1e981d0a",
+  "slug": "whatsapp-username-key-six-characters",
+  "title": "WhatsApp will strengthen its username key with six letters and numbers",
+  "excerpt": "WhatsApp is testing a six-character alphanumeric username key in its iPhone beta, far harder to guess than today's four-digit code.",
+  "titleAlt": "Goodbye to four digits: how WhatsApp will shield your username from strangers",
+  "body": "WhatsApp is preparing a change to the **username key**, the code that stops a stranger from messaging you just because they know your username. Today it is a four-digit number. The new version will have **six characters mixing letters and numbers**, according to WABetaInfo, which spotted it in the iPhone beta of the app, as reported by [Hipertextual](https://hipertextual.com/mobile/cambio-claves-nombres-de-usuario-whatsapp/).\n\nIt looks like a small tweak. But it touches one of the most sensitive features WhatsApp has launched this year.\n\n## How usernames work on WhatsApp\n\nFor years, you needed someone's phone number to message them on WhatsApp. Usernames changed that in 2026: knowing a person's username is enough to start a chat, and neither side sees the other's number.\n\nThe privacy upside is obvious. So is the downside: if your username circulates on social media or sits on a public profile, anyone can write to you. That is what the key is for, and it is optional. If you turn it on, a stranger has to enter it before they can send you a message. People who have your phone number can still reach you as usual.\n\n## Why four digits fell short\n\nA four-digit code allows only 10,000 combinations. Trying them all is not impossible, and according to Hipertextual these keys were not very hard to guess. The outlet also points to a new scam pattern tied to usernames, although it does not explain how it works.\n\nWith six characters combining letters and digits, the jump is huge. Even if WhatsApp leaves out some letters to avoid confusion, such as those that look like numbers, the number of possible combinations goes from thousands to hundreds of millions by our own count. Blind guessing stops being a realistic option.\n\n## What changes and what stays the same\n\nThese are the points confirmed so far:\n\n- The key will remain optional.\n- The new format will be six alphanumeric characters.\n- Anyone who prefers the four-digit numeric key will be able to go back to it.\n- The feature is being tested only with some users of the iOS beta.\n\nThere is no date for a wider rollout. WhatsApp usually spreads features like this over several weeks and brings them to Android later, but the company has not confirmed it.\n\n## What you should do now\n\nIf you use a WhatsApp username and have not turned on the key, it is worth doing so even while it is still four digits. It is the simplest way to make sure only the people you choose can message you. And when the new format arrives, a mix of letters and numbers unrelated to your birthday or your username will be much harder to guess.\n\nThe move fits the pressure Meta, WhatsApp's owner, is under to curb fraud on its platforms. This same week, [the EU accused the company of failing to protect Facebook and Instagram users from scam ads](/eu-accuses-meta-scam-ads-dsa/). In messaging, a stronger key is a cheap barrier that does not force anyone to give up the convenience of usernames.\n\nIf you are curious about how technology is changing everyday life beyond the phone, we also covered [the first crewed flight of COMAC's electric passenger plane](/comac-electric-plane-first-crewed-flight/).\n\n**You may also like:** [EU accuses Meta of failing to protect Facebook and Instagram users from scam ads](/eu-accuses-meta-scam-ads-dsa/) · [COMAC's electric passenger plane completes its first crewed flight](/comac-electric-plane-first-crewed-flight/) · [TSMC adds $100 billion to its Arizona complex, lifting its investment to $265 billion](/tsmc-arizona-investment-265-billion/)",
+  "status": "published",
+  "category": "tecnologia",
+  "tags": [
+    "WhatsApp",
+    "Meta",
+    "Privacy",
+    "iOS",
+    "Security"
+  ],
+  "author": "pablo-ibarra",
+  "cover": {
+    "src": "covers/2026/12/whatsapp-username-key-six-characters.jpg",
+    "alt": "Security shield symbolizing the protection of the WhatsApp username key",
+    "caption": "",
+    "credit": "",
+    "motif": "shield"
+  },
+  "seo": {
+    "title": "WhatsApp changes its username key",
+    "description": "WhatsApp is testing on iOS a six-character username key with letters and numbers to stop messages from strangers. What changes and when it arrives.",
+    "noindex": false,
+    "focusKeyword": "WhatsApp"
+  },
+  "sources": [
+    {
+      "name": "Hipertextual",
+      "title": "Lo próximo de WhatsApp hará más difícil que extraños te contacten sin tu permiso",
+      "url": "https://hipertextual.com/mobile/cambio-claves-nombres-de-usuario-whatsapp/"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the WhatsApp username key?",
+      "a": "It is an optional code that anyone who wants to message you using only your username must enter. It stops a stranger from contacting you without your permission."
+    },
+    {
+      "q": "When will the new key reach all users?",
+      "a": "There is no date. For now only some users of the WhatsApp beta for iOS have it, according to WABetaInfo."
+    },
+    {
+      "q": "Can I keep using a four-digit key?",
+      "a": "Yes. Based on the information available, anyone who prefers it will be able to switch back to the four-digit numeric format."
+    }
+  ],
+  "infographic": null,
+  "origin": "auto",
+  "sourceItemIds": [
+    "d8f4a5198a764435"
+  ],
+  "socialText": {
+    "twitter": "WhatsApp is testing a 6-character username key with letters and numbers. Goodbye to easy-to-guess 4-digit codes. #WhatsApp #Privacy",
+    "instagram": "WhatsApp wants to make it harder for strangers to message you. The username key is moving from four digits to six characters with letters and numbers. It is already in testing in the iPhone beta. If you use a username, turn it on. #whatsapp #privacy #security #tech #mobile #gotrends",
+    "facebook": "WhatsApp is testing a safer username key with six letters and numbers. Here is what changes and why it is worth turning on.",
+    "linkedin": "WhatsApp is testing on iOS a six-character alphanumeric username key, replacing today's four-digit code. The change multiplies the possible combinations and makes unwanted contact harder. A good example of security by default without giving up convenience."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T15:51:47.343Z",
+  "updatedAt": "2026-12-05T15:51:47.343Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T15:51:47.105Z"
+}

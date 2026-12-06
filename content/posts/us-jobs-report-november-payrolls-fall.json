@@ -1,0 +1,91 @@
+{
+  "id": "acc6ca89-54b3-4f04-b772-42d05dac67ab",
+  "slug": "us-jobs-report-november-payrolls-fall",
+  "title": "US jobs fall in November, complicating the Fed's rate hike plans",
+  "excerpt": "The United States lost 6,000 jobs in November against the 90,000 gain expected, and revisions to September and October make the picture worse.",
+  "titleAlt": "The US lost 6,000 jobs in November when economists expected 90,000 new ones",
+  "body": "The US economy lost **6,000 net jobs** in November. Analysts expected about 90,000 to be added, so the figure released by the Department of Labor on Friday, December 4, surprised almost the whole market on the downside. [CoinDesk](https://www.coindesk.com/tech/2026/12/04/live-news-bitcoin-tests-usd50-000-as-openai-revenue-report-sparks-global-tech-selloff) covered the US jobs numbers live.\n\nThe month itself was not the worst part. Revisions to earlier months paint a labor market quite a bit weaker than thought.\n\n## Revisions make the US jobs picture worse\n\nThe report revised the two previous months down:\n\n- **October**: from 165,000 to 144,000 new jobs.\n- **September**: from 60,000 to just 3,000.\n\n[[infografia]]\n\nWith these figures, the three-month average is about 47,000 jobs a month, and almost all of it comes from October.\n\n## Unemployment falls for the wrong reasons\n\nAt first glance there is good news: the unemployment rate fell from 4.1% to 4.0%, when it was expected to hold. But there is a catch. The labor force participation rate, which measures the share of the working-age population that has a job or is looking for one, fell from 61.9% to 61.8%.\n\nWhen fewer people are looking for work, unemployment can fall even if no jobs are created. That seems to be what happened in November.\n\nWages were no comfort either. Average hourly earnings rose 0.2%, a tenth less than expected. For inflation that is a reassuring sign, because it lowers the risk of pay feeding new price rises.\n\n## How markets reacted\n\nThe yield on the 10-year US Treasury fell 3.5 basis points to 5.04%. When the economy shows signs of slowing, investors buy government bonds and their yields fall.\n\nNasdaq 100 futures stayed in the red after the release, although the day's big stock market hit came from elsewhere: [Nvidia's delayed quarterly report](/nvidia-delays-quarterly-sec-filing/). Even bitcoin, which would plunge hours later [on quantum computing fears](/bitcoin-low-quantum-computing-fears/), rose about $500 in the minutes after the release.\n\n## The Federal Reserve faces a dilemma\n\nThe data comes at a delicate moment for the Federal Reserve. At the end of November, according to [International Business Times](https://www.ibtimes.com/us-stocks-ai-selloff-nasdaq-market-decline-3810038), markets priced a more than 95% chance of a rate hike at the December meeting, and Governor Lisa Cook had suggested monetary policy was not restrictive enough for current inflation.\n\nA labor market that is losing jobs complicates that plan. Raising rates while the economy cools increases the risk of recession. Not raising them leaves the Fed more exposed if inflation does not ease. The December meeting has become the most uncertain event of the year for markets.\n\n## Why it matters beyond the US\n\nWhat happens to US jobs and rates spreads around the world. A slowdown in the world's largest economy weighs on exports from Europe and Asia and on companies with big US businesses. And the Fed's decision drives the dollar, and with it the value of global funds that invest in US stocks.\n\nFor anyone with savings in global index funds, where US stocks carry a lot of weight, the next clues will be the inflation data and the tone of Fed officials before their meeting.\n\n**You may also like:** [TSMC adds $100 billion to its Arizona complex, lifting its investment to $265 billion](/tsmc-arizona-investment-265-billion/) · [Nvidia delays its quarterly SEC filing and admits control failures at the top](/nvidia-delays-quarterly-sec-filing/) · [Bitcoin sinks to its lowest level since 2024 on quantum computing fears](/bitcoin-low-quantum-computing-fears/)",
+  "status": "published",
+  "category": "finanzas",
+  "tags": [
+    "United States",
+    "Jobs",
+    "Federal Reserve",
+    "Bonds",
+    "Markets"
+  ],
+  "author": "alvaro-serrano",
+  "cover": {
+    "src": "covers/2026/12/us-jobs-report-november-payrolls-fall.jpg",
+    "alt": "Falling bar chart representing the drop in US employment",
+    "caption": "",
+    "credit": "",
+    "motif": "chart"
+  },
+  "seo": {
+    "title": "US jobs report: 6,000 jobs lost in November",
+    "description": "The US jobs report showed 6,000 jobs lost in November versus 90,000 expected. Unemployment fell to 4% on lower participation and the Fed faces a dilemma.",
+    "noindex": false,
+    "focusKeyword": "US jobs"
+  },
+  "sources": [
+    {
+      "name": "CoinDesk",
+      "title": "Live updates: No bottom in sight as bitcoin falls below $50,000, then $49,000",
+      "url": "https://www.coindesk.com/tech/2026/12/04/live-news-bitcoin-tests-usd50-000-as-openai-revenue-report-sparks-global-tech-selloff"
+    },
+    {
+      "name": "ibtimes.com",
+      "title": "",
+      "url": "https://www.ibtimes.com/us-stocks-ai-selloff-nasdaq-market-decline-3810038"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many jobs did the United States lose in November?",
+      "a": "According to the report released on December 4, the US economy lost 6,000 net jobs, against the 90,000 new jobs analysts expected."
+    },
+    {
+      "q": "Why did unemployment fall if jobs were lost?",
+      "a": "Because the labor force participation rate fell from 61.9% to 61.8%. If fewer people look for work, the unemployment rate can fall even without new jobs."
+    },
+    {
+      "q": "How does it affect the Federal Reserve?",
+      "a": "Markets expected a rate hike in December. A weakening labor market makes that decision riskier, because it could slow the economy further."
+    }
+  ],
+  "infographic": {
+    "title": "Jobs added or lost per month (revised figures)",
+    "unit": "thousands",
+    "source": "US Department of Labor, via CoinDesk",
+    "items": [
+      {
+        "label": "September",
+        "value": 3
+      },
+      {
+        "label": "October",
+        "value": 144
+      },
+      {
+        "label": "November",
+        "value": -6
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "cd9e64b614ed771d"
+  ],
+  "socialText": {
+    "twitter": "The US lost 6,000 jobs in November when 90,000 new ones were expected. Unemployment fell to 4%, but on lower participation. The Fed faces a dilemma. #Jobs #Fed",
+    "instagram": "A bad US jobs report. November saw 6,000 jobs lost against 90,000 expected. September and October were revised down. Unemployment fell to 4%, but because fewer people are looking for work. #jobs #usa #fed #economy #finance #gotrends",
+    "facebook": "The US unexpectedly lost jobs in November. We explain why unemployment still fell and what it means for interest rates.",
+    "linkedin": "The November US jobs report showed a loss of 6,000 jobs against 90,000 expected, with downward revisions to September and October. A drop in participation explains why unemployment fell to 4%. The Federal Reserve heads into December with a dilemma between inflation and growth."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T15:51:46.898Z",
+  "updatedAt": "2026-12-05T15:51:46.898Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T15:51:46.580Z"
+}

@@ -3,6 +3,7 @@
 
 import { toIsoWithOffset } from '../lib/time.js';
 import { truncate } from '../lib/html.js';
+import { t, langOf, authorPath, searchPath, pagePath } from '../lib/i18n.js';
 
 export function absoluteUrl(site, pathname) {
   if (/^https?:\/\//i.test(pathname)) return pathname;
@@ -23,12 +24,12 @@ export function organizationLd(site) {
       height: site.publisher?.logoHeight || 512,
     },
     ...(sameAs.length ? { sameAs } : {}),
-    ...(site.contactEmail ? { email: site.contactEmail, contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', email: site.contactEmail, availableLanguage: ['es'] } } : {}),
+    ...(site.contactEmail ? { email: site.contactEmail, contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', email: site.contactEmail, availableLanguage: [langOf(site)] } } : {}),
     // Principios editoriales (E-E-A-T): Google y los lectores pueden ver cómo trabajamos y cómo corregimos.
-    publishingPrinciples: absoluteUrl(site, '/politica-editorial/'),
-    correctionsPolicy: absoluteUrl(site, '/politica-editorial/#correcciones'),
-    ethicsPolicy: absoluteUrl(site, '/politica-editorial/'),
-    actionableFeedbackPolicy: absoluteUrl(site, '/contacto/'),
+    publishingPrinciples: absoluteUrl(site, pagePath(site, 'editorial')),
+    correctionsPolicy: absoluteUrl(site, `${pagePath(site, 'editorial')}#${langOf(site) === 'en' ? 'corrections' : 'correcciones'}`),
+    ethicsPolicy: absoluteUrl(site, pagePath(site, 'editorial')),
+    actionableFeedbackPolicy: absoluteUrl(site, pagePath(site, 'contact')),
   };
 }
 
@@ -47,7 +48,7 @@ export function authorRef(site, slug) {
   return {
     '@type': isPersonAuthor(a) ? 'Person' : 'Organization',
     name: a?.name || site.name,
-    url: absoluteUrl(site, `/autor/${realSlug}/`),
+    url: absoluteUrl(site, authorPath(site, realSlug)),
   };
 }
 
@@ -58,8 +59,8 @@ export function authorLd(site, slug) {
   const sameAs = (a.sameAs || []).filter((v) => typeof v === 'string' && /^https:\/\//.test(v));
   return {
     ...authorRef(site, slug),
-    '@id': `${absoluteUrl(site, `/autor/${slug}/`)}#author`,
-    description: a.type === 'pen-name' ? [a.bio, `Seudónimo editorial de la redacción de ${site.name}.`].filter(Boolean).join(' ') : a.bio || '',
+    '@id': `${absoluteUrl(site, authorPath(site, slug))}#author`,
+    description: a.type === 'pen-name' ? [a.bio, t(site, 'penNameLd', { site: site.name })].filter(Boolean).join(' ') : a.bio || '',
     ...(isPersonAuthor(a) ? { worksFor: { '@id': `${site.url}/#organization` } } : { parentOrganization: { '@id': `${site.url}/#organization` } }),
     ...(isPersonAuthor(a) && a.categories?.length ? { knowsAbout: a.categories.map((c) => site.categories?.[c]?.name).filter(Boolean) } : {}),
     ...(sameAs.length ? { sameAs } : {}),
@@ -73,11 +74,11 @@ export function websiteLd(site) {
     url: `${site.url}/`,
     name: site.name,
     description: site.description,
-    inLanguage: site.language || 'es',
+    inLanguage: langOf(site),
     publisher: { '@id': `${site.url}/#organization` },
     potentialAction: {
       '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/buscar/?q={search_term_string}` },
+      target: { '@type': 'EntryPoint', urlTemplate: `${site.url}${searchPath(site)}?q={search_term_string}` },
       'query-input': 'required name=search_term_string',
     },
   };
@@ -113,7 +114,7 @@ export function newsArticleLd(site, post, { url, images, wordCount }) {
     publisher: { '@id': `${site.url}/#organization` },
     articleSection: category?.name,
     keywords: post.tags.join(', '),
-    inLanguage: site.language || 'es',
+    inLanguage: langOf(site),
     isAccessibleForFree: true,
     ...(wordCount ? { wordCount } : {}),
     ...(post.sources?.length ? { citation: post.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title || s.name, url: s.url })) } : {}),
@@ -129,7 +130,7 @@ export function faqLd(faq) {
 }
 
 export function collectionLd(site, { url, name, description }) {
-  return { '@type': 'CollectionPage', '@id': url, url, name, description, inLanguage: site.language || 'es', isPartOf: { '@id': `${site.url}/#website` } };
+  return { '@type': 'CollectionPage', '@id': url, url, name, description, inLanguage: langOf(site), isPartOf: { '@id': `${site.url}/#website` } };
 }
 
 /** Envuelve varios nodos en un único @graph. */

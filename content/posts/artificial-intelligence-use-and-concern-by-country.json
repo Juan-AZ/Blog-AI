@@ -1,0 +1,78 @@
+{
+  "id": "43254c5c-4609-493a-b7d1-3477ddf8b751",
+  "slug": "artificial-intelligence-use-and-concern-by-country",
+  "title": "The more a country uses artificial intelligence, the more it worries: what a new chart reveals",
+  "excerpt": "A chart combining Microsoft and Pew Research data shows that Europe and the United States use AI heavily and also fear it. Israel, South Korea and Singapore are the exception.",
+  "titleAlt": "The countries that use artificial intelligence most are also the ones that fear it most",
+  "body": "Artificial intelligence is everywhere, but not every country uses it in the same way or sees it through the same eyes. A chart shared by tech commentator Ananth7e and analyzed by Spanish tech site [Xataka](https://www.xataka.com/robotica-e-ia/grafico-miedo-a-ia-cuanto-inteligencia-artificial-usa-pais-le-teme) crosses two variables: **how much AI is used** in each country and **how much it worries people**. The conclusion is striking: using it more does not mean fearing it less.\n\n## Where the data comes from\n\nThe chart combines two sources:\n\n- **Use:** Microsoft's *AI Diffusion Report* for the second quarter of 2026, which estimates the share of people aged 15 to 64 who use AI from anonymized data from its products, adjusted for population, internet access and device type.\n- **Concern:** the spring 2026 *Global Attitudes* survey by the **Pew Research Center**, with 42,151 interviews in more than thirty countries.\n\n## The four groups of countries\n\nThe comparison draws four profiles:\n\n1. High use and low concern: Israel, South Korea and Singapore. Israel is the only country surveyed where enthusiasts outnumber the worried.\n2. High use and high concern: Europe, the United States and Canada. Italy, the United Kingdom, Poland, Australia, Canada and the United States are the most uneasy. Spain, Germany and Sweden sit slightly below the average line of concern within this group.\n3. Low use and low concern: Japan, India, Pakistan, Bangladesh, Sri Lanka, Thailand and Turkey.\n4. Low use and high concern: much of Latin America, Indonesia, Kenya and Greece.\n\n## The numbers behind it\n\nAccording to the data, 40% of people in advanced economies are more concerned than excited about AI, compared with 31% in middle-income countries.\n\n[[infografia]]\n\nA study by the University of Melbourne and KPMG adds another clue: in emerging economies 57% trust AI, against 39% elsewhere. One possible explanation is that AI brings a bigger relative benefit there. And low use in some countries may reflect a lack of access more than a lack of interest.\n\n## Why fear of artificial intelligence does not fall with use\n\nPeople who use AI every day know its abilities better, and its risks too: from job losses to disinformation and cyberattacks. In Europe, the public and regulatory debate is also intense. Singapore offers a counterexample: its government answers job fears with adult training and reskilling.\n\n## What governments should learn\n\nThe lesson of the chart is that trust in AI is not won with investment and adoption alone. Clear regulation and training are needed so people know how to make the most of it and understand its limits. For the United States and the UK, among the most worried heavy users, the challenge is to build that trust as AI reaches more jobs and public services.\n\n**You may also like:** [OpenAI will burn about $45 billion in 2026 as its revenue stalls near $50 billion a year](/openai-45-billion-cash-burn-2026/) · [Welcome to GoTrends: how we will cover AI, tech and electric cars](/welcome-to-gotrends/) · [Multiverse Computing unveils Ash, a robot model that fits on a Raspberry Pi](/multiverse-computing-ash-robot-model/)",
+  "status": "published",
+  "category": "inteligencia-artificial",
+  "tags": [
+    "Artificial intelligence",
+    "Surveys",
+    "Pew Research",
+    "Microsoft",
+    "Society"
+  ],
+  "author": "pablo-ibarra",
+  "cover": {
+    "src": "covers/2026/12/artificial-intelligence-use-and-concern-by-country.jpg",
+    "alt": "World map made of glowing data points",
+    "caption": "",
+    "credit": "",
+    "motif": "chart"
+  },
+  "seo": {
+    "title": "Artificial intelligence: use and fear by country",
+    "description": "A chart using Microsoft and Pew Research data compares AI use and concern in each country. Europe and the US use it and fear it. The key findings.",
+    "noindex": false,
+    "focusKeyword": "artificial intelligence"
+  },
+  "sources": [
+    {
+      "name": "Xataka",
+      "title": "El gráfico del miedo a la IA: cuanto más inteligencia artificial usa un país, más le teme",
+      "url": "https://www.xataka.com/robotica-e-ia/grafico-miedo-a-ia-cuanto-inteligencia-artificial-usa-pais-le-teme"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which countries use AI a lot and fear it little?",
+      "a": "Israel, South Korea and Singapore, according to the combined Microsoft and Pew Research data."
+    },
+    {
+      "q": "Where are the United States and the UK on the chart?",
+      "a": "In the high-use, high-concern group, among the most worried countries along with Italy, Poland, Australia and Canada."
+    }
+  ],
+  "infographic": {
+    "title": "People more concerned than excited about AI",
+    "unit": "%",
+    "source": "Pew Research Center, via Xataka",
+    "items": [
+      {
+        "label": "Advanced economies",
+        "value": 40
+      },
+      {
+        "label": "Middle-income countries",
+        "value": 31
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "bc278deadab15c00"
+  ],
+  "socialText": {
+    "twitter": "More AI use does not mean less fear: Europe and the US use it a lot and fear it too. Israel, South Korea and Singapore are the exception. #AI #ArtificialIntelligence",
+    "instagram": "Which countries use AI most and which fear it most? A chart with Microsoft and Pew Research data shows that in Europe and the US, use and concern go hand in hand. #AI #artificialintelligence #society #data #tech #surveys",
+    "facebook": "The more a country uses AI, the more it worries. We explain the chart that combines Microsoft and Pew Research data and where each region stands.",
+    "linkedin": "Combining usage data (Microsoft) with perception data (Pew Research) shows that AI adoption does not reduce public concern. Training and clear regulation seem as necessary as investment to build trust."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:36.290Z",
+  "updatedAt": "2026-12-05T11:26:19.441Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:36.081Z"
+}

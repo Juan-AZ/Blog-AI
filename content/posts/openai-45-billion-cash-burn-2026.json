@@ -1,0 +1,84 @@
+{
+  "id": "92249896-f37d-403e-adf8-0c6db18cccb1",
+  "slug": "openai-45-billion-cash-burn-2026",
+  "title": "OpenAI will burn about $45 billion in 2026 as its revenue stalls near $50 billion a year",
+  "excerpt": "OpenAI's spending is running 80% above plan and its annualized revenue barely grew last quarter. Its new funding round is moving more slowly than expected.",
+  "titleAlt": "$45 billion in losses: OpenAI's numbers for 2026 don't add up",
+  "body": "**OpenAI**'s finances are in the spotlight again. According to The Information, cited by Spanish tech site [Xataka](https://www.xataka.com/empresas-y-economia/openai-va-camino-gastar-45-000-millones-dolares-este-ano-80-previsto), the company is on track to burn about **$45 billion in 2026**, roughly **80% more than planned**. At the same time, [TechCrunch](https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/), citing sources from The Wall Street Journal, reports that its **annualized revenue was around $50 billion** at the end of November, practically the same as two months earlier.\n\n## Where the money goes\n\nThe jump in spending came in the second half of the year and is going to computing power, data centers and talent, in the middle of a race with its big rival, **Anthropic**. The company's projections point to:\n\n- Another $40 billion of cash burn in 2027.\n- Revenue going from about $35 billion in 2026 to about $105 billion in 2027, almost three times as much.\n\n[[infografia]]\n\nOperating losses, including stock-based compensation, were around $13.5 billion last quarter, against $567 million at Anthropic. Third-quarter revenue reached $10 billion.\n\n## Revenue that did not take off as expected\n\nOpenAI launched new versions of its main models on November 17, but revenue did not make the expected leap. The company also explained a billing error: on launch day it mistakenly applied a discount to GPT-6.2 Astra and Sol usage for most users. After fixing it, it warned subscribers they would hit their limits 40% sooner with Astra and 25% sooner with Sol.\n\nAdvertising is the bright spot: chief financial officer Sarah Friar said ad sales reached an annualized pace of $3 billion on Cyber Monday, up from $2 billion less than a month earlier. She herself cautioned that this is an extrapolation from a single day.\n\n## Harder fundraising\n\nIn March, OpenAI closed a record $122 billion round at a valuation of about $852 billion. The next round, launched in September, aimed for $30 billion at a valuation of at least $1.4 trillion, but the target has been cut to about $20 billion at $1.25 trillion. A first close in November raised about $11 billion, with SoftBank and the Emirati fund MGX among the investors.\n\nThe comparison with Anthropic weighs on it: its IPO raised more than $100 billion at a valuation close to $1.5 trillion. OpenAI has pushed its own stock market debut to the first half of next year.\n\n## OpenAI's side of the story\n\nThe company says its annualized recurring revenue grew more than 70% in the third quarter and that its enterprise business has doubled. It also says it has about 1.2 billion weekly users and almost 100 million paying users.\n\n## Why it matters to ChatGPT users\n\nThe generative AI business model is still unresolved: training and serving models costs a fortune. The numbers suggest we will see more advertising, changes to usage limits and pressure on subscription prices. Competition with Anthropic and other labs, on the other hand, keeps the pace of improvements high for users. The open question is how long investors can sustain this level of spending.\n\n**You may also like:** [OpenAI offers ChatGPT Enterprise to California public workers with no monthly fee and half-price usage](/chatgpt-enterprise-california-state-workers/) · [The more a country uses artificial intelligence, the more it worries: what a new chart reveals](/artificial-intelligence-use-and-concern-by-country/) · [Welcome to GoTrends: how we will cover AI, tech and electric cars](/welcome-to-gotrends/)",
+  "status": "published",
+  "category": "inteligencia-artificial",
+  "tags": [
+    "OpenAI",
+    "ChatGPT",
+    "Investment",
+    "Anthropic",
+    "Artificial intelligence"
+  ],
+  "author": "lucia-ferrer",
+  "cover": {
+    "src": "covers/2026/12/openai-45-billion-cash-burn-2026.jpg",
+    "alt": "Data center aisle with financial charts overlaid",
+    "caption": "",
+    "credit": "",
+    "motif": "money"
+  },
+  "seo": {
+    "title": "OpenAI: $45 billion burn and stalling revenue",
+    "description": "OpenAI will spend about $45 billion in 2026, 80% more than planned, with annualized revenue of $50 billion. The numbers, the funding and the context.",
+    "noindex": false,
+    "focusKeyword": "OpenAI"
+  },
+  "sources": [
+    {
+      "name": "Xataka",
+      "title": "OpenAI va camino de gastar 45.000 millones de dólares este año, un 80 % más de lo previsto",
+      "url": "https://www.xataka.com/empresas-y-economia/openai-va-camino-gastar-45-000-millones-dolares-este-ano-80-previsto"
+    },
+    {
+      "name": "TechCrunch AI",
+      "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
+      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much will OpenAI spend in 2026?",
+      "a": "According to The Information, about $45 billion in cash burn, 80% more than planned."
+    },
+    {
+      "q": "How much revenue does OpenAI make?",
+      "a": "Its annualized revenue was around $50 billion at the end of November 2026, according to sources cited by The Wall Street Journal."
+    }
+  ],
+  "infographic": {
+    "title": "OpenAI revenue forecast",
+    "unit": "billion $",
+    "source": "The Information, via Xataka",
+    "items": [
+      {
+        "label": "2026",
+        "value": 35
+      },
+      {
+        "label": "2027 (forecast)",
+        "value": 105
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "d12ab7f023e713ce",
+    "01658378299d95d5"
+  ],
+  "socialText": {
+    "twitter": "OpenAI is on track to burn $45 billion in 2026, 80% more than planned, with annualized revenue stuck at about $50 billion. #OpenAI #AI",
+    "instagram": "OpenAI's numbers: about $45 billion of spending in 2026 and annualized revenue of $50 billion that did not grow last quarter. Advertising is starting to take off. #OpenAI #ChatGPT #AI #artificialintelligence #tech #economy",
+    "facebook": "OpenAI is spending far more than planned and its revenue is slowing. We explain the numbers, the funding and what could change for ChatGPT users.",
+    "linkedin": "OpenAI projects $45 billion of cash burn in 2026 and expects to triple revenue in 2027. With a scaled-back funding round and Anthropic's IPO as a benchmark, the sustainability of the generative AI business model is back at the center of the debate."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:59.588Z",
+  "updatedAt": "2026-12-05T11:26:19.464Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:59.350Z"
+}

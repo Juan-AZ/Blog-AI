@@ -1,0 +1,70 @@
+{
+  "id": "e897787e-ead1-4c9a-b8d4-0bfdaef0e4cc",
+  "slug": "welcome-to-gotrends",
+  "title": "Welcome to GoTrends: how we will cover AI, tech and electric cars",
+  "excerpt": "Meet GoTrends, an English-language publication on artificial intelligence, advanced technology, electric mobility and finance, with daily news from our newsroom.",
+  "titleAlt": "",
+  "body": "We are launching **GoTrends**, a project that tells you every day what matters most in artificial intelligence, advanced technology, electric cars and tech-focused finance.\n\n## What you will find\n\n- Daily news explained with context.\n- Analysis of new AI models, chips and batteries.\n- Comparisons and data on electric mobility.\n- Markets and tech companies, always for information only.\n\n[[infografia]]\n\n## How we work at GoTrends\n\nEvery morning we review dozens of sources, and in the afternoon we publish our own articles. We always link to the sources.\n\n## Follow us\n\nWe will soon be on X, Instagram, TikTok and YouTube.\n\n**You may also like:** [OpenAI will burn about $45 billion in 2026 as its revenue stalls near $50 billion a year](/openai-45-billion-cash-burn-2026/) · [The more a country uses artificial intelligence, the more it worries: what a new chart reveals](/artificial-intelligence-use-and-concern-by-country/) · [Multiverse Computing unveils Ash, a robot model that fits on a Raspberry Pi](/multiverse-computing-ash-robot-model/)",
+  "status": "published",
+  "category": "inteligencia-artificial",
+  "tags": [
+    "GoTrends",
+    "Artificial intelligence"
+  ],
+  "author": "redaccion",
+  "cover": {
+    "src": "covers/2026/12/welcome-to-gotrends.jpg",
+    "alt": "Welcome to GoTrends: how we will cover AI, tech and electric cars",
+    "caption": "",
+    "credit": "",
+    "motif": "brain"
+  },
+  "seo": {
+    "title": "Welcome to GoTrends: AI, tech and electric cars",
+    "description": "Meet GoTrends: daily news in English on artificial intelligence, advanced technology, electric cars and tech-focused finance.",
+    "noindex": true,
+    "focusKeyword": "GoTrends"
+  },
+  "sources": [],
+  "faq": [
+    {
+      "q": "What does GoTrends cover?",
+      "a": "Artificial intelligence, advanced technology, electric cars and tech-focused finance, with news and analysis in English."
+    },
+    {
+      "q": "How are the articles made?",
+      "a": "We start from checked sources, write every article from scratch and always link to the original sources."
+    }
+  ],
+  "infographic": {
+    "title": "Sections we cover",
+    "unit": "%",
+    "source": "GoTrends",
+    "items": [
+      {
+        "label": "Artificial intelligence",
+        "value": 40
+      },
+      {
+        "label": "Advanced technology",
+        "value": 20
+      },
+      {
+        "label": "Electric cars",
+        "value": 20
+      },
+      {
+        "label": "Finance and investing",
+        "value": 20
+      }
+    ]
+  },
+  "origin": "manual",
+  "sourceItemIds": [],
+  "socialText": {},
+  "social": {},
+  "createdAt": "2026-12-05T07:42:54.366Z",
+  "updatedAt": "2026-12-05T11:26:19.417Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T07:00:00.000Z"
+}

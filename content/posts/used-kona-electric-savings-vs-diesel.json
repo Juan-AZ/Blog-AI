@@ -1,0 +1,83 @@
+{
+  "id": "54483f6a-b40b-4802-aa73-567d96ebe102",
+  "slug": "used-kona-electric-savings-vs-diesel",
+  "title": "A €13,500 used Hyundai Kona Electric: how much it saves against a diesel every day",
+  "excerpt": "A driver near Madrid swapped his diesel Ibiza for a 2018 Kona Electric with 84,000 km. Driving 22,000 km a year, he saves more than €1,300 a year on energy alone.",
+  "titleAlt": "Is a €13,500 used Kona Electric worth it against a diesel? We run the numbers",
+  "body": "Is a cheap used electric car worth it? A real case reported by Spanish EV site [Forococheselectricos](https://forococheselectricos.com/noticias/coche-electrico-segunda-mano-hyundai-kona-ahorro-diesel-20261205-43021.html) answers with numbers. Daniel, who lives in Valdemoro, just south of Madrid, bought a **first-generation Hyundai Kona Electric** with a **39 kWh** battery, registered in 2018 and with about **84,000 km** (52,000 miles), for **€13,500**. He drives about **22,000 km a year** (13,700 miles).\n\n## The starting point: a high-mileage diesel\n\nHis previous car was a 2012 Seat Ibiza diesel with more than 210,000 km and average consumption of 5.2 liters per 100 km. With diesel at €1.55 a liter, every 100 km cost him about €8.\n\n## What the Kona Electric uses\n\nThe electric car uses between 12 and 13 kWh/100 km on relaxed out-of-town trips and about 15 kWh/100 km in mixed use. On a home tariff of €0.10 per kWh, driving 100 km costs him around €1.65.\n\n[[infografia]]\n\nEven assuming 10% of his charging happens at public chargers at €0.40 per kWh, the energy savings exceed €1,300 a year. Over five years the estimated spend would be about €2,360 with the Kona against €8,866 with the diesel: roughly €6,500 less.\n\n## Savings you do not see at the pump\n\nOn top of energy comes maintenance. An electric car needs no oil changes or diesel filters, and has no clutch, timing belt, EGR valve or particulate filter, parts that can bring expensive surprises in an older diesel.\n\n## The limits worth knowing\n\nThe 39 kWh Kona is not perfect for everything:\n\n- Its real highway range, at 120 km/h (75 mph) in cold weather, is around 180 to 210 km.\n- It fast-charges at a maximum of 50 kW, and slows down a lot above 70%.\n- A trip from Valdemoro to Alicante, about 420 km, needs at least two stops, and three in winter.\n\nOn a trip, charging between 15% and 70% is the most efficient approach. The 64 kWh version solves many of these limits, with more range and charging at up to 100 kW, but it costs more: from about €17,400 with around 100,000 km.\n\n## What to check before buying one\n\nIf you are considering a used Kona Electric, make sure the battery recall campaigns have been carried out, ask for a battery state-of-health report and listen for any noise from the motor or the reduction gear.\n\n## The numbers work if the use fits\n\nAccording to the case's calculations, after five years and another 110,000 km, the energy savings would recover almost half of the purchase price, without any subsidies. Fuel and electricity prices vary a lot between countries, but the logic travels well: lots of miles a year, charging at home and few long trips. For that driver, a cheap used electric car is no longer a gamble but a sensible financial decision.\n\n**You may also like:** [Musk admits a defect in the HW3 chip of about 4 million Teslas: what it means for owners](/tesla-hw3-chip-defect-musk/) · [Musk says Tesla's FSD will get the green light across Europe this December](/tesla-fsd-europe-approval-december/) · [Madrid lets residents keep driving their oldest cars for another year as air quality holds](/madrid-older-cars-low-emission-zone/)",
+  "status": "published",
+  "category": "coches-electricos",
+  "tags": [
+    "Hyundai Kona",
+    "Used electric cars",
+    "Savings",
+    "Diesel",
+    "Home charging"
+  ],
+  "author": "alvaro-serrano",
+  "cover": {
+    "src": "covers/2026/12/used-kona-electric-savings-vs-diesel.jpg",
+    "alt": "Compact electric SUV charging at a home charger",
+    "caption": "",
+    "credit": "",
+    "motif": "money"
+  },
+  "seo": {
+    "title": "Used Kona Electric: how much you really save",
+    "description": "Real case: a 2018 Hyundai Kona Electric for €13,500 against a diesel. Consumption, cost per 100 km, annual savings of more than €1,300 and its limits.",
+    "noindex": false,
+    "focusKeyword": "Kona Electric"
+  },
+  "sources": [
+    {
+      "name": "Forococheselectricos",
+      "title": "Voces eléctricas: cuánto se ahorra este conductor con su coche eléctrico de segunda mano de 13.500 euros",
+      "url": "https://forococheselectricos.com/noticias/coche-electrico-segunda-mano-hyundai-kona-ahorro-diesel-20261205-43021.html"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does it cost to drive 100 km in a Kona Electric?",
+      "a": "Charging at home at €0.10 per kWh and using about 15 kWh/100 km, around €1.65."
+    },
+    {
+      "q": "What range does the 39 kWh Kona have on the highway?",
+      "a": "Between 180 and 210 km (110 to 130 miles) at 120 km/h in cold weather, according to its owner's experience."
+    },
+    {
+      "q": "What should you check when buying a used Kona Electric?",
+      "a": "The battery recall campaigns, a battery state-of-health report and any noise from the motor or reduction gear."
+    }
+  ],
+  "infographic": {
+    "title": "Energy cost per 100 km",
+    "unit": "euros",
+    "source": "Forococheselectricos (real case)",
+    "items": [
+      {
+        "label": "Seat Ibiza diesel",
+        "value": 8
+      },
+      {
+        "label": "Kona Electric (home charging)",
+        "value": 1.65
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "1b398db8a6dc2db9",
+    "12cf7b1de002c075"
+  ],
+  "socialText": {
+    "twitter": "A 2018 Kona Electric for €13,500: €1.65 per 100 km against €8 for the old diesel. More than €1,300 saved a year. #EV #savings",
+    "instagram": "Real case: Daniel swapped his diesel Ibiza for a used €13,500 Hyundai Kona Electric. He drives 22,000 km a year and saves more than €1,300 a year on energy alone. On the highway in cold weather, though, range is around 200 km. #EV #usedcars #HyundaiKona #savings #emobility #diesel",
+    "facebook": "Is a cheap used electric car worth it? We look at the real case of a €13,500 Hyundai Kona against a diesel: consumption, savings and limits.",
+    "linkedin": "The depreciation of early electric cars is opening a very competitive used market. A 2018 Kona bought for €13,500 saves more than €1,300 a year in energy against a diesel, recovering almost half its price in five years."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:27.903Z",
+  "updatedAt": "2026-12-05T11:26:19.445Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:27.738Z"
+}

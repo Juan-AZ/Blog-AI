@@ -1,0 +1,98 @@
+{
+  "id": "87a8d6ea-0be1-47bb-8637-32eae2d20fe1",
+  "slug": "bitcoin-low-quantum-computing-fears",
+  "title": "Bitcoin sinks to its lowest level since 2024 on quantum computing fears",
+  "excerpt": "Bitcoin dropped to $41,700, its lowest level since 2024, after an NSA warning about post-quantum cryptography. Leverage did the rest.",
+  "titleAlt": "From quantum fears to margin calls: why bitcoin fell 16% in a day",
+  "body": "Bitcoin had one of its worst sessions in years on Friday, December 4. In about half an hour it went from around $47,500 to below $42,000 and touched **$41,700**, according to [CoinDesk](https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed). That is its lowest level since early 2024. It later bounced back to around $44,600, but the 24-hour drop was still close to 16.5%.\n\nThe trigger was not an economic data point or a hack. It was the fear that quantum computing will one day break the cryptography that protects the network.\n\n## Why quantum computing scares bitcoin\n\nThe security of every wallet depends on digital signatures based on elliptic curves. Today it is impossible to work out a private key from a public one with conventional computers. A powerful enough quantum computer could do it with algorithms known since the 1990s, and that would put old addresses that have already exposed their public key most at risk.\n\nThe fear is not new, but several sparks came together this week. The US National Security Agency (NSA) called for a faster migration to post-quantum cryptography. Almost at the same time, investor Martin Shkreli claimed, without evidence, that OpenAI had achieved a key theoretical breakthrough in the field. Dan Roberts, an OpenAI researcher, denied it on social media: \"can confirm we do not have this result\". The denial did not stop the selling.\n\nSpanish business daily [Cinco Días](https://cincodias.elpais.com/criptoactivos/2026-12-05/la-ia-amenaza-los-cimientos-de-bitcoin-y-plantea-un-riesgo-existencial-para-la-criptomoneda.html) summed up the market mood: the combination of artificial intelligence and quantum computing is now seen as an existential risk for the cryptocurrency, even though nobody knows when the real threat would arrive.\n\n## A fall amplified by leverage\n\nThe technology scare coincided with a bad day on Wall Street. The Nasdaq fell more than 2% and chipmakers, led by Nvidia, took the worst of it.\n\nThe CoinGlass data cited by CoinDesk show where the pressure came from. There were about $8.3 billion of net sales in futures, against only $349 million in the spot market. In other words, most of the move came from borrowed positions that were closed by force, not from investors selling their coins.\n\n[[infografia]]\n\nThe Fear and Greed Index, which tracks sentiment in the crypto market, dropped to 8 out of 100. That is a reading of extreme panic.\n\n## Bitcoin-backed loans under strain\n\nThe companies most exposed in these falls are those that have borrowed money with their coins as collateral. According to [another CoinDesk story](https://www.coindesk.com/business/2026/12/04/margin-calls-are-going-out-across-the-industry-as-bitcoin-nosedives-maple-finance-says), Sidney Powell, chief executive of lending platform Maple Finance, confirmed that requests for extra collateral were going out across the industry.\n\nThe most visible case is Trump Media. The company received a margin call on a $200 million loan with Blockchain.com and, according to Reuters, posted $25 million to cover it. It held 15,649 coins bought at an average price of $118,529, far above the current price.\n\nJapan's **Metaplanet** is considering selling about 6,600 coins, around 15% of its holdings, and is giving up its goal of reaching 100,000. On the Deribit options market there are bets on about 3,600 BTC that the price will fall below $40,000.\n\n## What it means for ordinary holders\n\nFor anyone holding crypto on an exchange, the immediate lesson is volatility: a 16% loss in a day is not unusual for this asset. The quantum risk, on the other hand, is a long-term one. No current computer can break these signatures, and developers have been debating for some time how to move to resistant algorithms.\n\nWhat this week made clear is that a distant threat can move the price today if the market is heavily indebted. That same leverage already explains much of the crash, and it will probably keep setting the pace while companies such as Trump Media or Metaplanet decide whether to sell.\n\nThe stock market jolt that day had another protagonist: [Nvidia, which has delayed its quarterly report to the SEC](/nvidia-delays-quarterly-sec-filing/). And to understand the pressure on AI stocks, it is worth reviewing [OpenAI's numbers for 2026](/openai-45-billion-cash-burn-2026/).\n\n**You may also like:** [US jobs fall in November, complicating the Fed's rate hike plans](/us-jobs-report-november-payrolls-fall/) · [Nvidia delays its quarterly SEC filing and admits control failures at the top](/nvidia-delays-quarterly-sec-filing/) · [COMAC's electric passenger plane completes its first crewed flight](/comac-electric-plane-first-crewed-flight/)",
+  "status": "published",
+  "category": "finanzas",
+  "tags": [
+    "Bitcoin",
+    "Quantum computing",
+    "Crypto",
+    "Trump Media",
+    "Metaplanet"
+  ],
+  "author": "alvaro-serrano",
+  "cover": {
+    "src": "covers/2026/12/bitcoin-low-quantum-computing-fears.jpg",
+    "alt": "Illustration of a cracked digital coin on top of a blockchain network",
+    "caption": "",
+    "credit": "",
+    "motif": "coin"
+  },
+  "seo": {
+    "title": "Bitcoin hits a low on quantum computing fears",
+    "description": "Bitcoin touched $41,700 after the NSA warned about post-quantum cryptography. What drove the fall, the role of leverage and Trump Media.",
+    "noindex": false,
+    "focusKeyword": "bitcoin"
+  },
+  "sources": [
+    {
+      "name": "CoinDesk",
+      "title": "Bitcoin falls below $42,000, leaving leveraged traders and bitcoin-backed borrowers exposed",
+      "url": "https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed"
+    },
+    {
+      "name": "CoinDesk",
+      "title": "Margin calls are going out across the industry as bitcoin nosedives, Maple Finance says",
+      "url": "https://www.coindesk.com/business/2026/12/04/margin-calls-are-going-out-across-the-industry-as-bitcoin-nosedives-maple-finance-says"
+    },
+    {
+      "name": "Cinco Días",
+      "title": "La IA amenaza los cimientos de bitcoin y plantea un riesgo existencial para la criptomoneda",
+      "url": "https://cincodias.elpais.com/criptoactivos/2026-12-05/la-ia-amenaza-los-cimientos-de-bitcoin-y-plantea-un-riesgo-existencial-para-la-criptomoneda.html"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a quantum computer steal bitcoin today?",
+      "a": "No. No current quantum computer is powerful enough to break the network's digital signatures. The fear is about the medium or long term and mainly affects old addresses whose public key is already exposed."
+    },
+    {
+      "q": "Why did the price fall so far so fast?",
+      "a": "According to CoinGlass data cited by CoinDesk, most of the selling happened in leveraged futures, about $8.3 billion against $349 million in the spot market. Forced liquidations sped up the fall."
+    },
+    {
+      "q": "What is a margin call?",
+      "a": "It is a lender's request for the borrower to post more collateral when the value of that collateral falls. Trump Media received one on a $200 million loan backed by bitcoin."
+    }
+  ],
+  "infographic": {
+    "title": "The December 4 crash",
+    "unit": "dollars",
+    "source": "CoinDesk",
+    "items": [
+      {
+        "label": "Before the fall",
+        "value": 47500
+      },
+      {
+        "label": "Low of the day",
+        "value": 41700
+      },
+      {
+        "label": "After the rebound",
+        "value": 44600
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "d5f6570fbd56ded5",
+    "3152ed8ee2c6e58a",
+    "be4a8901942fc46c"
+  ],
+  "socialText": {
+    "twitter": "Bitcoin touched $41,700, its lowest since 2024. Fear that quantum computing could break its cryptography, plus heavy leverage, explains the crash. #Bitcoin #Crypto",
+    "instagram": "Bitcoin had one of its worst sessions in years. It fell to $41,700 after an NSA warning about post-quantum cryptography. Most of the selling came from liquidated leveraged futures. Trump Media and Metaplanet are among those exposed. #bitcoin #crypto #quantum #finance #markets #gotrends",
+    "facebook": "Bitcoin fell about 16% in 24 hours and hit its lowest level since 2024. Here is what quantum computing has to do with it and who is most exposed.",
+    "linkedin": "Bitcoin's December 4 slide shows how a distant technology risk can move the price today. The NSA urged a faster move to post-quantum cryptography and the market reacted with heavy selling in futures. Companies with bitcoin-backed loans, such as Trump Media, received margin calls."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T15:51:45.900Z",
+  "updatedAt": "2026-12-05T15:51:45.900Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T15:51:45.572Z"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "0cfdceed-8c39-43c9-bfd5-ce1c382abc56",
+  "slug": "tesla-fsd-europe-approval-december",
+  "title": "Musk says Tesla's FSD will get the green light across Europe this December",
+  "excerpt": "At the shareholder meeting, Elon Musk said European approval for Tesla's advanced driver assistance, sold in Europe as TAD, would come in December. No regulator has confirmed it.",
+  "titleAlt": "Will Tesla FSD reach Europe in December? What Musk has promised",
+  "body": "Elon Musk has once again put a date on one of the launches European Tesla owners are waiting for most. During the annual shareholder meeting, the chief executive said the company expects **FSD approval across the European Union this December**, according to Spanish EV site [Forococheselectricos](https://forococheselectricos.com/noticias/tesla-fsd-aprobacion-europa-china-diciembre-2026-20261205-43043.html). In Europe, the system is sold under the name **TAD**.\n\nOne detail is worth stressing: for now this is a Tesla forecast. **No regulator has confirmed** the authorization.\n\n## Europe and China at the same time\n\nMusk added that China could also give the green light before the end of the year, possibly in parallel with Europe. For Tesla it would be an important commercial boost in two markets where competition on price and technology is getting tougher.\n\nThe company says it already has **1.7 million paying FSD users** worldwide.\n\n## What version V15 brings\n\nThe version being rolled out is **V15**, which is already reaching the United States widely and which Tesla showed in China on November 23. According to the company, its improvements are:\n\n- Better recognition of signs, animals, obstacles and water on the road.\n- More effective pothole avoidance.\n- Automatic speed adjustment in school zones and bad weather.\n- A 25-fold safety improvement in certain critical situations, according to Tesla's own data.\n\nIt also adds a real-time view of the surroundings, called *Tesla Reality View*, and navigation that learns the driver's preferred routes.\n\n## Robotaxis and Cybercab\n\nAt the same meeting, Musk said the robotaxi service is already running in eight cities in Texas and Florida. The Cybercab, the vehicle designed specifically for that use, should reach Miami this month and then Las Vegas and Arizona.\n\n## Why Tesla FSD in Europe will not match the US version\n\nEven if approval comes, the European FSD will have limits. EU rules shape how it works: for example, the system may drive below the legal speed limit. That is why the real experience on European roads tends to be less appealing than in the United States.\n\nIt is also worth remembering that at the same meeting Musk acknowledged a defect in the Hardware 3 computer of Teslas sold between 2019 and 2023. For those cars, the system's most advanced features are not guaranteed.\n\n## What is riding on this date\n\nMusk has been announcing FSD deadlines for years that later slip, so the prudent thing is to wait for the official announcement. If approval is confirmed, Europe would become one of the big test beds for advanced driver assistance. It remains to be seen how the system fits the EU's safety requirements and how much Tesla will charge for it there. We will update this story as soon as there is official confirmation.\n\n**You may also like:** [Musk admits a defect in the HW3 chip of about 4 million Teslas: what it means for owners](/tesla-hw3-chip-defect-musk/) · [Madrid lets residents keep driving their oldest cars for another year as air quality holds](/madrid-older-cars-low-emission-zone/) · [BYD is now testing level 3 autonomous driving on open roads at 120 km/h](/byd-level-3-autonomous-driving-test/)",
+  "status": "published",
+  "category": "coches-electricos",
+  "tags": [
+    "Tesla",
+    "FSD",
+    "Elon Musk",
+    "European Union",
+    "Driver assistance"
+  ],
+  "author": "marta-llorente",
+  "cover": {
+    "src": "covers/2026/12/tesla-fsd-europe-approval-december.jpg",
+    "alt": "Electric car driving on a European highway with driver assistance",
+    "caption": "",
+    "credit": "",
+    "motif": "car"
+  },
+  "seo": {
+    "title": "Tesla FSD in Europe: Musk points to December",
+    "description": "Elon Musk expects FSD (TAD in Europe) to be approved across the EU in December 2026. What V15 brings, the numbers and the limits it will have there.",
+    "noindex": false,
+    "focusKeyword": "Tesla"
+  },
+  "sources": [
+    {
+      "name": "Forococheselectricos",
+      "title": "Elon Musk pone fecha a la llegada del FSD de Tesla a toda Europa: este mismo diciembre",
+      "url": "https://forococheselectricos.com/noticias/tesla-fsd-aprobacion-europa-china-diciembre-2026-20261205-43043.html"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Tesla's TAD?",
+      "a": "It is the name Tesla uses in Europe for its advanced driver-assistance system, known as FSD in the United States."
+    },
+    {
+      "q": "Has FSD been approved in Europe yet?",
+      "a": "No. Musk expects approval in December 2026, but no regulator has confirmed it yet."
+    }
+  ],
+  "infographic": null,
+  "origin": "auto",
+  "sourceItemIds": [
+    "2ba6605ce6d51530"
+  ],
+  "socialText": {
+    "twitter": "Musk says Tesla's FSD will be approved across Europe in December, where it is called TAD. Note: no regulator has confirmed it yet. #Tesla #FSD",
+    "instagram": "Tesla expects its advanced driver assistance, FSD (TAD in Europe), to be approved across the EU in December. It would arrive with version V15, which improves recognition of obstacles and signs. No official confirmation yet. #Tesla #FSD #EV #ElonMusk #mobility #selfdriving",
+    "facebook": "Musk says Tesla's FSD will get the green light in Europe this month. Here is what V15 brings and why it will work with more limits in Europe than in the US.",
+    "linkedin": "Tesla expects European approval of its advanced driver assistance in December 2026, although without regulatory confirmation. If it comes, the EU will become a key test of how such systems fit within a stricter regulatory framework."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:41.807Z",
+  "updatedAt": "2026-12-05T11:26:19.476Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:41.582Z"
+}

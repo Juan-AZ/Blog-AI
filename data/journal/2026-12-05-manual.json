@@ -4,7 +4,7 @@
     "type": "articulo-nuevo",
     "title": "Bienvenidos a GoTrends: así cubriremos la actualidad de la IA y el coche eléctrico",
     "reason": "Artículo de presentación del blog, escrito a mano.",
-    "slug": "bienvenidos-a-blog-ai",
+    "slug": "welcome-to-gotrends",
     "details": []
   },
   {
@@ -12,7 +12,7 @@
     "type": "articulo-nuevo",
     "title": "Bruselas acusa a Meta de no proteger a los usuarios de Facebook e Instagram de los anuncios fraudulentos",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "bruselas-meta-anuncios-fraudulentos-dsa",
+    "slug": "eu-accuses-meta-scam-ads-dsa",
     "details": [
       "Titular alternativo en prueba A/B: «Anuncios fraudulentos en Facebook e Instagram: la UE abre un frente contra Meta por la DSA»"
     ]
@@ -22,7 +22,7 @@
     "type": "articulo-nuevo",
     "title": "BYD prueba ya en carretera abierta su conducción autónoma de nivel 3 a 120 km/h",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "byd-conduccion-autonoma-nivel-3-120-kmh",
+    "slug": "byd-level-3-autonomous-driving-test",
     "details": [
       "Titular alternativo en prueba A/B: «Nivel 3 a 120 km/h: BYD saca su conducción autónoma a la carretera abierta»"
     ]
@@ -32,7 +32,7 @@
     "type": "articulo-nuevo",
     "title": "La fábrica europea de BYD en Hungría se retrasa a 2027 tras otra reunión al máximo nivel",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "byd-fabrica-hungria-szeged-2027",
+    "slug": "byd-hungary-factory-szeged-2027",
     "details": [
       "Titular alternativo en prueba A/B: «BYD no fabricará en Hungría hasta 2027: qué retrasa su planta de Szeged»"
     ]
@@ -42,7 +42,7 @@
     "type": "articulo-nuevo",
     "title": "Cuanto más usa un país la inteligencia artificial, más le preocupa: lo que revela un nuevo gráfico",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "grafico-uso-miedo-inteligencia-artificial-paises",
+    "slug": "artificial-intelligence-use-and-concern-by-country",
     "details": [
       "Titular alternativo en prueba A/B: «Los países que más usan la inteligencia artificial son también los que más la temen»"
     ]
@@ -52,7 +52,7 @@
     "type": "articulo-nuevo",
     "title": "Un Hyundai Kona eléctrico de 13.500 euros: cuánto ahorra frente a un diésel en el día a día",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "hyundai-kona-electrico-segunda-mano-ahorro",
+    "slug": "used-kona-electric-savings-vs-diesel",
     "details": [
       "Titular alternativo en prueba A/B: «¿Compensa un Kona eléctrico usado de 13.500 euros frente a un diésel? Hacemos las cuentas»"
     ]
@@ -62,7 +62,7 @@
     "type": "articulo-nuevo",
     "title": "Los coches sin etiqueta de los empadronados podrán seguir circulando por Madrid un año más",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "madrid-coches-sin-etiqueta-siguen-circulando",
+    "slug": "madrid-older-cars-low-emission-zone",
     "details": [
       "Titular alternativo en prueba A/B: «Madrid da un año más a los coches sin etiqueta de sus vecinos: quién puede circular»"
     ]
@@ -72,7 +72,7 @@
     "type": "articulo-nuevo",
     "title": "Multiverse Computing presenta Ash, un modelo para robots que cabe en una Raspberry Pi",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "multiverse-computing-ash-modelo-robots",
+    "slug": "multiverse-computing-ash-robot-model",
     "details": [
       "Titular alternativo en prueba A/B: «Ash, el modelo de Multiverse Computing que lleva la IA de los robots a una Raspberry Pi»"
     ]
@@ -82,7 +82,7 @@
     "type": "articulo-nuevo",
     "title": "OpenAI ofrece ChatGPT Enterprise a los funcionarios de California sin cuota mensual y con la mitad de coste de uso",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "openai-chatgpt-enterprise-california-funcionarios",
+    "slug": "chatgpt-enterprise-california-state-workers",
     "details": [
       "Titular alternativo en prueba A/B: «California pondrá ChatGPT Enterprise en manos de sus funcionarios a mitad de precio»"
     ]
@@ -92,7 +92,7 @@
     "type": "articulo-nuevo",
     "title": "OpenAI quemará unos 45.000 millones en 2026 mientras sus ingresos se estancan en torno a 50.000 millones anuales",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "openai-gasto-45000-millones-ingresos-2026",
+    "slug": "openai-45-billion-cash-burn-2026",
     "details": [
       "Titular alternativo en prueba A/B: «45.000 millones de pérdidas: las cuentas de OpenAI para 2026 no salen»"
     ]
@@ -102,7 +102,7 @@
     "type": "articulo-nuevo",
     "title": "Frenos encerrados en aceite: la apuesta de Schaeffler para cumplir la Euro 7 sin soltar polvo",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "schaeffler-frenos-bano-aceite-euro-7",
+    "slug": "schaeffler-oil-bath-brakes-euro-7",
     "details": [
       "Titular alternativo en prueba A/B: «Schaeffler encierra los frenos en aceite para acabar con el polvo que vigila la Euro 7»"
     ]
@@ -112,7 +112,7 @@
     "type": "articulo-nuevo",
     "title": "Stanford acerca las baterías de litio-azufre de 500 Wh/kg, sin níquel ni cobalto",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "stanford-baterias-litio-azufre-500-wh-kg",
+    "slug": "stanford-lithium-sulfur-batteries-500-wh-kg",
     "details": [
       "Titular alternativo en prueba A/B: «Baterías de 500 Wh/kg sin níquel ni cobalto: el avance de Stanford con el litio-azufre»"
     ]
@@ -122,7 +122,7 @@
     "type": "articulo-nuevo",
     "title": "Musk asegura que el FSD de Tesla recibirá luz verde en toda Europa este diciembre",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "tesla-fsd-europa-diciembre-2026",
+    "slug": "tesla-fsd-europe-approval-december",
     "details": [
       "Titular alternativo en prueba A/B: «¿Llegará el FSD de Tesla a Europa en diciembre? Lo que ha prometido Musk»"
     ]
@@ -132,7 +132,7 @@
     "type": "articulo-nuevo",
     "title": "Musk admite un defecto en el chip HW3 de unos 4 millones de Tesla: qué significa para sus dueños",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "tesla-hw3-defecto-chip-musk",
+    "slug": "tesla-hw3-chip-defect-musk",
     "details": [
       "Titular alternativo en prueba A/B: «Unos 4 millones de Tesla con chip HW3 afectados por un defecto que Musk reconoce»"
     ]
@@ -142,7 +142,7 @@
     "type": "articulo-nuevo",
     "title": "TSMC añade 100.000 millones a su complejo de Arizona y eleva su inversión a 265.000 millones",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "tsmc-arizona-inversion-265000-millones",
+    "slug": "tsmc-arizona-investment-265-billion",
     "details": [
       "Titular alternativo en prueba A/B: «265.000 millones en Arizona: TSMC amplía en 100.000 millones su apuesta en EE. UU.»"
     ]
@@ -152,7 +152,7 @@
     "type": "articulo-nuevo",
     "title": "YouTube dejará de pagar con las suscripciones la música hecha con IA",
     "reason": "Tanda inicial para llenar el blog: los temas con más medios cubriéndolos en la primera recogida (entrada reconstruida; desde ahora cada decisión se anota con su motivo en el momento).",
-    "slug": "youtube-musica-ia-suscripciones-spotify",
+    "slug": "youtube-ai-music-subscription-payouts",
     "details": [
       "Titular alternativo en prueba A/B: «La música hecha con IA se queda sin dinero de las suscripciones de YouTube»"
     ]
