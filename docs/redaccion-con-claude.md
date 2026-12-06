@@ -58,6 +58,17 @@ Sin `ANTHROPIC_API_KEY`, el blog no paga por artículo. El trabajo se reparte as
    - En `cover_motif` elige el dibujo de portada que mejor encaje con la noticia (la lista
      está en el esquema: battery, chip, car, law, money…). Si no encaja ninguno, el de la
      categoría (brain, chip o car).
+   - **Valor propio y verificación (para que Google no lo trate como contenido de IA a escala y
+     se puedan mostrar anuncios; ver `docs/adsense.md`):**
+     - Antes de redactar, decide qué aporta el artículo que no esté ya en la noticia original
+       (antecedentes, explicación técnica, comparación con datos anteriores, impacto en España o la
+       UE, infografía). Si el encargo no da para eso (solo un titular, un Short sin datos, un rumor
+       sin confirmar), descártalo con `discard-brief --reason="sin hechos suficientes"`.
+     - Antes de importar, repasa una a una cada cifra, fecha, nombre, cargo y cita del cuerpo, del
+       título, del título SEO, de la meta descripción, de las FAQ, de la infografía y del texto
+       alternativo, y compruébalo contra las fuentes (abre los enlaces con WebFetch cuando el
+       extracto no baste). Lo que no se pueda confirmar se quita o se dice que no está confirmado.
+     - No subas el ritmo: respeta `schedule.maxArticlesPerDay`. Pocos artículos buenos al día.
    - `node src/cli.js import-article --brief=data/briefs/<id>.json --article=/tmp/articulo.json`
      valida el JSON, añade enlaces internos, calcula la **nota SEO** (0-100), crea la portada,
      programa el artículo en la siguiente franja libre y borra el encargo. Si la nota no llega al

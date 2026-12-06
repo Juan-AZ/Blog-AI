@@ -5,6 +5,10 @@
 //  - La elección se guarda solo en este navegador (gt-consent) durante 13 meses y se puede cambiar en
 //    cualquier momento con el enlace «Configurar cookies» del pie.
 //  - Avisa a gt.js con el evento "gt:consent" para que active o desactive la medición detallada.
+//  - Con anuncios de Google activos (<body data-cmp="google">) el visitante ve un único aviso: el mensaje
+//    certificado de Google (TCF). Las estadísticas se activan solo si en él acepta «almacenar o acceder a
+//    información en el dispositivo» (finalidad 1) y la medición (finalidad 8 o 9). Fuera de la UE, o si el
+//    mensaje de Google no carga, se usa nuestro propio aviso.
 (function () {
   'use strict';
   var KEY = 'gt-consent';
@@ -44,6 +48,7 @@
   function init() {
     var banner = document.getElementById('cookie-banner');
     if (!banner) return;
+    var googleCmp = document.body && document.body.getAttribute('data-cmp') === 'google';
     var prefs = document.getElementById('cookie-prefs');
     var statsBox = document.getElementById('cookie-stats');
 
@@ -80,6 +85,8 @@
     document.addEventListener('click', function (ev) {
       var link = ev.target && ev.target.closest ? ev.target.closest('[data-cookie-settings]') : null;
       if (!link) return;
+      // Con el mensaje de Google cargado, lo reabre ads.js.
+      if (googleCmp && typeof window.__tcfapi === 'function') return;
       ev.preventDefault();
       show(true);
     });
@@ -88,7 +95,39 @@
       if (ev.key === 'Escape' && !banner.hidden && window.gtConsent.decided) hide();
     });
 
-    if (!window.gtConsent.decided) show(false);
+    if (!googleCmp) {
+      if (!window.gtConsent.decided) show(false);
+      return;
+    }
+
+    // Consentimiento desde el mensaje de Google (TCF v2).
+    var tries = 0;
+    (function waitForTcf() {
+      if (typeof window.__tcfapi !== 'function') {
+        tries += 1;
+        if (tries < 40) {
+          setTimeout(waitForTcf, 250);
+        } else if (!window.gtConsent.decided) {
+          show(false); // El mensaje de Google no ha cargado: se pregunta con el nuestro.
+        }
+        return;
+      }
+      try {
+        window.__tcfapi('addEventListener', 2, function (tc, ok) {
+          if (!ok || !tc) return;
+          if (tc.gdprApplies === false) {
+            if (!window.gtConsent.decided) show(false);
+            return;
+          }
+          if (tc.eventStatus !== 'tcloaded' && tc.eventStatus !== 'useractioncomplete') return;
+          var p = (tc.purpose && tc.purpose.consents) || {};
+          var stats = Boolean(p[1] && (p[8] || p[9]));
+          if (!window.gtConsent.decided || window.gtConsent.stats !== stats) save(stats);
+        });
+      } catch (e) {
+        if (!window.gtConsent.decided) show(false);
+      }
+    })();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

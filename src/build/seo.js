@@ -23,6 +23,40 @@ export function organizationLd(site) {
       height: site.publisher?.logoHeight || 512,
     },
     ...(sameAs.length ? { sameAs } : {}),
+    ...(site.contactEmail ? { email: site.contactEmail, contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', email: site.contactEmail, availableLanguage: ['es'] } } : {}),
+    // Principios editoriales (E-E-A-T): Google y los lectores pueden ver cómo trabajamos y cómo corregimos.
+    publishingPrinciples: absoluteUrl(site, '/politica-editorial/'),
+    correctionsPolicy: absoluteUrl(site, '/politica-editorial/#correcciones'),
+    ethicsPolicy: absoluteUrl(site, '/politica-editorial/'),
+    actionableFeedbackPolicy: absoluteUrl(site, '/contacto/'),
+  };
+}
+
+/**
+ * Autor de un artículo para schema.org. Un equipo de redacción es una Organization, no una Person:
+ * presentarlo como persona sería engañoso (Google pide transparencia sobre quién escribe).
+ */
+export function authorRef(site, slug) {
+  const a = site.authors[slug] || site.authors[site.defaultAuthor];
+  const realSlug = site.authors[slug] ? slug : site.defaultAuthor;
+  return {
+    '@type': a?.type === 'person' ? 'Person' : 'Organization',
+    name: a?.name || site.name,
+    url: absoluteUrl(site, `/autor/${realSlug}/`),
+  };
+}
+
+/** Nodo completo del autor para su página de archivo. */
+export function authorLd(site, slug) {
+  const a = site.authors[slug];
+  if (!a) return null;
+  const sameAs = (a.sameAs || []).filter((v) => typeof v === 'string' && /^https:\/\//.test(v));
+  return {
+    ...authorRef(site, slug),
+    '@id': `${absoluteUrl(site, `/autor/${slug}/`)}#author`,
+    description: a.bio || '',
+    ...(a.type === 'person' ? { worksFor: { '@id': `${site.url}/#organization` } } : { parentOrganization: { '@id': `${site.url}/#organization` } }),
+    ...(sameAs.length ? { sameAs } : {}),
   };
 }
 
@@ -59,7 +93,6 @@ export function breadcrumbLd(site, items) {
  * NewsArticle completo según las directrices de Google (headline <= 110, imágenes en varios ratios).
  */
 export function newsArticleLd(site, post, { url, images, wordCount }) {
-  const author = site.authors[post.author] || site.authors[site.defaultAuthor];
   const category = site.categories[post.category];
   return {
     '@type': 'NewsArticle',
@@ -70,7 +103,7 @@ export function newsArticleLd(site, post, { url, images, wordCount }) {
     image: images,
     datePublished: toIsoWithOffset(post.publishedAt, site.timezone),
     dateModified: toIsoWithOffset(post.updatedAt && new Date(post.updatedAt) > new Date(post.publishedAt) ? post.updatedAt : post.publishedAt, site.timezone),
-    author: [{ '@type': 'Person', name: author.name, url: absoluteUrl(site, `/autor/${post.author}/`) }],
+    author: [authorRef(site, post.author)],
     publisher: { '@id': `${site.url}/#organization` },
     articleSection: category?.name,
     keywords: post.tags.join(', '),
