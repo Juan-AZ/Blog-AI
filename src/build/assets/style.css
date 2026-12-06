@@ -99,6 +99,7 @@ a.pill:hover{background:var(--accent);color:var(--accent-fg)}
 .who{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .who .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-weight:800;font-size:.9rem}
 .who>div{flex:1 1 180px}
+.who .role{color:var(--muted,#64748b);font-size:.85rem;font-weight:500}
 .who strong a{color:var(--fg);text-decoration:none}
 .who .copy{all:unset;display:none;cursor:pointer;padding:8px 16px;border-radius:999px;background:var(--go-soft);color:var(--accent);font-weight:700;font-size:.88rem}
 .js .who .copy{display:inline-block;margin-left:auto}

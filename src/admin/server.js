@@ -22,6 +22,7 @@ import { sanitizeUpload } from '../lib/images.js';
 import { createCover } from '../lib/cover.js';
 import { zonedDate } from '../lib/time.js';
 import { createLogger } from '../lib/log.js';
+import { pickAuthor } from '../lib/authors.js';
 import { SessionStore, LoginLimiter, loadCredentials, saveCredentials, verifyPassword, verifyTotp, safeEqual } from './auth.js';
 import * as V from './views.js';
 
@@ -213,7 +214,8 @@ export function formToPost(f, existing, site) {
     publishedAt: status === 'published' ? existing?.publishedAt || publishAt || null : existing?.publishedAt || null,
     category: f.category,
     tags: f.tags || '',
-    author: f.author,
+    // Vacío = firma de la sección del artículo (ver src/lib/authors.js).
+    author: f.author || (site?.authors ? pickAuthor(site, f.category) : undefined),
     cover: f.coverSrc ? { src: f.coverSrc, alt: f.coverAlt || title, caption: f.coverCaption || '', credit: f.coverCredit || '' } : null,
     seo: { title: f.seoTitle || '', description: f.seoDescription || '', noindex: f.noindex === '1', focusKeyword: f.focusKeyword || '' },
     sources,

@@ -151,7 +151,7 @@ ${error ? html`<p class="error" role="alert">${error}</p>` : ''}
 <label>Programar para (hora de ${site.timezone})<input type="datetime-local" name="publishAt" value="${toLocalInput(p.publishAt, site.timezone)}"></label>
 <label>Categoría<select name="category">${Object.entries(site.categories).map(([k, c]) => html`<option value="${k}"${raw(p.category === k ? ' selected' : '')}>${c.name}</option>`)}</select></label>
 <label>Etiquetas (separadas por comas)<input name="tags" value="${(p.tags || []).join(', ')}" maxlength="500"></label>
-<label>Autor<select name="author">${Object.entries(site.authors).map(([k, a]) => html`<option value="${k}"${raw(p.author === k ? ' selected' : '')}>${a.name}</option>`)}</select></label>
+<label>Autor<select name="author"><option value=""${raw(!p.author ? ' selected' : '')}>Automático (firma de la sección)</option>${Object.entries(site.authors).map(([k, a]) => html`<option value="${k}"${raw(p.author === k ? ' selected' : '')}>${a.name}${a.type === 'pen-name' ? ' (seudónimo)' : ''}</option>`)}</select></label>
 </fieldset>
 <fieldset><legend>Portada</legend>
 ${p.cover?.src ? html`<img class="cover-preview" src="/media-file/${p.cover.src}" alt="">` : ''}

@@ -5,6 +5,7 @@ import { html, raw, jsonForScript, truncate } from '../lib/html.js';
 import { formatDateEs, toIsoWithOffset } from '../lib/time.js';
 import { srcsetOf } from '../lib/images.js';
 import { slugify } from '../lib/slug.js';
+import { authorSections } from '../lib/authors.js';
 import { absoluteUrl } from './seo.js';
 import { utmUrl } from '../lib/utm.js';
 import { ENTRY_TYPES } from '../lib/journal.js';
@@ -384,11 +385,21 @@ ${posts.length === 0 ? html`<p>No hay artículos todavía.</p>` : ''}
 ${pager(prev, next)}`;
 }
 
+/** Iniciales para el avatar: «Lucía Ferrer» → LF; «Redacción GoTrends» → GO. */
+export function authorInitials(name) {
+  const words = String(name || '').replace(/^Redacción\s+/i, '').trim().split(/\s+/).filter(Boolean);
+  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+  return (words[0] || '?').slice(0, 2).toUpperCase();
+}
+
 /** Presentación del autor (E-E-A-T): quién escribe, cómo trabaja y cómo contactar. */
 function authorIntro(ctx, author) {
   const { site } = ctx;
+  const sections = authorSections(site, author);
   return html`<section class="box author-box">
 ${author.about ? html`<p>${author.about}</p>` : ''}
+${sections.length ? html`<p><strong>Secciones:</strong> ${author.categories.filter((c) => site.categories[c]).map((c, i) => html`${i ? ', ' : ''}<a href="/categoria/${c}/">${site.categories[c].name}</a>`)}.</p>` : ''}
+${author.type === 'pen-name' ? html`<p class="disclosure" role="note">${author.name} es un seudónimo editorial: una firma de la redacción de ${site.name}, no un periodista concreto. Por eso no lleva foto ni biografía personal. Lo explicamos en la <a href="/politica-editorial/#quien-firma-los-articulos">política editorial</a>.</p>` : ''}
 <p>Cómo trabajamos, qué papel tiene la inteligencia artificial y cómo corregimos los errores: <a href="/politica-editorial/">política editorial</a>. Para correcciones o sugerencias: <a href="/contacto/">contacto</a>${site.contactEmail ? html` o <a href="mailto:${site.contactEmail}">${site.contactEmail}</a>` : ''}.</p>
 </section>`;
 }
@@ -413,7 +424,8 @@ function shareLinks(site, url, title, slug = '') {
 export function articleBody(ctx, post, { contentHtml, toc, minutes, infographic, related, url }) {
   const { site } = ctx;
   const cat = site.categories[post.category];
-  const author = site.authors[post.author] || site.authors[site.defaultAuthor];
+  const authorSlug = site.authors[post.author] ? post.author : site.defaultAuthor;
+  const author = site.authors[authorSlug];
   const coverInfo = ctx.coverInfo.get(post.slug);
   const modified = post.updatedAt && new Date(post.updatedAt) - new Date(post.publishedAt) > 3600_000;
   const infographicHtml = infographic
@@ -435,7 +447,7 @@ export function articleBody(ctx, post, { contentHtml, toc, minutes, infographic,
 
   // Sin anuncios en piezas fuera del índice (coherente con adsOn: ahí no se carga el script).
   const slot = (name) => (post.seo?.noindex ? '' : adSlot(ctx, name));
-  const initials = String(author?.name || site.name).replace(/^Redacción\s+/i, '').slice(0, 2).toUpperCase();
+  const initials = authorInitials(author?.name || site.name);
   return html`<div class="article wrap">
 ${breadcrumbs([{ name: 'Portada', url: '/' }, { name: cat?.name || 'Artículos', url: `/categoria/${post.category}/` }, { name: truncate(post.title, 60), url: `/${post.slug}/` }])}
 <article class="art">
@@ -445,7 +457,7 @@ ${coverInfo ? html`<figure class="cover">${picture(coverInfo, post.cover?.alt ||
 <div>${categoryPill(site, post.category)}</div>
 <h1>${post.title}</h1>
 ${post.excerpt ? html`<p class="lead">${post.excerpt}</p>` : ''}
-<div class="who"><span class="av" aria-hidden="true">${initials}</span><div><strong><a href="/autor/${post.author}/" rel="author">${author.name}</a></strong>
+<div class="who"><span class="av" aria-hidden="true">${initials}</span><div><strong><a href="/autor/${authorSlug}/" rel="author">${author.name}</a></strong>${author.type === 'pen-name' ? html` <span class="role">· Firma editorial de ${site.categories[post.category]?.short || site.categories[post.category]?.name || site.name}</span>` : ''}
 <div class="meta"><time datetime="${toIsoWithOffset(post.publishedAt, site.timezone)}">${formatDateEs(post.publishedAt, site.timezone)}</time>${modified ? html`<span>· Actualizado el <time datetime="${toIsoWithOffset(post.updatedAt, site.timezone)}">${formatDateEs(post.updatedAt, site.timezone)}</time></span>` : ''}<span>· ${String(minutes)} min de lectura</span></div></div>
 <button type="button" class="copy" data-copy data-url="${url}">Copiar enlace</button></div>
 </header>
@@ -456,7 +468,7 @@ ${post.sources?.length ? html`<section class="box"><h2>Fuentes consultadas</h2><
 ${post.tags.length ? html`<div class="tags">${post.tags.map((t) => html`<a class="pill" href="/etiqueta/${slugify(t)}/" rel="tag">#${t}</a>`)}</div>` : ''}
 ${shareLinks(site, url, post.title, post.slug)}
 ${cat?.disclaimer ? html`<p class="disclosure disclaimer" role="note"><strong>Aviso:</strong> ${cat.disclaimer}</p>` : ''}
-${post.origin === 'auto' ? html`<p class="disclosure">Este artículo ha sido elaborado por la redacción de ${site.name} con ayuda de herramientas de inteligencia artificial, a partir de las fuentes citadas, y sus datos se han contrastado con ellas antes de publicarlo. Así trabajamos: <a href="/politica-editorial/">política editorial</a>. ¿Ves un error? <a href="/contacto/">Avísanos</a>.</p>` : ''}
+${post.origin === 'auto' ? html`<p class="disclosure">Este artículo${author.type === 'pen-name' ? html`, firmado con el seudónimo editorial ${author.name},` : ''} ha sido elaborado por la redacción de ${site.name} con ayuda de herramientas de inteligencia artificial, a partir de las fuentes citadas, y sus datos se han contrastado con ellas antes de publicarlo. Así trabajamos: <a href="/politica-editorial/">política editorial</a>. ¿Ves un error? <a href="/contacto/">Avísanos</a>.</p>` : ''}
 </div>
 </article>
 ${slot('articleEnd')}
@@ -531,12 +543,13 @@ ${statsSection(ctx, report, repoUrl)}
 </ul>
 <h2>Artículos</h2>
 <div class="panel-table"><table>
-<thead><tr><th>SEO</th><th>Título</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr></thead>
+<thead><tr><th>SEO</th><th>Título</th><th>Firma</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr></thead>
 <tbody>
 ${rows.map(
   (r) => html`<tr>
 <td><span class="seo ${grade(r.score)}" title="${r.tips || 'Cumple todas las comprobaciones'}">${String(r.score)}</span></td>
 <td>${r.status === 'published' ? html`<a href="/${r.slug}/">${r.title}</a>` : r.title}${r.tips ? html`<div class="panel-tip">Para subir la nota: ${r.tips}</div>` : ''}</td>
+<td>${site.authors[r.author]?.name || r.author || '—'}</td>
 <td><span class="state ${r.status}">${statusLabel[r.status] || r.status}</span></td>
 <td>${fmt(r.date)}</td>
 <td><a href="${repoUrl}/edit/main/content/posts/${r.slug}.json" rel="noopener noreferrer" target="_blank">Editar</a></td>

@@ -18,6 +18,7 @@ import { createLogger } from '../lib/log.js';
 import { loadSources } from './sources.js';
 import { clusterTopics, isAlreadyCovered, findRelatedPost } from './topics.js';
 import { researchTopic, writeArticle, validateArticle, articleSchema, systemPrompt, sourcesBlock } from './claude.js';
+import { pickAuthor } from '../lib/authors.js';
 import { scoreArticle, withRelatedLinks } from '../lib/seo-score.js';
 import { QUEUE_FILE } from './collect.js';
 import { journal } from '../lib/journal.js';
@@ -160,6 +161,8 @@ export async function saveArticleForTopic(topic, art, site, { now = new Date(), 
     excerpt: art.excerpt.slice(0, 400),
     body: art.body_markdown,
     category: art.category,
+    // Firma de la sección (seudónimo editorial declarado); reparte la carga si varias firmas la cubren.
+    author: pickAuthor(site, art.category, allPosts),
     tags: (art.tags || []).slice(0, 8).map((t) => String(t).slice(0, 40)),
     seo: {
       title: art.seo_title.slice(0, 70),

@@ -33,14 +33,19 @@ export function organizationLd(site) {
 }
 
 /**
- * Autor de un artículo para schema.org. Un equipo de redacción es una Organization, no una Person:
- * presentarlo como persona sería engañoso (Google pide transparencia sobre quién escribe).
+ * Autor de un artículo para schema.org. Un equipo de redacción es una Organization. Una firma
+ * editorial (seudónimo, type "pen-name") es una Person con su nombre de firma, y su ficha completa
+ * (authorLd) dice que es un seudónimo de la redacción: el lector y Google saben quién escribe.
  */
+export function isPersonAuthor(a) {
+  return a?.type === 'person' || a?.type === 'pen-name';
+}
+
 export function authorRef(site, slug) {
   const a = site.authors[slug] || site.authors[site.defaultAuthor];
   const realSlug = site.authors[slug] ? slug : site.defaultAuthor;
   return {
-    '@type': a?.type === 'person' ? 'Person' : 'Organization',
+    '@type': isPersonAuthor(a) ? 'Person' : 'Organization',
     name: a?.name || site.name,
     url: absoluteUrl(site, `/autor/${realSlug}/`),
   };
@@ -54,8 +59,9 @@ export function authorLd(site, slug) {
   return {
     ...authorRef(site, slug),
     '@id': `${absoluteUrl(site, `/autor/${slug}/`)}#author`,
-    description: a.bio || '',
-    ...(a.type === 'person' ? { worksFor: { '@id': `${site.url}/#organization` } } : { parentOrganization: { '@id': `${site.url}/#organization` } }),
+    description: a.type === 'pen-name' ? [a.bio, `Seudónimo editorial de la redacción de ${site.name}.`].filter(Boolean).join(' ') : a.bio || '',
+    ...(isPersonAuthor(a) ? { worksFor: { '@id': `${site.url}/#organization` } } : { parentOrganization: { '@id': `${site.url}/#organization` } }),
+    ...(isPersonAuthor(a) && a.categories?.length ? { knowsAbout: a.categories.map((c) => site.categories?.[c]?.name).filter(Boolean) } : {}),
     ...(sameAs.length ? { sameAs } : {}),
   };
 }

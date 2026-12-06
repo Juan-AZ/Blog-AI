@@ -49,6 +49,15 @@ export function validateSiteConfig(site) {
     assert(cat && typeof cat.name === 'string', `la categoría ${slug} necesita "name"`);
   }
   assert(site.authors && site.authors[site.defaultAuthor], 'defaultAuthor debe existir en "authors"');
+  for (const [slug, a] of Object.entries(site.authors)) {
+    assert(/^[a-z0-9-]+$/.test(slug), `slug de autor inválido: ${slug}`);
+    assert(a && typeof a.name === 'string' && a.name.trim(), `el autor ${slug} necesita "name"`);
+    assert(!a.type || ['organization', 'person', 'pen-name'].includes(a.type), `tipo de autor inválido en ${slug}: ${a.type}`);
+    if (a.categories !== undefined) {
+      assert(Array.isArray(a.categories), `"categories" del autor ${slug} debe ser una lista`);
+      for (const c of a.categories) assert(site.categories[c], `el autor ${slug} cubre una categoría que no existe: ${c}`);
+    }
+  }
   assert(Number.isInteger(site.postsPerPage) && site.postsPerPage > 0 && site.postsPerPage <= 100, 'postsPerPage entre 1 y 100');
   const slots = site.schedule?.publishSlots ?? [];
   assert(Array.isArray(slots) && slots.every((s) => /^\d{1,2}:\d{2}$/.test(s)), 'schedule.publishSlots debe ser una lista de "HH:MM"');
