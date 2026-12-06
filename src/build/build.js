@@ -560,6 +560,13 @@ export async function build(options = {}) {
   for (const [name, xml] of Object.entries(sitemaps)) await writeFileAtomic(path.join(dist, name), xml);
   await writeFileAtomic(path.join(dist, 'news-sitemap.xml'), buildNewsSitemap(site, posts, now));
   await writeFileAtomic(path.join(dist, 'robots.txt'), buildRobots(site));
+  // Dominio propio: GitHub Pages necesita el fichero CNAME con el host (sin protocolo ni ruta).
+  try {
+    const host = new URL(site.url).hostname;
+    if (!/\.github\.io$/i.test(host)) await writeFileAtomic(path.join(dist, 'CNAME'), `${host}\n`);
+  } catch (err) {
+    log.warn(`No se pudo escribir CNAME: ${err?.message || err}`);
+  }
   await writeFileAtomic(path.join(dist, '_headers'), buildHeadersFile(buildCsp(styleHash, { analyticsOrigin: analytics.origin, ads: ads.active }), { ads: ads.active }));
   // GitHub Pages: sin procesado Jekyll (sirve tal cual los ficheros que empiezan por _).
   await writeFileAtomic(path.join(dist, '.nojekyll'), '');
