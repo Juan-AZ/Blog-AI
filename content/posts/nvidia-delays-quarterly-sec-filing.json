@@ -1,0 +1,79 @@
+{
+  "id": "104d7b21-30ba-4d13-b8e8-b4d8d780a765",
+  "slug": "nvidia-delays-quarterly-sec-filing",
+  "title": "Nvidia delays its quarterly SEC filing and admits control failures at the top",
+  "excerpt": "Nvidia asked for an extension on its 10-Q, admits material weaknesses in its controls and is still investigating Jensen Huang. Its shares fell 7.8%.",
+  "titleAlt": "Nvidia asks the regulator for more time as it probes Jensen Huang's ties to an alleged spy",
+  "body": "**Nvidia** did not file its quarterly report with the SEC, the US securities regulator, on time. Chief financial officer Colette Kress filed a notice of late filing on Friday, December 4, and asked for the five-day extension the rules allow. The company expects to deliver the document, known as a 10-Q, by **Wednesday, December 9** at the latest, according to [TechCrunch](https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/).\n\nThe delay itself would be a minor formality if it were not for the reasons. Nvidia admits serious failures in its internal controls and an open investigation into its own chief executive, Jensen Huang.\n\n## What Nvidia admits in its notice\n\nThe text refers to \"material weaknesses\" in internal control over financial reporting, the most serious category in this type of review. The company puts it down to its leadership: \"senior management failed to set an appropriate tone at the top\".\n\nSpecifically, several executives did not disclose personal relationships that internal policy requires them to declare when they may create a real or apparent conflict of interest. In addition, some reports received through the company's ethics hotline about a former executive never reached the people who should have reviewed them.\n\nNvidia says these failures have not caused errors in accounts already published, so for now it is not restating earlier financial statements. But it warns investors that they should no longer rely on its previous conclusion that the controls worked, nor on its auditor PwC's opinion about them.\n\n## The investigations surrounding Jensen Huang\n\nThe company is investigating Huang's relationship with a former executive at Megaspeed, described as an alleged Chinese spy. Megaspeed is under suspicion for the alleged smuggling of Nvidia chips into China. The company wants to know whether that relationship involved any breach of US law or its internal rules.\n\nIt is also reviewing the case of Ajay Puri, its former head of sales, who resigned in July. According to The Wall Street Journal, Puri had a years-long relationship with a sales executive at Super Micro Computer, whom he married this year. Super Micro's co-founder has been charged with smuggling chips to China.\n\nOn top of all that come two more reviews:\n\n- Possible breaches of export control rules.\n- Certain shipments of controlled products in Taiwan, which Nvidia is reassessing.\n\n## The stock market's verdict\n\nThe market had priced it in before the document came out. Nvidia shares were down 5.9% before Friday's open, after Semafor reported the delay, and closed the session down **7.8%**, according to live coverage by [CoinDesk](https://www.coindesk.com/tech/2026/12/04/live-news-bitcoin-tests-usd50-000-as-openai-revenue-report-sparks-global-tech-selloff). After the notice was published, they lost another 1.8% after hours.\n\nThe fall dragged down the Nasdaq, which lost about 2%, on a day already made difficult by [a very weak US jobs report](/us-jobs-report-november-payrolls-fall/). The day before, Huang had appeared before the Senate Banking Committee.\n\n## Why it matters beyond Nvidia\n\nNvidia is now a central piece of every tech index and of many index funds that savers around the world own, often without knowing it. A corporate governance problem at a company this size is felt across the sector, from chipmakers such as [TSMC](/tsmc-arizona-investment-265-billion/) to risk assets such as crypto, which suffered [its own crash](/bitcoin-low-quantum-computing-fears/) the same day.\n\nThe key date is December 9. If Nvidia files its report on time and without surprises in the figures, the episode may remain an internal governance crisis. If it needs more time or the investigation uncovers something new, pressure on management will grow. The company itself warns that until it fixes these failures, a material error could slip into its next reports.\n\n**You may also like:** [TSMC adds $100 billion to its Arizona complex, lifting its investment to $265 billion](/tsmc-arizona-investment-265-billion/) · [US jobs fall in November, complicating the Fed's rate hike plans](/us-jobs-report-november-payrolls-fall/) · [Bitcoin sinks to its lowest level since 2024 on quantum computing fears](/bitcoin-low-quantum-computing-fears/)",
+  "status": "published",
+  "category": "finanzas",
+  "tags": [
+    "Nvidia",
+    "Jensen Huang",
+    "SEC",
+    "Wall Street",
+    "Semiconductors"
+  ],
+  "author": "alvaro-serrano",
+  "cover": {
+    "src": "covers/2026/12/nvidia-delays-quarterly-sec-filing.jpg",
+    "alt": "Falling stock candlestick chart illustrating the drop in Nvidia shares",
+    "caption": "",
+    "credit": "",
+    "motif": "candles"
+  },
+  "seo": {
+    "title": "Nvidia delays its quarterly report to the SEC",
+    "description": "Nvidia seeks an extension to December 9 for its 10-Q, admits control failures in senior management and probes Jensen Huang. The stock fell 7.8%.",
+    "noindex": false,
+    "focusKeyword": "Nvidia"
+  },
+  "sources": [
+    {
+      "name": "Cinco Días",
+      "title": "Nvidia retrasa la presentación de su informe trimestral al regulador por las investigaciones sobre Jensen Huang",
+      "url": "https://elpais.com/economia/2026-12-05/nvidia-retrasa-la-presentacion-de-su-informe-trimestral-a-la-sec-por-las-relaciones-extramatrimoniales-de-su-ceo.html"
+    },
+    {
+      "name": "techcrunch.com",
+      "title": "",
+      "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"
+    },
+    {
+      "name": "coindesk.com",
+      "title": "",
+      "url": "https://www.coindesk.com/tech/2026/12/04/live-news-bitcoin-tests-usd50-000-as-openai-revenue-report-sparks-global-tech-selloff"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the 10-Q that Nvidia has not filed?",
+      "a": "It is the unaudited quarterly financial report that US-listed companies must file with the SEC. Nvidia has asked for a five-day extension and expects to file it by December 9 at the latest."
+    },
+    {
+      "q": "Does Nvidia have to restate its past accounts?",
+      "a": "According to the company, no. It says the control weaknesses have not caused errors in financial statements already published, although it asks investors not to rely on its earlier assessment of those controls."
+    },
+    {
+      "q": "How much did Nvidia stock fall?",
+      "a": "It closed on December 4 down 7.8% and lost another 1.8% after hours once the notice was published, according to CoinDesk."
+    }
+  ],
+  "infographic": null,
+  "origin": "auto",
+  "sourceItemIds": [
+    "d7b0f7bb7a34fa76",
+    "89f3af0378b24683"
+  ],
+  "socialText": {
+    "twitter": "Nvidia delays its quarterly SEC filing, admits control failures at the top and is investigating Jensen Huang. The stock fell 7.8%. #Nvidia #WallStreet",
+    "instagram": "Nvidia did not file its quarterly report with the regulator on time. It admits material weaknesses in its internal controls. It is investigating Jensen Huang's ties to an alleged spy. The stock fell 7.8% on Friday. #nvidia #stocks #wallstreet #finance #tech #gotrends",
+    "facebook": "Nvidia has asked for an extension to file its quarterly report and admits control failures in its leadership. We explain what is behind it and why it matters.",
+    "linkedin": "Nvidia has filed a notice of late filing for its 10-Q and expects to deliver it on December 9. The company admits material weaknesses in internal control due to a 'tone at the top' problem. A corporate governance case with an impact across the tech sector."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T15:51:46.398Z",
+  "updatedAt": "2026-12-05T15:51:46.398Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T15:51:46.080Z"
+}

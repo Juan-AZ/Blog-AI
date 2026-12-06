@@ -1,0 +1,78 @@
+{
+  "id": "9d6e6493-50db-49ab-b22d-4fe0f5471f0c",
+  "slug": "tsmc-arizona-investment-265-billion",
+  "title": "TSMC adds $100 billion to its Arizona complex, lifting its investment to $265 billion",
+  "excerpt": "The world's largest chipmaker announced another $100 billion for Arizona at the groundbreaking of its fifth fab, with Apple, AMD, Broadcom and Qualcomm in attendance.",
+  "titleAlt": "$265 billion in Arizona: TSMC expands its US bet by another $100 billion",
+  "body": "Demand for chips shows no sign of easing, and **TSMC**, the world's largest contract chipmaker, keeps expanding its bet on the United States. The company will invest **another $100 billion** in its **Arizona** complex, according to [TechCrunch](https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/). The announcement came during the groundbreaking ceremony for its **fifth wafer fab** in the state.\n\n## From $12 billion to $265 billion: TSMC's investment\n\nThe growth of TSMC's investment in Arizona sums up the chip rush:\n\n[[infografia]]\n\n- In **2020**, the company chose Phoenix for its first advanced plant in the United States, with an initial investment of $12 billion.\n- With the new announcement, the total committed rises to $265 billion, according to TSMC.\n\nTSMC chief executive C. C. Wei unveiled the figure on a livestream and joked that every time he meets his backers he has to add another $100 billion.\n\n## Who was in the picture\n\nThe list of attendees says a lot about who depends on TSMC. Tim Cook (Apple), Lisa Su (AMD), Hock Tan (Broadcom) and Cristiano Amon (Qualcomm) all spoke. The absence of Jensen Huang, chief executive of Nvidia, one of the company's biggest customers, stood out.\n\n## Why everyone wants more chips\n\nArtificial intelligence has sent demand for advanced processors for data centers soaring, on top of phones, computers and, increasingly, cars. TSMC makes many of the world's most advanced chips for companies that design but do not manufacture them, and producing in the United States reduces dependence on Taiwan, a constant geopolitical worry for Washington and for big US customers.\n\n## What has not been spelled out\n\nThe announcement does not say which manufacturing processes the new facilities will use, when they will be finished or how many jobs they will create. Those are key figures to measure the real impact of such a large number.\n\n## Europe and Asia at a different pace\n\nWhile the United States piles up investments of this size, Europe is moving more slowly toward its goal of a bigger share of chip manufacturing, and Japan is building its own capacity with TSMC's help. For consumers everywhere, more global capacity should help avoid shortages like the one that paralyzed the car industry a few years ago. But the concentration of advanced production in a few places, now Taiwan and the United States, remains a strategic risk for everyone else.\n\n**You may also like:** [US jobs fall in November, complicating the Fed's rate hike plans](/us-jobs-report-november-payrolls-fall/) · [Nvidia delays its quarterly SEC filing and admits control failures at the top](/nvidia-delays-quarterly-sec-filing/) · [COMAC's electric passenger plane completes its first crewed flight](/comac-electric-plane-first-crewed-flight/)",
+  "status": "published",
+  "category": "tecnologia",
+  "tags": [
+    "TSMC",
+    "Chips",
+    "Semiconductors",
+    "Arizona",
+    "United States"
+  ],
+  "author": "pablo-ibarra",
+  "cover": {
+    "src": "covers/2026/12/tsmc-arizona-investment-265-billion.jpg",
+    "alt": "Semiconductor factory in the Arizona desert",
+    "caption": "",
+    "credit": "",
+    "motif": "wafer"
+  },
+  "seo": {
+    "title": "TSMC invests another $100 billion in Arizona",
+    "description": "TSMC adds $100 billion to its Arizona complex, which now totals $265 billion. The context, the customers and what it means for the chip industry.",
+    "noindex": false,
+    "focusKeyword": "TSMC"
+  },
+  "sources": [
+    {
+      "name": "TechCrunch AI",
+      "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+      "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much has TSMC invested in Arizona?",
+      "a": "With the new announcement, the total committed is $265 billion, up from the initial $12 billion in 2020."
+    },
+    {
+      "q": "Which companies are TSMC customers?",
+      "a": "Among others, Apple, AMD, Broadcom, Qualcomm and Nvidia, which design chips and have TSMC manufacture them."
+    }
+  ],
+  "infographic": {
+    "title": "TSMC investment in Arizona",
+    "unit": "billion $",
+    "source": "TSMC, via TechCrunch",
+    "items": [
+      {
+        "label": "Initial investment (2020)",
+        "value": 12
+      },
+      {
+        "label": "Current total (2026)",
+        "value": 265
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "43709797f3e806ee"
+  ],
+  "socialText": {
+    "twitter": "TSMC adds another $100 billion to Arizona: its investment there now reaches $265 billion, up from the initial $12 billion in 2020. #TSMC #chips",
+    "instagram": "The chip rush is not slowing down. TSMC will invest another $100 billion in Arizona, where it is building its fifth fab. Apple, AMD, Broadcom and Qualcomm were at the announcement. #TSMC #chips #semiconductors #tech #AI #industry",
+    "facebook": "TSMC announces another $100 billion for its Arizona fabs. We explain why everyone wants more chips and what it means for the rest of the world.",
+    "linkedin": "TSMC raises its Arizona commitment to $265 billion. AI demand and the search for supply chains less dependent on Taiwan are redrawing the map of semiconductor manufacturing."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:56.571Z",
+  "updatedAt": "2026-12-05T11:26:19.483Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:56.392Z"
+}

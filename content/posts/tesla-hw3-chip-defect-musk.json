@@ -1,0 +1,86 @@
+{
+  "id": "67e5465d-e782-4f7d-abee-0d65bb535274",
+  "slug": "tesla-hw3-chip-defect-musk",
+  "title": "Musk admits a defect in the HW3 chip of about 4 million Teslas: what it means for owners",
+  "excerpt": "Elon Musk acknowledges that Tesla's Hardware 3 driving computer has a design flaw that cuts its memory bandwidth. It affects about 4 million cars sold between 2019 and 2023.",
+  "titleAlt": "About 4 million Teslas with the HW3 chip hit by a defect Musk now admits",
+  "body": "Elon Musk has publicly acknowledged something many Tesla owners had long suspected: **Hardware 3 (HW3)**, the driving computer fitted to about **4 million of the brand's cars**, is not just short on power but carries a **hardware defect**. He said so during the Q&A at the annual shareholder meeting on December 3, 2026, according to [Electrek](https://electrek.co/2026/12/04/musk-admits-tesla-hw3-chip-defect-millions/).\n\n## What exactly Musk admitted\n\nAccording to Musk, a third-party intellectual property block integrated into the chip's network controller limits HW3's **effective memory bandwidth**. The result is that the chip works with roughly **one eighth** of the bandwidth of the current computer, AI4, when the expected gap was about three times. Musk did not name the supplier or say how long Tesla has known about the problem.\n\nThe nuance matters. Until now, the official explanation was that autonomous driving had turned out to be more demanding than expected. In April Musk himself said HW3 did not have the capacity to deliver unsupervised FSD, but he was talking about raw power, not a flaw.\n\n## The numbers behind the problem\n\nThe figures help show the scale:\n\n- In 2019 Tesla announced a bandwidth of 68 GB/s per HW3 chip.\n- The AI4 chip reaches 224 GB/s, about 3.3 times more.\n- If HW3 runs at one eighth of AI4, it would be at around 28 GB/s, about 40% of what was announced, according to Electrek's calculations.\n\n[[infografia]]\n\nTesla sold cars with HW3 from 2019 until HW4 arrived in 2023, and marketed them as having all the hardware needed for full self-driving. Electrek estimates that about 300,000 owners paid for the FSD package.\n\n## Will there be a fix for owners?\n\nSo far the only clue is a \"yes\" from Musk when asked whether those who bought FSD with an HW3 car will be able to transfer it at a discount to a new Tesla with HW4. There is no amount, timeline or terms. Tesla has never committed to replacing HW3 computers and, according to The Information, has reportedly canceled the AI4.5 board, the most logical candidate for an upgrade.\n\nA discount on another car does not help anyone who does not want to change vehicles. That is why the most common demand is a working computer for every affected car, or financial compensation.\n\n## The legal fronts open against Tesla\n\nThe admission comes with two cases under way:\n\n- Waller v. Tesla, filed in the United States in June, groups FSD buyers with HW1, HW2 and HW3 and includes allegations of fraud by omission.\n- HW3 Claim, an initiative led from the Netherlands, had 8,668 verified registrations from 42 countries in November. It seeks the price paid for FSD and the loss in value of the cars.\n\nAdmitting a defect, rather than a simple lack of power, could weigh on those cases. The big question, which analysts keep raising, is when Tesla knew: chipmakers usually detect this kind of shortfall during validation.\n\n## What changes for Tesla owners and buyers\n\nFor anyone with a Model 3 or Model Y built between 2019 and 2023, the message is clear: the car will not get FSD's most advanced features as promised, at least with its current hardware. Before buying a used Tesla from those years, check which computer it has and whether it includes paid FSD, because its value may depend on how these claims are resolved. We will keep an eye on whether Tesla spells out the discount program or any upgrade alternative.\n\n**You may also like:** [Musk says Tesla's FSD will get the green light across Europe this December](/tesla-fsd-europe-approval-december/) · [BYD is now testing level 3 autonomous driving on open roads at 120 km/h](/byd-level-3-autonomous-driving-test/) · [Madrid lets residents keep driving their oldest cars for another year as air quality holds](/madrid-older-cars-low-emission-zone/)",
+  "status": "published",
+  "category": "coches-electricos",
+  "tags": [
+    "Tesla",
+    "Hardware 3",
+    "FSD",
+    "Elon Musk",
+    "Autonomous driving"
+  ],
+  "author": "alvaro-serrano",
+  "cover": {
+    "src": "covers/2026/12/tesla-hw3-chip-defect-musk.jpg",
+    "alt": "Circuit board of an electric car's driving computer",
+    "caption": "",
+    "credit": "",
+    "motif": "chip"
+  },
+  "seo": {
+    "title": "Tesla HW3: Musk admits a defect in the chip",
+    "description": "Musk admits at Tesla's shareholder meeting that the HW3 chip in about 4 million cars has a flaw. The problem, the numbers and what owners can expect.",
+    "noindex": false,
+    "focusKeyword": "Tesla"
+  },
+  "sources": [
+    {
+      "name": "Electrek",
+      "title": "Elon Musk admits millions of Tesla HW3 cars shipped with a defective chip",
+      "url": "https://electrek.co/2026/12/04/musk-admits-tesla-hw3-chip-defect-millions/"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which cars have Hardware 3?",
+      "a": "Teslas sold between 2019 and the arrival of HW4 in 2023. That is about 4 million vehicles worldwide."
+    },
+    {
+      "q": "Will Tesla replace the HW3 computer?",
+      "a": "There is no commitment. Musk only said that those who paid for FSD will be able to transfer it at a discount to a new car, without giving terms."
+    },
+    {
+      "q": "How does HW3 perform against AI4?",
+      "a": "According to Musk, because of the defect its effective memory bandwidth is roughly one eighth of AI4's, when it should have been about one third."
+    }
+  ],
+  "infographic": {
+    "title": "Memory bandwidth per chip",
+    "unit": "GB/s",
+    "source": "Tesla (2019) and Electrek's calculation",
+    "items": [
+      {
+        "label": "HW3 as announced",
+        "value": 68
+      },
+      {
+        "label": "HW3 estimated real",
+        "value": 28
+      },
+      {
+        "label": "AI4",
+        "value": 224
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "cc91a4642681c652"
+  ],
+  "socialText": {
+    "twitter": "Musk admits the HW3 chip in about 4 million Teslas has a defect that cuts its memory bandwidth to one eighth of AI4's. What now for FSD? #Tesla #FSD",
+    "instagram": "Elon Musk acknowledges a defect in Tesla's Hardware 3. It affects about 4 million cars sold between 2019 and 2023. Its memory bandwidth runs at one eighth of the current chip. For now there is only an unspecified discount to move FSD to a new car. #Tesla #FSD #EV #ElonMusk #selfdriving #cars",
+    "facebook": "Musk admits a hardware defect in the HW3 chip of about 4 million Teslas. Here are the numbers, the pending lawsuits and what owners can expect.",
+    "linkedin": "Tesla acknowledges a defect in the Hardware 3 of about 4 million vehicles. The shift in narrative, from a lack of power to a design flaw, could weigh on pending lawsuits in the US and Europe. A lesson about promising future capabilities tied to hardware."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:43.296Z",
+  "updatedAt": "2026-12-05T11:26:19.480Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:43.064Z"
+}

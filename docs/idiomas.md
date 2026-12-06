@@ -1,26 +1,34 @@
-# Idiomas: español hoy, inglés más adelante
+# Idiomas: la web pública es solo en inglés
 
-GoTrends publica de momento solo en español. La estructura ya está preparada para añadir el inglés
-(u otro idioma) sin romper ninguna URL actual.
+Desde el 6 de diciembre de 2026 GoTrends publica **solo en inglés**, en la raíz del dominio, para
+un público internacional (decisión de Juan). El panel de control (`/panel/`) y el panel de
+administración siguen en español para Juan.
 
-## Qué hay ya
+## Cómo está hecho
 
-- `config/site.json` → `languages`: lista de idiomas con su `locale` y su `prefix`. El español
-  vive en la raíz (`prefix: ""`), así que las URLs actuales no cambian nunca.
-- Cada página declara su idioma en `<html lang>` y sus enlaces `hreflang` (su idioma y
-  `x-default`). Cuando una página tenga traducción, basta con pasar `alternates`
-  (`{ "en": "/en/ruta/" }`) a la plantilla para que se enlacen entre sí en ambos sentidos.
+- `config/site.json` → `language: "en"`, `locale: "en_US"` y `languages` con solo `en`.
+- `src/lib/i18n.js` tiene todos los textos fijos de la web (`STRINGS.es` y `STRINGS.en`), las
+  rutas por idioma (`category`, `tag`, `author`, `search` en inglés; `categoria`, `etiqueta`,
+  `autor`, `buscar` en español), los slugs de las páginas legales y el formato de fechas.
+  Las plantillas usan siempre `t(site, clave)` y los ayudantes `categoryPath`, `tagPath`,
+  `authorPath`, `searchPath` y `pagePath`. Cambiar `language` a `es` devuelve la web al español.
+- Las categorías mantienen su clave interna (`inteligencia-artificial`, `tecnologia`,
+  `coches-electricos`, `finanzas`) en artículos, autores y fuentes; su URL pública sale del
+  campo `slug` (`artificial-intelligence`, `technology`, `electric-cars`, `finance`).
+- Redacción: `src/pipeline/claude.js` y los encargos (`generate.js`) piden el artículo en inglés.
+  Las fuentes en inglés están en `config/sources.yaml`; las españolas quedan desactivadas.
 
-## Plan para activar el inglés
+## URLs antiguas
 
-1. Añadir en `site.json`: `"en": { "locale": "en_US", "prefix": "/en" }`, más el nombre,
-   el lema, la descripción y las categorías traducidas.
-2. Añadir el campo `lang` a los artículos (`"es"` por defecto) y, en los traducidos,
-   `translationOf: <slug del original>` para enlazarlos con `hreflang`.
-3. Generar las páginas en inglés bajo `/en/` (portada, categorías, artículos, RSS y sitemap
-   propios) y sacar los textos fijos de las plantillas a un diccionario por idioma.
-4. Redacción: un encargo por idioma, o traducir y adaptar el artículo español ya publicado
-   (no traducir palabra por palabra; adaptar las fuentes y el contexto).
-5. Revisar las normas legales de la versión inglesa (aviso legal y privacidad traducidos).
+Los 22 artículos publicados en español se adaptaron al inglés con slug nuevo. `config/redirects.json`
+(`{"/ruta-antigua/": "/ruta-nueva/"}`) genera en el build páginas de redirección (meta refresh,
+`canonical` a la nueva y `noindex`) para artículos, categorías, autores, etiquetas, páginas legales
+y el buscador. GitHub Pages no admite redirecciones 301 de servidor. Para añadir una, basta otra
+línea en ese fichero. Nunca pisa una página o un artículo que exista.
 
-Mientras tanto no hay que hacer nada: el sitio sigue funcionando igual en español.
+## Si algún día se vuelve a tener dos idiomas
+
+1. Añadir el segundo idioma en `languages` con su `prefix` (por ejemplo `/es`).
+2. Añadir `lang` y `translationOf` a los artículos y pasar `alternates` a las plantillas para los
+   `hreflang`.
+3. Generar el segundo árbol de páginas bajo su prefijo con `STRINGS` de ese idioma.

@@ -1,0 +1,68 @@
+{
+  "id": "c0696625-c749-4ee5-851a-42519982eceb",
+  "slug": "comac-electric-plane-first-crewed-flight",
+  "title": "COMAC's electric passenger plane completes its first crewed flight",
+  "excerpt": "COMAC's CE-25A, with CATL batteries and 19 seats, flew with a crew for the first time on November 14 in Binzhou. Certification is still ahead.",
+  "titleAlt": "19 seats and 400 km of range: meet the CE-25A, the Chinese electric plane now flying with pilots",
+  "body": "The electric passenger plane China is preparing has now flown with people on board. The **COMAC CE-25A** completed its first crewed flight on November 14 in Binzhou, in Shandong province, with two pilots and a flight test engineer in the cockpit. It stayed in the air for 16 minutes and 38 seconds and covered 60.4 kilometers (37.5 miles), according to Spanish tech site [Genbeta](https://www.genbeta.com/internacional/china-da-paso-gigante-historia-aviacion-comercial-comac-estrena-su-primer-avion-pasajeros-electrico-tripulacion), which cites official information from China's civil aviation authority.\n\nThe team says all systems worked normally and the aircraft performed as expected.\n\n## What the CE-25A electric plane is\n\nCOMAC is China's state-owned maker of commercial aircraft, the company trying to take on Airbus and Boeing with its C919. The CE-25A plays in a different league: it is a small aircraft designed to link nearby cities. These are its announced figures:\n\n| Feature | Figure |\n|---|---|\n| Passengers | 19 |\n| Maximum takeoff weight | 10 tonnes |\n| Cruise speed | 300 km/h (186 mph) |\n| Cruise altitude | 2,400 meters (7,900 feet) |\n| Announced range | 400 km (250 miles) |\n\nIt is driven by ten ducted electric fans, five on each wing. The batteries were developed by **CATL**, the world's largest battery maker, together with COMAC and Shanghai Jiao Tong University, among other partners.\n\n## From autonomous flights to a pilot in the cockpit\n\nThe plane did not get here overnight. Its first flight, with nobody on board and in autonomous mode, took place on February 2, 2026. Since then it has completed 19 uncrewed validation flights. Flying with people is the logical step before the long tests any certification demands.\n\nThere is movement on that front too. The Civil Aviation Administration of China (CAAC) has accepted the type certificate application filed by COMAC. It is worth being clear: accepting the application only opens the evaluation process. The CE-25A is not yet allowed to carry paying passengers and does not fly any commercial route.\n\n## The battery, the big bottleneck\n\nThe challenge for electric aviation is weight. A plane needs a lot of energy in very little mass, and batteries still store far less energy per kilo than jet fuel.\n\nIn 2023 CATL unveiled a battery of up to 500 Wh/kg, a very high density by today's standards. It is not confirmed that this is the one the CE-25A uses. A year later its founder, Zeng Yuqun, said the company had already tested batteries in a four-tonne civil aircraft and set a goal for 2027 or 2028 of an eight-tonne plane with a range of 2,000 to 3,000 kilometers.\n\nThe same race for energy density is happening in cars. Stanford researchers, for example, are working on [lithium-sulfur batteries that are also around 500 Wh/kg](/stanford-lithium-sulfur-batteries-500-wh-kg/).\n\n## What it means for short flights\n\nWith 400 kilometers of range, a plane like this could cover regional hops such as those flown today by turboprops between islands or nearby cities, from Hawaii to the Greek islands or Scandinavia. These are the routes where savings on fuel and noise would make the most sense.\n\nElectricity has its own bill. A study published in 2018 in *Nature Energy* estimated that a global fleet of electric planes for flights of up to about 1,100 kilometers would need between 0.6% and 1.7% of the world's 2015 electricity consumption.\n\nThe Binzhou flight does not settle those questions, but it confirms that China is serious. While Western industry announces projects, COMAC and CATL are already logging real flight hours. As has happened with [Chinese electric carmakers such as BYD](/byd-level-3-autonomous-driving-test/), an edge in batteries can turn into an edge in the final product.\n\n**You may also like:** [BYD is now testing level 3 autonomous driving on open roads at 120 km/h](/byd-level-3-autonomous-driving-test/) · [Stanford brings 500 Wh/kg lithium-sulfur batteries closer, with no nickel or cobalt](/stanford-lithium-sulfur-batteries-500-wh-kg/) · [WhatsApp will strengthen its username key with six letters and numbers](/whatsapp-username-key-six-characters/)",
+  "status": "published",
+  "category": "tecnologia",
+  "tags": [
+    "COMAC",
+    "CATL",
+    "Electric aviation",
+    "China",
+    "Batteries"
+  ],
+  "author": "pablo-ibarra",
+  "cover": {
+    "src": "covers/2026/12/comac-electric-plane-first-crewed-flight.jpg",
+    "alt": "Illustration of a battery representing COMAC's CE-25A electric plane",
+    "caption": "",
+    "credit": "",
+    "motif": "battery"
+  },
+  "seo": {
+    "title": "COMAC electric plane makes first crewed flight",
+    "description": "COMAC's CE-25A electric plane, with 19 seats, CATL batteries and 400 km of range, completed its first crewed flight in China. What is still missing.",
+    "noindex": false,
+    "focusKeyword": "electric plane"
+  },
+  "sources": [
+    {
+      "name": "Genbeta",
+      "title": "China da un paso de gigante en la historia de la aviación comercial y COMAC estrena su primer avión de pasajeros eléctrico con tripulación",
+      "url": "https://www.genbeta.com/internacional/china-da-paso-gigante-historia-aviacion-comercial-comac-estrena-su-primer-avion-pasajeros-electrico-tripulacion"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many passengers does the COMAC CE-25A carry?",
+      "a": "It is designed for 19 passengers, with a maximum takeoff weight of 10 tonnes and an announced range of 400 kilometers (about 250 miles)."
+    },
+    {
+      "q": "Can it fly paying passengers yet?",
+      "a": "No. China's civil aviation authority has accepted the type certificate application, but that only opens the evaluation. The plane is still in testing."
+    },
+    {
+      "q": "Who makes its batteries?",
+      "a": "CATL, the world's largest battery maker, which developed the plane together with COMAC and Shanghai Jiao Tong University."
+    }
+  ],
+  "infographic": null,
+  "origin": "auto",
+  "sourceItemIds": [
+    "9b5fe8971c95b0ff"
+  ],
+  "socialText": {
+    "twitter": "COMAC's CE-25A electric plane has flown with a crew: 16 minutes and 60 km. 19 seats, CATL batteries and 400 km of range. #ElectricAviation #China",
+    "instagram": "China takes another step in electric aviation. COMAC's CE-25A completed its first crewed flight in Binzhou. It has 19 seats, ten electric fans and CATL batteries. Certification is still to come. #electricplane #comac #catl #china #tech #gotrends",
+    "facebook": "COMAC's electric passenger plane is now flying with pilots on board. Here are its numbers and what it still needs before commercial routes.",
+    "linkedin": "The COMAC CE-25A, a 19-seat regional electric plane with CATL batteries, completed its first crewed flight on November 14. The CAAC has accepted its type certificate application. Battery density remains the factor that will decide its commercial reach."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T15:51:47.957Z",
+  "updatedAt": "2026-12-05T15:51:47.957Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T15:51:47.569Z"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "ff30e620-d2cc-4424-ac1a-3cbe30859072",
+  "slug": "byd-level-3-autonomous-driving-test",
+  "title": "BYD is now testing level 3 autonomous driving on open roads at 120 km/h",
+  "excerpt": "The Chinese carmaker has started testing Denza N9 SUVs on public roads in China that can drive themselves on highways at 120 km/h, as the race with Tesla and Huawei heats up.",
+  "titleAlt": "Level 3 at 75 mph: BYD takes its self-driving system onto open roads",
+  "body": "**BYD** has taken another step in the race for the self-driving car. The company has started testing its **level 3 autonomous driving** system on **public roads in China**, with vehicles running at up to **120 km/h (75 mph)**, the top speed on the country's highways, according to Spanish EV site [Movilidad Eléctrica](https://movilidadelectrica.com/byd-conduccion-autonoma-nivel-3-120-km-h/).\n\n## Which cars are being tested\n\nThe test units are **Denza N9** SUVs, from the group's premium brand, fitted with a LiDAR sensor on the roof and a blue front cover that makes them easy to spot. The camouflage makes it impossible to tell whether they carry more sensors on the sides. BYD could use different setups depending on the body style, so tests with sedans, off-roaders or minivans could follow.\n\n## Level 2 versus level 3: the difference matters\n\nThe driver-assistance systems that steer cars on highways today are level 2: the driver must supervise at all times. At level 3, the system takes over driving under permitted conditions and the driver can take their hands off the wheel and their eyes off the road, although they must be ready to take back control when the car asks.\n\n## God's Eye, BYD's big bet\n\nIn China the system is called God's Eye; elsewhere, DiPilot. It combines cameras and radar, with versions that add one or three LiDAR sensors. BYD says it develops the level 3 components in-house: chips, algorithms and vehicle architecture. At the 2026 Guangzhou Auto Show it also showed the FCB Ti 9 SUV, with a folding steering wheel designed for the era of levels 3 and 4.\n\nThe figures the company provides give an idea of the scale of the effort:\n\n- More than 100 billion yuan, about $14 billion, committed to autonomous driving.\n- More than 5,000 specialists working on it.\n- According to BYD, its assistance technology cut the accident rate of a fleet of three million vehicles to one sixth of that of human drivers. This is the company's own figure, without independent verification.\n\n## The competition in China\n\nBYD is not alone. Stelato, linked to BAIC and Huawei, started public tests at 120 km/h in mid-November 2026 with the V8 minivan, which uses Huawei's Qiankun ADS 5.0 system and four LiDARs. At the end of 2025, Deepal and BAIC received the first conditional permits to test on public roads, limited to areas of Chongqing and Beijing and with speed restrictions.\n\n## And when in Europe or the US?\n\nChina is moving fast on level 3 autonomous driving, and BYD wants to get there before Tesla. In Europe the rules are stricter and these systems will take longer to roll out, and BYD barely sells cars in the US. But if BYD manages to validate its technology at home, it will have a strong argument for its cars in the rest of the world. The key will be whether its safety data is confirmed independently.\n\n**You may also like:** [Musk admits a defect in the HW3 chip of about 4 million Teslas: what it means for owners](/tesla-hw3-chip-defect-musk/) · [BYD's European factory in Hungary slips to 2027 after another top-level meeting](/byd-hungary-factory-szeged-2027/) · [COMAC's electric passenger plane completes its first crewed flight](/comac-electric-plane-first-crewed-flight/)",
+  "status": "published",
+  "category": "coches-electricos",
+  "tags": [
+    "BYD",
+    "Autonomous driving",
+    "Level 3",
+    "Denza",
+    "China"
+  ],
+  "author": "marta-llorente",
+  "cover": {
+    "src": "covers/2026/12/byd-level-3-autonomous-driving-test.jpg",
+    "alt": "Electric SUV with a roof-mounted LiDAR sensor driving on a highway",
+    "caption": "",
+    "credit": "",
+    "motif": "car"
+  },
+  "seo": {
+    "title": "BYD tests level 3 autonomous driving in China",
+    "description": "BYD is testing level 3 autonomous driving at 120 km/h on Chinese roads with Denza N9 SUVs. What level 3 means, its God's Eye system and the rivalry with Huawei.",
+    "noindex": false,
+    "focusKeyword": "BYD"
+  },
+  "sources": [
+    {
+      "name": "Movilidad Eléctrica",
+      "title": "BYD acelera para adelantar a Tesla: ya prueba en carretera abierta su conducción autónoma sin manos a 120 km/h",
+      "url": "https://movilidadelectrica.com/byd-conduccion-autonoma-nivel-3-120-km-h/"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is level 3 autonomous driving?",
+      "a": "The car drives itself under permitted conditions and the driver can stop paying attention to the road, but must take back control when the system asks."
+    },
+    {
+      "q": "What is BYD's system called?",
+      "a": "God's Eye in China and DiPilot in other markets."
+    }
+  ],
+  "infographic": null,
+  "origin": "auto",
+  "sourceItemIds": [
+    "074a8604242a0af6"
+  ],
+  "socialText": {
+    "twitter": "BYD is testing level 3 autonomous driving on public roads in China at 120 km/h (75 mph) with Denza N9 SUVs. Hands off the wheel, eyes off the road. #BYD #autonomousdriving",
+    "instagram": "BYD is already testing level 3 autonomous driving in China at 120 km/h. The Denza N9 SUVs carry a roof LiDAR and the brand says it is spending more than 100 billion yuan on the technology. #BYD #selfdriving #EV #China #tech #cars",
+    "facebook": "BYD is testing its level 3 autonomous driving on open roads. We explain what it means, how its God's Eye system works and where the race in China stands.",
+    "linkedin": "BYD starts level 3 trials on public roads in China at 120 km/h, with more than 5,000 specialists and 100 billion yuan at stake. China is speeding up on autonomy while Europe moves ahead with a more cautious regulatory framework."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:37.644Z",
+  "updatedAt": "2026-12-05T11:26:19.432Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:37.477Z"
+}

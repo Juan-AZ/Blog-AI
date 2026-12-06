@@ -425,14 +425,14 @@ export function breadcrumbs(items, site = {}) {
 }
 
 function shareLinks(site, url, title, slug = '') {
-  const t = encodeURIComponent(title);
+  const encTitle = encodeURIComponent(title);
   const u = (net) => encodeURIComponent(utmUrl(url, { source: net, medium: 'share', campaign: slug }));
   const links = [
-    { net: 'x', name: 'X', href: `https://x.com/intent/post?text=${t}&url=${u('x')}` },
+    { net: 'x', name: 'X', href: `https://x.com/intent/post?text=${encTitle}&url=${u('x')}` },
     { net: 'linkedin', name: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u('linkedin')}` },
     { net: 'facebook', name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u('facebook')}` },
-    { net: 'whatsapp', name: 'WhatsApp', href: `https://wa.me/?text=${t}%20${u('whatsapp')}` },
-    { net: 'telegram', name: 'Telegram', href: `https://t.me/share/url?url=${u('telegram')}&text=${t}` },
+    { net: 'whatsapp', name: 'WhatsApp', href: `https://wa.me/?text=${encTitle}%20${u('whatsapp')}` },
+    { net: 'telegram', name: 'Telegram', href: `https://t.me/share/url?url=${u('telegram')}&text=${encTitle}` },
   ];
   return html`<div class="share" aria-label="${t(site, 'share')}"><strong>${t(site, 'shareColon')}</strong>${links.map((l) => html`<a href="${l.href}" data-net="${l.net}" rel="noopener noreferrer nofollow" target="_blank">${l.name}</a>`)}</div>`;
 }

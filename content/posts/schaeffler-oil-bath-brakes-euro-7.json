@@ -1,0 +1,70 @@
+{
+  "id": "b809b2e7-1da3-4a41-9137-4b32c3a60263",
+  "slug": "schaeffler-oil-bath-brakes-euro-7",
+  "title": "Brakes sealed in oil: Schaeffler's bet to meet Euro 7 without shedding dust",
+  "excerpt": "Euro 7 limits the particles brakes give off for the first time. Schaeffler proposes a sealed, oil-cooled multi-disc brake that keeps the dust in, although it will cost more.",
+  "titleAlt": "Schaeffler seals brakes in oil to end the dust Euro 7 is now watching",
+  "body": "A car's pollution does not only come out of the exhaust pipe. Brakes also give off **fine particles** every time the pad rubs the disc, and the new European **Euro 7** standard limits them for the first time. One of Germany's big suppliers, **Schaeffler**, already has an answer: a brake sealed in oil that keeps the dust in. Spanish sites [Motorpasión](https://www.motorpasion.com/industria/fabricante-aleman-acaba-reinventar-frenos-para-poder-cumplir-norma-euro-7-eso-significa-coches-caros) and [Xataka](https://www.xataka.com/movilidad/fabricante-aleman-ha-reinventado-frenos-para-cumplir-euro-7-consecuencia-coches-caros) explain how it works.\n\n## Why Euro 7 looks at brakes\n\nWith Euro 7 now in force, conventional disc brakes, exposed to the air, are close to their limit. All the dust they generate ends up in the environment, and the standard requires it to be controlled. This also affects **electric cars**: although they have no exhaust, they still brake and wear down pads and tires.\n\n## How Schaeffler's brake works\n\nThe proposal is an **oil-bath multi-disc brake**, based on the principle of a multi-plate clutch:\n\n- Steel discs and pads work inside a sealed, oil-cooled housing.\n- Friction between the discs turns the energy of motion into heat, as in any brake.\n- Because it is closed, the dust does not escape, not even during maintenance or a wheel change.\n\nSchaeffler highlights other advantages: protection against corrosion, a more stable friction coefficient and less noise, especially at low speed.\n\n## The challenge: getting the heat out\n\nA closed system holds more heat than a ventilated disc. To solve this, the test unit includes a thermal management circuit with suction pumps and heat exchangers. Schaeffler has tested it on its *Innovation Taxi*, a modified Audi R8 LMS GT2 that ran during the 2026 DTM season at the Nürburgring, although no results have been published.\n\nThe end goal is to integrate the brake, actuator and lubrication and cooling circuit into a compact electric axle, which would also reduce the car's unsprung mass.\n\n## The price of cleaner air\n\nNeither Schaeffler nor the sources have given cost figures. But the factors that drive it up are clear: the hydraulic cooling circuit, managing the lubricant so it does not lose effectiveness in the cold, and the durability of fluids and friction materials. It is likely to cost considerably more than a conventional disc and caliper, and that will show, even if only slightly, in the price of new cars.\n\n## The role of regenerative braking\n\nIn an electric car, much of the slowing down is done by the motor, which recovers energy and barely uses the friction brakes. That is the big advantage electric cars have under Euro 7. Even so, mechanical brakes are still essential for emergency stops and long descents, so the problem does not disappear.\n\n## A quiet change we will all pay for\n\nEuro 7 is pushing the industry to solve a form of pollution almost nobody noticed. Solutions like Schaeffler's show it is technically possible, but also that it has a cost. For drivers the consequence will be twofold: cleaner air in cities and slightly more expensive cars. And one more argument for electrification, which naturally reduces brake use. Regulators outside Europe, including in the US, are also studying non-exhaust emissions, so the issue is unlikely to stay European for long.\n\n**You may also like:** [Musk admits a defect in the HW3 chip of about 4 million Teslas: what it means for owners](/tesla-hw3-chip-defect-musk/) · [Musk says Tesla's FSD will get the green light across Europe this December](/tesla-fsd-europe-approval-december/) · [Madrid lets residents keep driving their oldest cars for another year as air quality holds](/madrid-older-cars-low-emission-zone/)",
+  "status": "published",
+  "category": "coches-electricos",
+  "tags": [
+    "Euro 7",
+    "Schaeffler",
+    "Brakes",
+    "Emissions",
+    "Electric cars"
+  ],
+  "author": "marta-llorente",
+  "cover": {
+    "src": "covers/2026/12/schaeffler-oil-bath-brakes-euro-7.jpg",
+    "alt": "Technical illustration of a sealed, oil-cooled multi-disc brake",
+    "caption": "",
+    "credit": "",
+    "motif": "brake"
+  },
+  "seo": {
+    "title": "Euro 7 and brakes: Schaeffler's oil-bath system",
+    "description": "Euro 7 limits brake particles for the first time. Here is how Schaeffler's oil-bath brake works and why it will make new cars more expensive.",
+    "noindex": false,
+    "focusKeyword": "Euro 7"
+  },
+  "sources": [
+    {
+      "name": "Xataka",
+      "title": "Un fabricante alemán ha reinventado los frenos para cumplir con Euro 7. La consecuencia: coches más caros",
+      "url": "https://www.xataka.com/movilidad/fabricante-aleman-ha-reinventado-frenos-para-cumplir-euro-7-consecuencia-coches-caros"
+    },
+    {
+      "name": "Motorpasión",
+      "title": "Un fabricante alemán acaba de reinventar los frenos para poder cumplir con la norma Euro 7. Y eso significa coches más caros",
+      "url": "https://www.motorpasion.com/industria/fabricante-aleman-acaba-reinventar-frenos-para-poder-cumplir-norma-euro-7-eso-significa-coches-caros"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Euro 7 affect electric cars?",
+      "a": "Yes. Besides the exhaust, it limits brake particles, which electric cars also produce, although regenerative braking greatly reduces how much they use their brakes."
+    },
+    {
+      "q": "How much will the oil-bath brake cost?",
+      "a": "There are no public figures. It is expected to be considerably more expensive than a conventional disc brake because of its cooling circuit."
+    }
+  ],
+  "infographic": null,
+  "origin": "auto",
+  "sourceItemIds": [
+    "3700742e060493ef",
+    "0d7846e3569c284d"
+  ],
+  "socialText": {
+    "twitter": "Euro 7 limits brake dust for the first time. Schaeffler answers with a multi-disc brake sealed in oil that keeps particles in. The price? Slightly more expensive cars. #Euro7 #cars",
+    "instagram": "Brakes pollute too. The Euro 7 standard limits the particles they shed for the first time, and Schaeffler proposes a brake sealed in an oil bath. Less dust and less noise, but more cost. #Euro7 #brakes #cars #EV #engineering #emissions",
+    "facebook": "Did you know brakes pollute too? We explain Schaeffler's oil-bath brake for Euro 7 and why it will make cars more expensive.",
+    "linkedin": "Euro 7 brings emissions regulation to brakes. Schaeffler's sealed multi-disc brake shows the challenge can be solved technically, but at an extra cost the industry will have to pass on or absorb."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:25.203Z",
+  "updatedAt": "2026-12-05T11:26:19.468Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:25.017Z"
+}

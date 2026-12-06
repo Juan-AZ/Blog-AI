@@ -1,0 +1,78 @@
+{
+  "id": "f1ce2504-06e2-48e7-9ab3-a53760681708",
+  "slug": "eu-accuses-meta-scam-ads-dsa",
+  "title": "EU accuses Meta of failing to protect Facebook and Instagram users from scam ads",
+  "excerpt": "The European Commission has preliminarily found that Meta breaches the Digital Services Act on advertising scams. The fine could reach 6% of its global turnover.",
+  "titleAlt": "Scam ads on Facebook and Instagram: the EU opens a new front against Meta under the DSA",
+  "body": "The **European Commission** has preliminarily concluded that **Meta** does not do enough to protect **Facebook and Instagram** users from **scam ads**. The accusation, first reported by Spanish tech site [Xataka](https://www.xataka.com/legislacion-y-derechos/bruselas-acusa-a-meta-no-proteger-a-usuarios-facebook-e-instagram-frente-a-anuncios-fraudulentos), is based on the **Digital Services Act (DSA)**, which requires large platforms to assess the risks to European users and take steps to reduce them.\n\nThese are preliminary findings: there is no fine yet and Meta can defend itself before a final decision.\n\n## What Brussels says Meta gets wrong\n\nThe Commission does not point to specific ads but to the way Meta assesses and fights the risk of fraud. Its main complaints are:\n\n- Failing to assess the seriousness of the problem correctly.\n- Failing to act against certain fraud tactics, such as ads generated or manipulated with AI that impersonate public figures to promise investment returns.\n- Failing to respond diligently to user reports.\n\nBrussels says it found millions of misleading ads that racked up billions of impressions in the EU.\n\n## The fine Meta could face\n\nIf the findings are confirmed, the DSA allows fines of up to 6% of annual global turnover. With revenue of more than $200 billion in 2025, the maximum could exceed $12 billion.\n\n[[infografia]]\n\n## Meta's response\n\nThe company firmly rejects the findings. It says that in the past year it removed 16 million accounts linked to scams and 159 million ads, that it verifies advertisers and that it works with the police.\n\n## Not the first front against Meta\n\nIn 2025, a Reuters investigation based on internal documents reported that Meta estimated about 10% of its 2024 revenue came from ads for scams and banned products, a figure the company called exaggerated.\n\nOn November 30, 2026, the Commission also accepted Meta's commitments to simplify reporting illegal content and appealing moderation decisions: reporting a fraudulent post will go from 11 to 20 clicks to just two, and Meta has four months to roll it out. The company has also received another preliminary finding over the addictive design of its apps. European consumer group BEUC welcomed the action but wants other large platforms watched too.\n\n## What you can do as a user\n\nWhile the case runs its course, the golden rule still applies: be wary of any ad that uses a celebrity's face to promise quick profits. They are one of the most common scams on social media. If you see one, report it from the platform itself; with the changes Meta has committed to, that should get easier in the coming months.\n\n**You may also like:** [WhatsApp will strengthen its username key with six letters and numbers](/whatsapp-username-key-six-characters/) · [COMAC's electric passenger plane completes its first crewed flight](/comac-electric-plane-first-crewed-flight/) · [TSMC adds $100 billion to its Arizona complex, lifting its investment to $265 billion](/tsmc-arizona-investment-265-billion/)",
+  "status": "published",
+  "category": "tecnologia",
+  "tags": [
+    "Meta",
+    "European Commission",
+    "DSA",
+    "Scams",
+    "Facebook"
+  ],
+  "author": "pablo-ibarra",
+  "cover": {
+    "src": "covers/2026/12/eu-accuses-meta-scam-ads-dsa.jpg",
+    "alt": "Phone showing a suspicious ad on a social network next to a warning shield",
+    "caption": "",
+    "credit": "",
+    "motif": "law"
+  },
+  "seo": {
+    "title": "EU accuses Meta over scam ads on Facebook",
+    "description": "The European Commission accuses Meta of failing to stop scam ads on Facebook and Instagram. What Brussels says is wrong, the possible fine and Meta's reply.",
+    "noindex": false,
+    "focusKeyword": "Meta"
+  },
+  "sources": [
+    {
+      "name": "Xataka",
+      "title": "Bruselas acusa a Meta de no proteger a los usuarios de Facebook e Instagram frente a los anuncios fraudulentos",
+      "url": "https://www.xataka.com/legislacion-y-derechos/bruselas-acusa-a-meta-no-proteger-a-usuarios-facebook-e-instagram-frente-a-anuncios-fraudulentos"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Has Meta been fined yet?",
+      "a": "No. These are preliminary findings by the European Commission; Meta can defend itself before a final decision."
+    },
+    {
+      "q": "How big could the fine be?",
+      "a": "The Digital Services Act allows fines of up to 6% of annual global turnover, which in Meta's case could exceed $12 billion."
+    }
+  ],
+  "infographic": {
+    "title": "What Meta says it removed in the past year",
+    "unit": "million",
+    "source": "Meta, via Xataka",
+    "items": [
+      {
+        "label": "Scam-linked accounts",
+        "value": 16
+      },
+      {
+        "label": "Ads removed",
+        "value": 159
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "f195d9489c013c74"
+  ],
+  "socialText": {
+    "twitter": "The European Commission accuses Meta of failing to protect Facebook and Instagram users from scam ads. The fine could reach 6% of its global turnover. #Meta #DSA",
+    "instagram": "Brussels accuses Meta of failing to stop scam ads on Facebook and Instagram, including AI-made ads that impersonate celebrities. It is a preliminary finding and Meta rejects it. Always be wary of promises of easy money. #Meta #scams #security #DSA #socialmedia #EU",
+    "facebook": "The European Commission accuses Meta of failing to protect users from scam ads. Here is what Brussels says is wrong, the possible fine and how to protect yourself.",
+    "linkedin": "The European Commission is targeting how Meta manages the risk of advertising scams under the DSA. A case that could shape how large platforms must assess fraud that uses AI-generated content."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:31.942Z",
+  "updatedAt": "2026-12-05T11:26:19.427Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:31.774Z"
+}

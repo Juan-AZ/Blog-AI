@@ -1,0 +1,84 @@
+{
+  "id": "5ce72a47-7243-4d42-8999-0076f4703751",
+  "slug": "madrid-older-cars-low-emission-zone",
+  "title": "Madrid lets residents keep driving their oldest cars for another year as air quality holds",
+  "excerpt": "Madrid expects to meet the EU limit for nitrogen dioxide for a fifth year in a row, so about 11,300 residents' cars without an emissions sticker keep their permit to drive.",
+  "titleAlt": "Madrid gives residents' most polluting cars one more year: who can still drive",
+  "body": "Good news for about **11,300 drivers in Madrid**. Madrid City Council expects to meet the EU annual limit for nitrogen dioxide (NO2) in 2026 for the **fifth year in a row**. Thanks to that, **cars without an environmental sticker that belong to registered residents** of the Spanish capital can keep driving without fines, as the city's bylaw allows. Spanish sites [Xataka](https://www.xataka.com/movilidad/madrid-prorroga-circulacion-coches-etiqueta-capital-cumplira-quinto-ano-consecutivo-europa) and [Motorpasión](https://www.motorpasion.com/industria/madrid-permitira-que-coches-etiqueta-sigan-circulando-capital-cumplimos-quinto-ano-consecutivo-europa) reported it based on city data.\n\nIn Spain, the traffic authority (DGT) gives every car a sticker according to its emissions. The oldest gasoline and diesel cars get none, and Madrid's low-emission zone restricts them.\n\n## Who exactly it affects\n\nThe measure is very specific. Since the change to the Sustainable Mobility Bylaw approved in March, residents' vehicles without a sticker can drive as long as the city meets EU air quality limits. According to the council, there are about **11,309 vehicles**, around **1% of the fleet** in Madrid.\n\nThe permit is not open-ended: it holds while the directive is met and is renewed year by year. In other words, it depends on what the monitoring stations measure, not just on the age of the car.\n\n## What the air quality data in Madrid shows\n\nThe benchmark limit is the one in Directive 2008/50/EC: 40 micrograms of NO2 per cubic meter as an annual average. According to the council:\n\n- In November no station exceeded 31 µg/m³, and some came close to 20.\n- That month recorded the lowest NO2 level on record for a November.\n\nNO2 comes mainly from high-temperature combustion in traffic, especially diesel engines, as well as boilers and industry.\n\n## The challenge coming in 2030\n\nThe relief may not last long. The new Directive (EU) 2024/2881 cuts the annual NO2 limit from 40 to 20 µg/m³ from 2030. On current data, only 10 of Madrid's 24 stations would meet that threshold.\n\n[[infografia]]\n\nEnvironmental group Ecologistas en Acción also points out that in 2025 the legal limits for four pollutants were exceeded: NO2, PM10 and PM2.5 particles, and ozone.\n\n## From court rulings to five years of compliance\n\nMadrid exceeded NO2 limits between 2010 and 2021. The EU Court of Justice ruled against Spain for systematic breaches in Madrid and Barcelona between 2010 and 2018, although without a financial penalty. The European Environment Agency estimates that 34,000 deaths in the EU could have been avoided in 2023 if WHO recommendations had been met, and warns that there is no level of NO2 that can be considered harmless.\n\n## What it shows about Europe's clean air rules\n\nFor owners of these cars in Madrid, the extension is breathing room, not a pardon. With the limit that takes effect in 2030, these exceptions are likely to be reviewed. Many European cities face the same squeeze, from Paris to Milan, and the pattern is similar everywhere: low-emission zones tighten step by step, and older combustion cars run out of road. For anyone planning to change cars, a used electric or plug-in hybrid offers peace of mind for years.\n\n**You may also like:** [Musk admits a defect in the HW3 chip of about 4 million Teslas: what it means for owners](/tesla-hw3-chip-defect-musk/) · [Musk says Tesla's FSD will get the green light across Europe this December](/tesla-fsd-europe-approval-december/) · [BYD is now testing level 3 autonomous driving on open roads at 120 km/h](/byd-level-3-autonomous-driving-test/)",
+  "status": "published",
+  "category": "coches-electricos",
+  "tags": [
+    "Madrid",
+    "Emissions stickers",
+    "Air quality",
+    "NO2",
+    "Low-emission zones"
+  ],
+  "author": "alvaro-serrano",
+  "cover": {
+    "src": "covers/2026/12/madrid-older-cars-low-emission-zone.jpg",
+    "alt": "Traffic on a Madrid street under a clear sky",
+    "caption": "",
+    "credit": "",
+    "motif": "sign"
+  },
+  "seo": {
+    "title": "Madrid: older cars can keep driving another year",
+    "description": "Madrid meets the EU NO2 limit for a fifth year, so residents' cars without an emissions sticker can keep driving. Who qualifies, the data and the 2030 test.",
+    "noindex": false,
+    "focusKeyword": "Madrid"
+  },
+  "sources": [
+    {
+      "name": "Xataka",
+      "title": "Madrid prorroga la circulación de los coches sin etiqueta por la capital: \"Cumplirá por quinto año consecutivo con Europa\"",
+      "url": "https://www.xataka.com/movilidad/madrid-prorroga-circulacion-coches-etiqueta-capital-cumplira-quinto-ano-consecutivo-europa"
+    },
+    {
+      "name": "Motorpasión",
+      "title": "Madrid permitirá que los coches sin etiqueta sigan circulando por la capital: \"Cumplimos por quinto año consecutivo con Europa\"",
+      "url": "https://www.motorpasion.com/industria/madrid-permitira-que-coches-etiqueta-sigan-circulando-capital-cumplimos-quinto-ano-consecutivo-europa"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which cars without an emissions sticker can drive in Madrid?",
+      "a": "Those of people registered as residents of the city, as long as Madrid meets EU air quality limits. There are about 11,309 such vehicles."
+    },
+    {
+      "q": "What is the EU limit for NO2?",
+      "a": "Today it is an annual average of 40 µg/m³. From 2030 it will fall to 20 µg/m³ under Directive (EU) 2024/2881."
+    }
+  ],
+  "infographic": {
+    "title": "Madrid stations that would meet the 2030 NO2 limit",
+    "unit": "stations",
+    "source": "Xataka, with city data",
+    "items": [
+      {
+        "label": "Would meet 20 µg/m³",
+        "value": 10
+      },
+      {
+        "label": "Would not meet it",
+        "value": 14
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "eea0a75cd2a14a74",
+    "475a959d9a99e188"
+  ],
+  "socialText": {
+    "twitter": "Madrid meets the EU NO2 limit for a fifth year: residents' cars without an emissions sticker (about 11,300) can keep driving. The real test comes in 2030. #Madrid #AirQuality",
+    "instagram": "Madrid residents' oldest cars can keep driving for another year. The city expects to meet the EU NO2 limit for a fifth year in a row. But in 2030 the limit is cut in half. #Madrid #mobility #airquality #cars #lowemissionzones #Europe",
+    "facebook": "How do European cities phase out their most polluting cars? Madrid's case: who can keep driving, what the pollution data says and what changes in 2030.",
+    "linkedin": "Madrid has met the EU NO2 limit for five years running, which keeps an exception alive for 11,309 vehicles without an emissions sticker. The real challenge is 2030: under the new 20 µg/m³ limit, only 10 of its 24 stations would comply today."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:39.012Z",
+  "updatedAt": "2026-12-05T11:26:19.450Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:38.824Z"
+}

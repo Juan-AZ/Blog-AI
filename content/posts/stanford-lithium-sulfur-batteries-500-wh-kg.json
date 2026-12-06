@@ -1,0 +1,82 @@
+{
+  "id": "6c630f7f-f973-4e91-ae3e-7c1dde90b44e",
+  "slug": "stanford-lithium-sulfur-batteries-500-wh-kg",
+  "title": "Stanford brings 500 Wh/kg lithium-sulfur batteries closer, with no nickel or cobalt",
+  "excerpt": "Two simple techniques, a vacuum treatment for sulfur and high-speed milling, improve solid-state lithium-sulfur batteries by 25%. They promise more energy at half the cost.",
+  "titleAlt": "500 Wh/kg batteries without nickel or cobalt: Stanford's lithium-sulfur breakthrough",
+  "body": "**Lithium-sulfur** batteries have been pitched for years as the big alternative to today's lithium-ion cells: they use plentiful, cheap materials and promise much more energy per kilo. Now researchers at **Stanford University** and the **SLAC** national laboratory have found two relatively simple techniques that bring them a little closer to electric cars, as reported by Spanish EV site [Forococheselectricos](https://forococheselectricos.com/noticias/stanford-baterias-solidas-litio-azufre-500-wh-kg-20261204-43036.html) based on information published by Stanford.\n\n## Two simple tricks for an old problem\n\nThe team worked with **solid-electrolyte** lithium-sulfur batteries and applied two improvements:\n\n1. **Vacuum treatment of the sulfur.** In contact with air and moisture, sulfur forms a thin oxide layer that makes it harder for electrons to pass. Treating it in a vacuum for 48 hours removes that layer.\n2. High-speed milling of the cathode. It improves the interaction between the material's components and makes it easier for lithium ions to move.\n\nWith both techniques, performance improves by around 25% compared with earlier experimental designs, and about 90% of the sulfur takes part in charging and discharging.\n\n## The numbers that make it interesting\n\nThe energy density comparison, according to the published estimates, is striking:\n\n[[infografia]]\n\n- About 500 Wh/kg for these new cells.\n- About 400 Wh/kg for earlier lithium-sulfur designs.\n- Around 250 Wh/kg for the best lithium-ion batteries today.\n\nOn top of that, replacing nickel and cobalt with sulfur could cut the cost per kWh by 50%. On paper, that would allow cars with about 1,000 km (620 miles) of range without a significant increase in weight.\n\n## The open challenges for lithium-sulfur\n\nIt is worth not getting ahead of ourselves. The estimates themselves show this chemistry's Achilles' heel:\n\n- Durability: a 20% loss of capacity is expected after about 500 cycles, against around 2,000 cycles for many current lithium-ion batteries.\n- Dendrites: lithium filaments can form and cause short circuits.\n- Industrial scale: taking these lab processes into a factory is another challenge.\n\nThere is, therefore, no timeline for commercialization.\n\n## The race for the battery of the future\n\nThe industry wants batteries that store more energy, cost less and depend less on expensive materials or tricky supply chains, such as nickel and cobalt. Lithium-sulfur fits that goal because of its raw materials, but it carries lifespan problems that have so far kept it in the lab.\n\n## A step, not the finish line\n\nThis advance will not change the battery in your next car, but it does show where the next generation may go. If durability is solved, lithium-sulfur could make electric cars cheaper and greatly extend their range. In the meantime, lithium-ion batteries, and LFP cells in particular, will remain the dominant choice for the next few years.\n\n**You may also like:** [COMAC's electric passenger plane completes its first crewed flight](/comac-electric-plane-first-crewed-flight/) · [Musk admits a defect in the HW3 chip of about 4 million Teslas: what it means for owners](/tesla-hw3-chip-defect-musk/) · [Musk says Tesla's FSD will get the green light across Europe this December](/tesla-fsd-europe-approval-december/)",
+  "status": "published",
+  "category": "coches-electricos",
+  "tags": [
+    "Batteries",
+    "Lithium-sulfur",
+    "Stanford",
+    "Solid-state batteries",
+    "Range"
+  ],
+  "author": "marta-llorente",
+  "cover": {
+    "src": "covers/2026/12/stanford-lithium-sulfur-batteries-500-wh-kg.jpg",
+    "alt": "Battery cell prototypes in a lab with sulfur",
+    "caption": "",
+    "credit": "",
+    "motif": "battery"
+  },
+  "seo": {
+    "title": "Lithium-sulfur batteries: Stanford's advance",
+    "description": "Stanford and SLAC researchers improve solid-state lithium-sulfur batteries by 25%. Up to 500 Wh/kg at half the cost, but durability is still a hurdle.",
+    "noindex": false,
+    "focusKeyword": "lithium-sulfur"
+  },
+  "sources": [
+    {
+      "name": "Forococheselectricos",
+      "title": "Sin níquel ni cobalto: este avance permite diseñar baterías de 500 Wh/kg a mitad de precio",
+      "url": "https://forococheselectricos.com/noticias/stanford-baterias-solidas-litio-azufre-500-wh-kg-20261204-43036.html"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the advantage of lithium-sulfur batteries?",
+      "a": "They use sulfur, which is plentiful and cheap, instead of nickel and cobalt, and they can store much more energy per kilo."
+    },
+    {
+      "q": "When will they reach cars?",
+      "a": "There is no date. First they must solve their shorter lifespan, dendrite formation and production at industrial scale."
+    }
+  ],
+  "infographic": {
+    "title": "Estimated energy density",
+    "unit": "Wh/kg",
+    "source": "Stanford, via Forococheselectricos",
+    "items": [
+      {
+        "label": "Best current lithium-ion",
+        "value": 250
+      },
+      {
+        "label": "Earlier lithium-sulfur",
+        "value": 400
+      },
+      {
+        "label": "Stanford lithium-sulfur",
+        "value": 500
+      }
+    ]
+  },
+  "origin": "auto",
+  "sourceItemIds": [
+    "85e37548f1511df1"
+  ],
+  "socialText": {
+    "twitter": "Stanford improves solid-state lithium-sulfur batteries by 25%: up to 500 Wh/kg, no nickel or cobalt and half the cost. The challenge: durability. #batteries #EV",
+    "instagram": "500 Wh/kg batteries without nickel or cobalt. Stanford and SLAC researchers improve lithium-sulfur cells with two simple techniques. They could give 1,000 km of range, but they still lose capacity too fast. #batteries #EV #science #Stanford #range #innovation",
+    "facebook": "Batteries with twice the energy at half the price? We explain Stanford's lithium-sulfur advance and why it will not reach your car yet.",
+    "linkedin": "Stanford and SLAC raise the potential of solid-state lithium-sulfur batteries to about 500 Wh/kg with a cost per kWh 50% lower. Durability, around 500 cycles, remains the barrier to industrialization."
+  },
+  "social": {},
+  "createdAt": "2026-12-05T11:09:30.597Z",
+  "updatedAt": "2026-12-05T11:26:19.473Z",
+  "publishAt": null,
+  "publishedAt": "2026-12-05T11:09:30.433Z"
+}

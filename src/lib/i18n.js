@@ -264,7 +264,14 @@ export function intlLocale(site) {
 export function formatDate(site, input, zonedParts) {
   const date = input instanceof Date ? input : new Date(input);
   if (Number.isNaN(date.getTime())) return '';
-  const p = zonedParts(date, site?.timezone || 'Europe/Madrid');
+  // Sin función de zona horaria (o si falla), se usa la fecha en UTC para no romper la página.
+  let p = null;
+  try {
+    if (typeof zonedParts === 'function') p = zonedParts(date, site?.timezone || 'Europe/Madrid');
+  } catch {
+    p = null;
+  }
+  if (!p) p = { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
   const l = langOf(site);
   return l === 'en' ? `${MONTHS.en[p.month - 1]} ${p.day}, ${p.year}` : `${p.day} de ${MONTHS.es[p.month - 1]} de ${p.year}`;
 }
