@@ -30,7 +30,7 @@ export const bluesky = {
       $type: 'app.bsky.feed.post',
       text: this.compose(post),
       createdAt: new Date().toISOString(),
-      langs: ['es'],
+      langs: ['en'],
       embed: { $type: 'app.bsky.embed.external', external: { uri: url, title: post.title, description: post.excerpt || '' } },
     };
     const data = await requestJson(`${service}/xrpc/com.atproto.repo.createRecord`, {
@@ -51,7 +51,7 @@ export const telegram = {
   },
   compose(post, url) {
     const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-    return `<b>${esc(post.title)}</b>\n\n${esc(fitText(post.excerpt || '', 600))}\n\n<a href="${esc(url)}">Leer el artículo</a>`;
+    return `<b>${esc(post.title)}</b>\n\n${esc(fitText(post.excerpt || '', 600))}\n\n<a href="${esc(url)}">Read the full story</a>`;
   },
   async publish(post, url) {
     const data = await requestJson(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
@@ -87,7 +87,7 @@ export const instagram = {
   },
   compose(post, url) {
     const text = post.socialText?.instagram || `${post.title}\n\n${post.excerpt || ''}`;
-    return fitText(`${text}\n\nLee el artículo completo en el enlace de la bio. ${url}`, 2100);
+    return fitText(`${text}\n\nRead the full story at the link in bio. ${url}`, 2100);
   },
   async publish(post, url, ctx) {
     if (!ctx?.imageUrl) throw new Error('Instagram necesita una imagen pública (portada del artículo)');

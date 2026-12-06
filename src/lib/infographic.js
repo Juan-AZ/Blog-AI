@@ -6,11 +6,18 @@
 import { escapeXml } from './html.js';
 import { coverPalette, wrapTitle } from './cover.js';
 
-function formatNumber(value) {
+function formatNumber(value, locale = 'en-US') {
   const abs = Math.abs(value);
   const digits = abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
-  return new Intl.NumberFormat('es-ES', { maximumFractionDigits: digits }).format(value);
+  try {
+    return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+  } catch {
+    return String(value);
+  }
 }
+
+/** Textos de la infografía por idioma ('en' o 'es'). */
+const INFO_TEXT = { en: { data: 'Key figures', source: 'Source', locale: 'en-US' }, es: { data: 'Datos clave', source: 'Fuente', locale: 'es-ES' } };
 
 /**
  * Infografía con el mismo estándar visual que las portadas ("ilustración temática"):
@@ -21,7 +28,8 @@ function formatNumber(value) {
  * @param {string} siteName nombre del sitio para la firma
  * @returns {string} SVG
  */
-export function renderInfographicSvg(data, color = '#4338ca', categorySlug = '', siteName = 'GoTrends') {
+export function renderInfographicSvg(data, color = '#4338ca', categorySlug = '', siteName = 'GoTrends', lang = 'en') {
+  const L = INFO_TEXT[lang] || INFO_TEXT.en;
   const items = (Array.isArray(data?.items) ? data.items : [])
     .filter((i) => i && Number.isFinite(Number(i.value)))
     .slice(0, 12)
@@ -30,11 +38,11 @@ export function renderInfographicSvg(data, color = '#4338ca', categorySlug = '',
   const width = 800;
   const barHeight = 30;
   const gap = 18;
-  const titleLines = wrapTitle(String(data?.title || 'Datos clave'), 46, 3);
+  const titleLines = wrapTitle(String(data?.title || L.data), 46, 3);
   const top = 92 + titleLines.length * 32;
   const labelWidth = 250;
   // Se reserva a la derecha el ancho del valor más largo para que nunca se salga del lienzo.
-  const longestValue = Math.max(...items.map((i) => `${formatNumber(i.value)}${data.unit ? ` ${data.unit}` : ''}`.length), 4);
+  const longestValue = Math.max(...items.map((i) => `${formatNumber(i.value, L.locale)}${data.unit ? ` ${data.unit}` : ''}`.length), 4);
   const chartWidth = Math.max(160, width - labelWidth - 40 - Math.round(longestValue * 9.6));
   const height = top + items.length * (barHeight + gap) + 70;
   const max = Math.max(...items.map((i) => Math.abs(i.value)), 1);
@@ -50,7 +58,7 @@ export function renderInfographicSvg(data, color = '#4338ca', categorySlug = '',
       const y = top + idx * (barHeight + gap);
       const w = Math.max(4, Math.round((Math.abs(item.value) / max) * chartWidth));
       const isMax = Math.abs(item.value) === max;
-      const valueText = `${formatNumber(item.value)}${data.unit ? ` ${data.unit}` : ''}`;
+      const valueText = `${formatNumber(item.value, L.locale)}${data.unit ? ` ${data.unit}` : ''}`;
       const label = item.label.length > 30 ? `${item.label.slice(0, 29)}…` : item.label;
       return `<g>
 <text x="${labelWidth - 14}" y="${y + barHeight / 2 + 6}" text-anchor="end" font-size="16" fill="#e5e7eb">${escapeXml(label)}</text>
@@ -76,7 +84,7 @@ export function renderInfographicSvg(data, color = '#4338ca', categorySlug = '',
 ${titleLines.map((line, i) => `<text x="28" y="${88 + i * 32}" font-size="25" font-weight="800" fill="#ffffff">${escapeXml(line)}</text>`).join('')}
 <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="1">${grid.join('')}</g>
 ${rows}
-${data?.source ? `<text x="28" y="${height - 26}" font-size="13" fill="#cbd5e1" fill-opacity="0.85">Fuente: ${escapeXml(String(data.source).slice(0, 110))}</text>` : ''}
+${data?.source ? `<text x="28" y="${height - 26}" font-size="13" fill="#cbd5e1" fill-opacity="0.85">${L.source}: ${escapeXml(String(data.source).slice(0, 110))}</text>` : ''}
 <text x="${width - 28}" y="${height - 26}" text-anchor="end" font-size="15" font-weight="800" fill="#ffffff">${escapeXml(siteName)}<tspan fill="${p.a}">.</tspan></text>
 </svg>`;
 }

@@ -10,6 +10,8 @@
   if (!form || !input || !list || !status) return;
 
   var index = null;
+  // Textos según el idioma de la página (<html lang>).
+  var ES = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'es';
   // El índice está junto a la raíz del sitio, que puede no ser la del dominio
   // (por ejemplo https://usuario.github.io/Blog-AI/). Se calcula desde la URL de este script.
   var script = document.currentScript;
@@ -64,7 +66,9 @@
 
   function render(q, results) {
     while (list.firstChild) list.removeChild(list.firstChild);
-    status.textContent = q ? results.length + ' resultado' + (results.length === 1 ? '' : 's') + ' para «' + q + '»' : '';
+    status.textContent = !q ? '' : ES
+      ? results.length + ' resultado' + (results.length === 1 ? '' : 's') + ' para «' + q + '»'
+      : results.length + ' result' + (results.length === 1 ? '' : 's') + ' for “' + q + '”';
     results.forEach(function (d) {
       var li = document.createElement('li');
       var a = document.createElement('a');
@@ -84,10 +88,10 @@
 
   function run(q) {
     if (!q) { render('', []); return; }
-    status.textContent = 'Buscando…';
+    status.textContent = ES ? 'Buscando…' : 'Searching…';
     loadIndex()
       .then(function () { render(q, search(q)); })
-      .catch(function () { status.textContent = 'No se pudo cargar el buscador. Inténtalo de nuevo.'; });
+      .catch(function () { status.textContent = ES ? 'No se pudo cargar el buscador. Inténtalo de nuevo.' : 'Search could not be loaded. Please try again.'; });
   }
 
   form.addEventListener('submit', function (ev) {

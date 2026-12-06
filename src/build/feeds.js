@@ -6,6 +6,7 @@ import { escapeXml, truncate } from '../lib/html.js';
 import { toIsoWithOffset } from '../lib/time.js';
 import { slugify } from '../lib/slug.js';
 import { absoluteUrl } from './seo.js';
+import { langOf, categoryPath, tagPath, authorPath, searchPath } from '../lib/i18n.js';
 
 function rfc822(date) {
   return new Date(date).toUTCString();
@@ -36,7 +37,7 @@ ${image ? `<media:content url="${escapeXml(image)}" medium="image" width="1200" 
 <title>${escapeXml(title)}</title>
 <link>${escapeXml(absoluteUrl(site, linkPath))}</link>
 <description>${escapeXml(description)}</description>
-<language>${escapeXml(site.language || 'es')}</language>
+<language>${escapeXml(langOf(site))}</language>
 <lastBuildDate>${lastBuild}</lastBuildDate>
 <atom:link href="${escapeXml(absoluteUrl(site, selfPath))}" rel="self" type="application/rss+xml"/>
 ${items.join('\n')}
@@ -74,9 +75,9 @@ export function buildSitemaps(site, { posts, pages, tags, coverUrl }) {
   };
   const taxonomyEntries = [
     { loc: absoluteUrl(site, '/'), lastmod: posts[0] ? toIsoWithOffset(posts[0].publishedAt, site.timezone) : now },
-    ...Object.keys(site.categories).map((slug) => ({ loc: absoluteUrl(site, `/categoria/${slug}/`), lastmod: latestBy((p) => p.category === slug) })),
-    ...[...tags.keys()].map((tagSlug) => ({ loc: absoluteUrl(site, `/etiqueta/${tagSlug}/`), lastmod: latestBy((p) => p.tags.some((t) => slugify(t) === tagSlug)) })),
-    ...Object.keys(site.authors).map((slug) => ({ loc: absoluteUrl(site, `/autor/${slug}/`), lastmod: latestBy((p) => p.author === slug) })),
+    ...Object.keys(site.categories).map((slug) => ({ loc: absoluteUrl(site, categoryPath(site, slug)), lastmod: latestBy((p) => p.category === slug) })),
+    ...[...tags.keys()].map((tagSlug) => ({ loc: absoluteUrl(site, tagPath(site, tagSlug)), lastmod: latestBy((p) => p.tags.some((t) => slugify(t) === tagSlug)) })),
+    ...Object.keys(site.authors).map((slug) => ({ loc: absoluteUrl(site, authorPath(site, slug)), lastmod: latestBy((p) => p.author === slug) })),
   ];
   const pageEntries = pages.map((pg) => ({ loc: absoluteUrl(site, `/${pg.slug}/`), lastmod: pg.updatedAt ? toIsoWithOffset(pg.updatedAt, site.timezone) : undefined }));
 
@@ -104,7 +105,7 @@ export function buildNewsSitemap(site, posts, now = new Date()) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
 ${recent
   .map(
-    (p) => `<url><loc>${escapeXml(absoluteUrl(site, `/${p.slug}/`))}</loc><news:news><news:publication><news:name>${escapeXml(site.name)}</news:name><news:language>${escapeXml(site.language || 'es')}</news:language></news:publication><news:publication_date>${escapeXml(
+    (p) => `<url><loc>${escapeXml(absoluteUrl(site, `/${p.slug}/`))}</loc><news:news><news:publication><news:name>${escapeXml(site.name)}</news:name><news:language>${escapeXml(langOf(site))}</news:language></news:publication><news:publication_date>${escapeXml(
       toIsoWithOffset(p.publishedAt, site.timezone),
     )}</news:publication_date><news:title>${escapeXml(truncate(p.title, 110))}</news:title></news:news></url>`,
   )
@@ -117,7 +118,7 @@ export function buildRobots(site) {
   return `# robots.txt de ${site.name}
 User-agent: *
 Allow: /
-Disallow: /buscar/?
+Disallow: ${searchPath(site)}?
 Disallow: /panel/
 
 Sitemap: ${absoluteUrl(site, '/sitemap.xml')}

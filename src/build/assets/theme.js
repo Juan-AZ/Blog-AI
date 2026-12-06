@@ -35,15 +35,21 @@
     toast.timer = setTimeout(function () { t.classList.remove('on'); }, 1800);
   }
 
+  // Textos según el idioma de la página (<html lang>).
+  var ES = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'es';
+  var MSG = ES
+    ? { ok: 'Enlace copiado', fail: 'No se ha podido copiar', manual: 'Copia el enlace desde la barra de direcciones' }
+    : { ok: 'Link copied', fail: 'Could not copy the link', manual: 'Copy the link from the address bar' };
+
   function copyLink(btn) {
     var url = btn.getAttribute('data-url') || location.href;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(
-        function () { toast('Enlace copiado'); },
-        function () { toast('No se ha podido copiar'); }
+        function () { toast(MSG.ok); },
+        function () { toast(MSG.fail); }
       );
     } else {
-      toast('Copia el enlace desde la barra de direcciones');
+      toast(MSG.manual);
     }
   }
 

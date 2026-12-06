@@ -1,7 +1,7 @@
 // src/build/templates.js
 // Plantillas HTML del sitio público. Todas usan html`` (escape automático).
 
-import { html, raw, jsonForScript, truncate } from '../lib/html.js';
+import { html, raw, jsonForScript, truncate, escapeHtml } from '../lib/html.js';
 import { formatDateEs, toIsoWithOffset } from '../lib/time.js';
 import { srcsetOf } from '../lib/images.js';
 import { slugify } from '../lib/slug.js';
@@ -9,6 +9,13 @@ import { authorSections } from '../lib/authors.js';
 import { absoluteUrl } from './seo.js';
 import { utmUrl } from '../lib/utm.js';
 import { ENTRY_TYPES } from '../lib/journal.js';
+import { zonedParts } from '../lib/time.js';
+import { t, langOf, categoryPath, tagPath, authorPath, searchPath, pagePath, formatDate } from '../lib/i18n.js';
+
+/** Fecha larga en el idioma del sitio. */
+function fdate(site, input) {
+  return formatDate(site, input, zonedParts);
+}
 
 export { utmUrl };
 
@@ -33,21 +40,22 @@ const ICONS = {
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   dot: '<circle cx="12" cy="12" r="6"/>',
 };
-const SHORT_NAMES = { 'inteligencia-artificial': 'IA', tecnologia: 'Tecno', 'coches-electricos': 'Eléctricos', finanzas: 'Finanzas' };
+const SHORT_NAMES = { 'inteligencia-artificial': 'AI', tecnologia: 'Tech', 'coches-electricos': 'EVs', finanzas: 'Finance' };
 
 function icon(name) {
   return raw(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name] || ICONS.dot}</svg>`);
 }
 
 /** La sección activa: la propia página o la categoría del artículo que se está leyendo. */
-function isCurrent(url, currentPath, section) {
+function isCurrent(site, url, currentPath, section) {
   if (url === '/') return currentPath === '/' || /^\/page\/\d+\/$/.test(currentPath || '');
-  return currentPath === url || (section && url === `/categoria/${section}/`) || (url !== '/buscar/' && currentPath?.startsWith(url));
+  return currentPath === url || (section && url === categoryPath(site, section)) || (url !== searchPath(site) && currentPath?.startsWith(url));
 }
 
 function navItems(ctx) {
   const cats = ctx.site && ctx.site.categories && typeof ctx.site.categories === 'object' ? ctx.site.categories : {};
-  return [{ url: '/', name: 'Para ti', label: 'Para ti', short: 'Para ti', icon: 'home' }, ...Object.entries(cats).filter(([, c]) => c && typeof c === 'object' && c.name).map(([slug, c]) => ({ url: `/categoria/${slug}/`, name: c.name, label: c.nav || c.name, short: c.short || SHORT_NAMES[slug] || c.name, icon: slug }))];
+  const forYou = t(ctx.site, 'forYou');
+  return [{ url: '/', name: forYou, label: forYou, short: forYou, icon: 'home' }, ...Object.entries(cats).filter(([, c]) => c && typeof c === 'object' && c.name).map(([slug, c]) => ({ url: categoryPath(ctx.site, slug), name: c.name, label: c.nav || c.name, short: c.short || SHORT_NAMES[slug] || c.name, icon: slug }))];
 }
 
 /**
@@ -57,19 +65,19 @@ function navItems(ctx) {
  * pantalla solo leen una. `title` conserva el nombre completo de la sección.
  */
 function navLinks(ctx, currentPath, section) {
-  return html`<ul>${navItems(ctx).map((i) => html`<li><a href="${i.url}" title="${i.name}"${raw(isCurrent(i.url, currentPath, section) ? ' aria-current="page"' : '')}><span class="nl">${i.label}</span><span class="ns">${i.short}</span></a></li>`)}</ul>`;
+  return html`<ul>${navItems(ctx).map((i) => html`<li><a href="${i.url}" title="${i.name}"${raw(isCurrent(ctx.site, i.url, currentPath, section) ? ' aria-current="page"' : '')}><span class="nl">${i.label}</span><span class="ns">${i.short}</span></a></li>`)}</ul>`;
 }
 
 function tabBar(ctx, currentPath, section) {
-  const items = [...navItems(ctx), { url: '/buscar/', name: 'Buscar', short: 'Buscar', icon: 'search' }];
-  return html`<nav class="tabs" aria-label="Secciones">${items.map((i) => html`<a href="${i.url}"${raw(isCurrent(i.url, currentPath, section) ? ' aria-current="page"' : '')}>${icon(i.icon)}${i.short}</a>`)}</nav>`;
+  const items = [...navItems(ctx), { url: searchPath(ctx.site), name: t(ctx.site, 'search'), short: t(ctx.site, 'search'), icon: 'search' }];
+  return html`<nav class="tabs" aria-label="${t(ctx.site, 'sections')}">${items.map((i) => html`<a href="${i.url}"${raw(isCurrent(ctx.site, i.url, currentPath, section) ? ' aria-current="page"' : '')}>${icon(i.icon)}${i.short}</a>`)}</nav>`;
 }
 
-function modeSwitch() {
-  return html`<div class="mode" role="group" aria-label="Tema de color">
-<button type="button" data-set-mode="light" aria-pressed="false" aria-label="Tema claro" title="Claro">${icon('sun')}</button>
-<button type="button" data-set-mode="dark" aria-pressed="false" aria-label="Tema oscuro" title="Oscuro">${icon('moon')}</button>
-<button type="button" data-set-mode="system" aria-pressed="true" aria-label="Tema del sistema" title="Sistema">${icon('tecnologia')}</button>
+function modeSwitch(site) {
+  return html`<div class="mode" role="group" aria-label="${t(site, 'colorTheme')}">
+<button type="button" data-set-mode="light" aria-pressed="false" aria-label="${t(site, 'themeLight')}" title="${t(site, 'light')}">${icon('sun')}</button>
+<button type="button" data-set-mode="dark" aria-pressed="false" aria-label="${t(site, 'themeDark')}" title="${t(site, 'dark')}">${icon('moon')}</button>
+<button type="button" data-set-mode="system" aria-pressed="true" aria-label="${t(site, 'themeSystem')}" title="${t(site, 'system')}">${icon('tecnologia')}</button>
 </div>`;
 }
 
@@ -109,9 +117,9 @@ export function pageType(p) {
   if (p?.article) return 'article';
   if (pth === '/panel/') return 'panel';
   if (pth === '/404.html') return '404';
-  if (pth === '/buscar/') return 'search';
-  if (pth === '/' || /^\/pagina\/\d+\/$/.test(pth)) return 'home';
-  if (/^\/(categoria|etiqueta|autor)\//.test(pth)) return 'archive';
+  if (pth === '/buscar/' || pth === '/search/') return 'search';
+  if (pth === '/' || /^\/(pagina|page)\/\d+\/$/.test(pth)) return 'home';
+  if (/^\/(categoria|etiqueta|autor|category|tag|author)\//.test(pth)) return 'archive';
   return 'page';
 }
 
@@ -155,7 +163,7 @@ export function layout(ctx, p) {
   const twitterHandle = site.social?.twitter ? String(site.social.twitter).replace(/^https?:\/\/(x|twitter)\.com\//, '@').replace(/^([^@])/, '@$1') : '';
 
   return `<!doctype html>
-${html`<html lang="${p.lang || site.language || 'es'}">
+${html`<html lang="${p.lang || langOf(site)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -203,12 +211,12 @@ ${adsOn(ctx, p) ? html`<script async src="https://pagead2.googlesyndication.com/
 ${p.jsonLd ? raw(`<script type="application/ld+json">${jsonForScript(p.jsonLd)}</script>`) : ''}
 </head>
 <body data-gt="${pageType(p)}"${ctx.ads?.active ? raw(' data-cmp="google"') : ''}${p.article ? raw(` data-slug="${String(p.path).replace(/[^a-z0-9-]/g, '')}"`) : ''}>
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#contenido">${t(site, 'skip')}</a>
 <header class="site-header"><div class="wrap topbar">
-<a class="brand" href="/" aria-label="${site.name}, ir a la portada"><span class="ic" aria-hidden="true">${site.name.slice(0, 2).toUpperCase()}</span><span>${site.name}</span></a>
-<nav class="nav" aria-label="Principal">${navLinks(ctx, p.path, p.section)}</nav>
-<a class="icon-btn" href="/buscar/" aria-label="Buscar">${icon('search')}</a>
-${modeSwitch()}
+<a class="brand" href="/" aria-label="${t(site, 'goHome', { site: site.name })}"><span class="ic" aria-hidden="true">${site.name.slice(0, 2).toUpperCase()}</span><span>${site.name}</span></a>
+<nav class="nav" aria-label="${t(site, 'mainNav')}">${navLinks(ctx, p.path, p.section)}</nav>
+<a class="icon-btn" href="${searchPath(site)}" aria-label="${t(site, 'search')}">${icon('search')}</a>
+${modeSwitch(site)}
 </div></header>
 <main id="contenido">
 ${raw(p.body)}
@@ -216,11 +224,11 @@ ${raw(p.body)}
 <footer class="site-footer"><div class="wrap">
 <div class="cols">
 <div><h2>${site.name}</h2><p>${site.tagline}</p></div>
-<div><h2>Secciones</h2><ul>${Object.entries(site.categories).map(([slug, c]) => html`<li><a href="/categoria/${slug}/">${c.name}</a></li>`)}</ul></div>
-<div><h2>Información</h2><ul>${ctx.pages.map((pg) => html`<li><a href="/${pg.slug}/">${pg.title}</a></li>`)}<li><a href="/feed.xml">RSS</a></li>${ctx.analytics?.endpoint || ctx.ads?.active ? html`<li><a href="/cookies/" data-cookie-settings>Configurar cookies</a></li>` : ''}</ul></div>
-${ctx.socialLinks.length ? html`<div><h2>Síguenos</h2><ul>${ctx.socialLinks.map((s) => html`<li><a href="${s.url}" rel="me noopener">${s.name}</a></li>`)}</ul></div>` : ''}
+<div><h2>${t(site, 'sections')}</h2><ul>${Object.entries(site.categories).map(([slug, c]) => html`<li><a href="${categoryPath(site, slug)}">${c.name}</a></li>`)}</ul></div>
+<div><h2>${t(site, 'info')}</h2><ul>${ctx.pages.map((pg) => html`<li><a href="/${pg.slug}/">${pg.title}</a></li>`)}<li><a href="/feed.xml">RSS</a></li>${ctx.analytics?.endpoint || ctx.ads?.active ? html`<li><a href="${pagePath(site, 'cookies')}" data-cookie-settings>${t(site, 'cookieSettings')}</a></li>` : ''}</ul></div>
+${ctx.socialLinks.length ? html`<div><h2>${t(site, 'followUs')}</h2><ul>${ctx.socialLinks.map((s) => html`<li><a href="${s.url}" rel="me noopener">${s.name}</a></li>`)}</ul></div>` : ''}
 </div>
-<p class="copy-line">© ${new Date().getFullYear()} ${site.name}. Todos los derechos reservados.</p>
+<p class="copy-line">© ${new Date().getFullYear()} ${site.name}. ${t(site, 'rights')}</p>
 </div></footer>
 ${tabBar(ctx, p.path, p.section)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -246,7 +254,7 @@ export function adsOn(ctx, p) {
 export function adSlot(ctx, name) {
   const id = ctx.ads?.active ? ctx.ads.slots?.[name] : '';
   if (!id) return '';
-  return html`<aside class="ad-slot" aria-label="Publicidad"><span class="ad-label">Publicidad</span><ins class="adsbygoogle ad-ins" data-ad-client="${ctx.ads.client}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`;
+  return html`<aside class="ad-slot" aria-label="${t(ctx.site, 'ad')}"><span class="ad-label">${t(ctx.site, 'ad')}</span><ins class="adsbygoogle ad-ins" data-ad-client="${ctx.ads.client}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`;
 }
 
 /**
@@ -279,19 +287,20 @@ export function insertAfterParagraph(bodyHtml, slotHtml, n = 3, minParagraphs = 
  * nada en el navegador, así que no hace falta mostrarlo.
  */
 export function cookieBanner(ctx = {}) {
-  const adsNote = ctx.ads?.active ? 'La publicidad la gestiona Google con su propio aviso de consentimiento.' : 'No hay publicidad ni seguimiento entre webs.';
+  const site = ctx.site || {};
+  const adsNote = ctx.ads?.active ? t(site, 'cookieAdsGoogle') : t(site, 'cookieNoAds');
   return html`<div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-labelledby="cookie-title" hidden>
-<p id="cookie-title" class="cookie-title">Tu privacidad</p>
-<p>Con tu permiso guardamos en tu navegador un dato anónimo para medir cómo se usa GoTrends (sesiones, visitas que vuelven, lectura) y mejorar la web. ${adsNote} Puedes cambiar de opinión cuando quieras en «Configurar cookies», al pie de la página. <a href="/cookies/">Más información</a></p>
+<p id="cookie-title" class="cookie-title">${t(site, 'cookieTitle')}</p>
+<p>${t(site, 'cookieText', { site: site.name || 'GoTrends', ads: adsNote })} <a href="${pagePath(site, 'cookies')}">${t(site, 'moreInfo')}</a></p>
 <div id="cookie-prefs" class="cookie-prefs" hidden>
-<label class="cookie-opt"><input type="checkbox" checked disabled> <span><strong>Necesarias</strong> (siempre activas): recuerdan tu elección de cookies y el tema claro u oscuro.</span></label>
-<label class="cookie-opt"><input type="checkbox" id="cookie-stats"> <span><strong>Estadísticas</strong>: sesiones, usuarios nuevos y recurrentes, tiempo de lectura y clics, de forma agregada y sin identificarte.</span></label>
-<button type="button" class="cookie-btn" data-consent="save">Guardar mi elección</button>
+<label class="cookie-opt"><input type="checkbox" checked disabled> <span><strong>${t(site, 'cookieNecessary')}</strong> ${t(site, 'cookieNecessaryText')}</span></label>
+<label class="cookie-opt"><input type="checkbox" id="cookie-stats"> <span><strong>${t(site, 'cookieStats')}</strong>${t(site, 'cookieStatsText')}</span></label>
+<button type="button" class="cookie-btn" data-consent="save">${t(site, 'cookieSave')}</button>
 </div>
 <div class="cookie-actions">
-<button type="button" class="cookie-btn" data-consent="reject">Rechazar</button>
-<button type="button" class="cookie-btn" data-consent="settings">Configurar</button>
-<button type="button" class="cookie-btn" data-consent="accept">Aceptar</button>
+<button type="button" class="cookie-btn" data-consent="reject">${t(site, 'reject')}</button>
+<button type="button" class="cookie-btn" data-consent="settings">${t(site, 'configure')}</button>
+<button type="button" class="cookie-btn" data-consent="accept">${t(site, 'accept')}</button>
 </div>
 </div>`;
 }
@@ -299,28 +308,28 @@ export function cookieBanner(ctx = {}) {
 export function categoryPill(site, slug) {
   const c = site.categories[slug];
   if (!c) return '';
-  return html`<a class="pill" href="/categoria/${slug}/">${c.name}</a>`;
+  return html`<a class="pill" href="${categoryPath(site, slug)}">${c.name}</a>`;
 }
 
 export function postCard(ctx, post, { heading = 'h2' } = {}) {
   const info = ctx.coverInfo.get(post.slug);
-  const date = html`<time datetime="${toIsoWithOffset(post.publishedAt, ctx.site.timezone)}">${formatDateEs(post.publishedAt, ctx.site.timezone)}</time>`;
+  const date = html`<time datetime="${toIsoWithOffset(post.publishedAt, ctx.site.timezone)}">${fdate(ctx.site, post.publishedAt)}</time>`;
   const title = titleLink(ctx, post);
   return html`<article class="card">
 ${info ? html`<div class="thumb">${picture(info, '', { sizes: '128px' })}</div>` : ''}
 <div class="body">
 <div>${categoryPill(ctx.site, post.category)}</div>
 ${heading === 'h3' ? html`<h3>${title}</h3>` : html`<h2>${title}</h2>`}
-<div class="meta">${date}${post._minutes ? html`<span>· ${String(post._minutes)} min</span>` : ''}</div>
+<div class="meta">${date}${post._minutes ? html`<span>· ${t(ctx.site, 'min', { n: post._minutes })}</span>` : ''}</div>
 </div>
 </article>`;
 }
 
-export function pager(prev, next) {
+export function pager(prev, next, site = {}) {
   if (!prev && !next) return '';
-  return html`<nav class="pager wrap" aria-label="Paginación">
-${prev ? html`<a href="${prev}" rel="prev">← Más recientes</a>` : raw('<span></span>')}
-${next ? html`<a href="${next}" rel="next">Más antiguos →</a>` : raw('<span></span>')}
+  return html`<nav class="pager wrap" aria-label="${t(site, 'pagination')}">
+${prev ? html`<a href="${prev}" rel="prev">${t(site, 'newer')}</a>` : raw('<span></span>')}
+${next ? html`<a href="${next}" rel="next">${t(site, 'older')}</a>` : raw('<span></span>')}
 </nav>`;
 }
 
@@ -336,7 +345,7 @@ function topTags(posts, limit) {
       map.set(slug, cur);
     }
   }
-  return [...map.values()].filter((t) => t.count >= 2).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'es')).slice(0, limit);
+  return [...map.values()].filter((t) => t.count >= 2).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, limit);
 }
 
 function storyBubble(ctx, url, label, post) {
@@ -351,50 +360,50 @@ export function homeBody(ctx, posts, { page, prev, next }) {
     ? [
         ...Object.entries(ctx.site.categories).map(([slug, c]) => {
           const latest = all.find((p) => p.category === slug);
-          return latest ? storyBubble(ctx, `/categoria/${slug}/`, c.name, latest) : '';
+          return latest ? storyBubble(ctx, categoryPath(ctx.site, slug), c.name, latest) : '';
         }),
-        ...topTags(all, 12).filter((t) => !ctx.site.categories[t.slug]).slice(0, 8).map((t) => storyBubble(ctx, `/etiqueta/${t.slug}/`, t.name, t.post)),
+        ...topTags(all, 12).filter((tg) => !ctx.site.categories[tg.slug]).slice(0, 8).map((tg) => storyBubble(ctx, tagPath(ctx.site, tg.slug), tg.name, tg.post)),
       ]
     : [];
   const featured = page === 1 && first
-    ? html`<section class="feat" aria-label="Destacado">
+    ? html`<section class="feat" aria-label="${t(ctx.site, 'featured')}">
 <a class="thumb" href="/${first.slug}/" tabindex="-1" aria-hidden="true">${picture(ctx.coverInfo.get(first.slug), '', { sizes: '(max-width: 820px) 100vw, 610px', eager: true })}</a>
 <div class="in">
 <div>${categoryPill(ctx.site, first.category)}</div>
 <h2>${titleLink(ctx, first)}</h2>
-${first.excerpt ? html`<p class="quick"><b>En 30 segundos</b>${first.excerpt}</p>` : ''}
-<div class="meta"><time datetime="${toIsoWithOffset(first.publishedAt, ctx.site.timezone)}">${formatDateEs(first.publishedAt, ctx.site.timezone)}</time>${first._minutes ? html`<span>· ${String(first._minutes)} min de lectura</span>` : ''}</div>
+${first.excerpt ? html`<p class="quick"><b>${t(ctx.site, 'in30s')}</b>${first.excerpt}</p>` : ''}
+<div class="meta"><time datetime="${toIsoWithOffset(first.publishedAt, ctx.site.timezone)}">${fdate(ctx.site, first.publishedAt)}</time>${first._minutes ? html`<span>· ${t(ctx.site, 'minRead', { n: first._minutes })}</span>` : ''}</div>
 </div>
 </section>`
     : '';
   const list = page === 1 ? rest : posts;
   return html`<div class="wrap">
-<section class="hi"><h1>${page === 1 ? ctx.site.tagline : `Últimas noticias · Página ${page}`}</h1>${page === 1 ? html`<p>Lo que se mueve hoy en inteligencia artificial, tecnología, coches eléctricos y finanzas.</p>` : ''}</section>
-${stories.length ? html`<nav class="stories" aria-label="Secciones y temas">${stories}</nav>` : ''}
+<section class="hi"><h1>${page === 1 ? ctx.site.tagline : t(ctx.site, 'latestPage', { n: page })}</h1>${page === 1 ? html`<p>${ctx.site.homeIntro || t(ctx.site, 'homeIntro')}</p>` : ''}</section>
+${stories.length ? html`<nav class="stories" aria-label="${t(ctx.site, 'sectionsAndTopics')}">${stories}</nav>` : ''}
 ${featured}
-${posts.length === 0 ? html`<p>Todavía no hay artículos publicados.</p>` : ''}
-${list.length ? html`<div class="sec-h"><h2>${page === 1 ? 'Para ti' : 'Más noticias'}</h2></div><section class="feed" aria-label="Últimos artículos">${list.map((p) => postCard(ctx, p))}</section>` : ''}
+${posts.length === 0 ? html`<p>${t(ctx.site, 'noPosts')}</p>` : ''}
+${list.length ? html`<div class="sec-h"><h2>${page === 1 ? t(ctx.site, 'forYou') : t(ctx.site, 'moreNews')}</h2></div><section class="feed" aria-label="${t(ctx.site, 'latestArticles')}">${list.map((p) => postCard(ctx, p))}</section>` : ''}
 ${posts.length >= 6 ? adSlot(ctx, 'home') : ''}
 </div>
-${pager(prev, next)}`;
+${pager(prev, next, ctx.site)}`;
 }
 
 export function archiveBody(ctx, { title, description, posts, prev, next, crumbs, total, chipsFrom, path: current, author = null }) {
   const chips = chipsFrom ? topTags(chipsFrom, 12) : [];
   return html`<div class="wrap">
-${crumbs ? breadcrumbs(crumbs) : ''}
-<section class="chead">${typeof total === 'number' ? html`<span class="pill">${String(total)} ${total === 1 ? 'noticia' : 'noticias'}</span>` : ''}<h1 class="page-title">${title}</h1>${description ? html`<p>${description}</p>` : ''}</section>
+${crumbs ? breadcrumbs(crumbs, ctx.site) : ''}
+<section class="chead">${typeof total === 'number' ? html`<span class="pill">${String(total)} ${total === 1 ? t(ctx.site, 'story') : t(ctx.site, 'stories')}</span>` : ''}<h1 class="page-title">${title}</h1>${description ? html`<p>${description}</p>` : ''}</section>
 ${author ? authorIntro(ctx, author) : ''}
-${chips.length ? html`<nav class="chips" aria-label="Temas de esta sección">${chips.map((t) => html`<a href="/etiqueta/${t.slug}/"${raw(current === `/etiqueta/${t.slug}/` ? ' aria-current="page"' : '')}>${t.name}</a>`)}</nav>` : ''}
-${posts.length === 0 ? html`<p>No hay artículos todavía.</p>` : ''}
+${chips.length ? html`<nav class="chips" aria-label="${t(ctx.site, 'sectionTopics')}">${chips.map((tg) => html`<a href="${tagPath(ctx.site, tg.slug)}"${raw(current === tagPath(ctx.site, tg.slug) ? ' aria-current="page"' : '')}>${tg.name}</a>`)}</nav>` : ''}
+${posts.length === 0 ? html`<p>${t(ctx.site, 'noPostsYet')}</p>` : ''}
 <section class="feed">${posts.map((p) => postCard(ctx, p))}</section>
 </div>
-${pager(prev, next)}`;
+${pager(prev, next, ctx.site)}`;
 }
 
 /** Iniciales para el avatar: «Lucía Ferrer» → LF; «Redacción GoTrends» → GO. */
 export function authorInitials(name) {
-  const words = String(name || '').replace(/^Redacción\s+/i, '').trim().split(/\s+/).filter(Boolean);
+  const words = String(name || '').replace(/^(Redacción|The)\s+/i, '').replace(/\s+(Newsroom|Desk)$/i, '').trim().split(/\s+/).filter(Boolean);
   if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
   return (words[0] || '?').slice(0, 2).toUpperCase();
 }
@@ -405,14 +414,14 @@ function authorIntro(ctx, author) {
   const sections = authorSections(site, author);
   return html`<section class="box author-box">
 ${author.about ? html`<p>${author.about}</p>` : ''}
-${sections.length ? html`<p><strong>Secciones:</strong> ${author.categories.filter((c) => site.categories[c]).map((c, i) => html`${i ? ', ' : ''}<a href="/categoria/${c}/">${site.categories[c].name}</a>`)}.</p>` : ''}
-${author.type === 'pen-name' ? html`<p class="disclosure" role="note">${author.name} es un seudónimo editorial: una firma de la redacción de ${site.name}, no un periodista concreto. Por eso no lleva foto ni biografía personal. Lo explicamos en la <a href="/politica-editorial/#quien-firma-los-articulos">política editorial</a>.</p>` : ''}
-<p>Cómo trabajamos, qué papel tiene la inteligencia artificial y cómo corregimos los errores: <a href="/politica-editorial/">política editorial</a>. Para correcciones o sugerencias: <a href="/contacto/">contacto</a>${site.contactEmail ? html` o <a href="mailto:${site.contactEmail}">${site.contactEmail}</a>` : ''}.</p>
+${sections.length ? html`<p><strong>${t(site, 'authorSections')}</strong> ${author.categories.filter((c) => site.categories[c]).map((c, i) => html`${i ? ', ' : ''}<a href="${categoryPath(site, c)}">${site.categories[c].name}</a>`)}.</p>` : ''}
+${author.type === 'pen-name' ? html`<p class="disclosure" role="note">${raw(t(site, 'penNameNote', { name: escapeHtml(author.name), site: escapeHtml(site.name), editorial: pagePath(site, 'editorial') }))}</p>` : ''}
+<p>${raw(t(site, 'howWeWork', { editorial: pagePath(site, 'editorial'), contact: pagePath(site, 'contact') }))}${site.contactEmail ? html` ${t(site, 'or')} <a href="mailto:${site.contactEmail}">${site.contactEmail}</a>` : ''}.</p>
 </section>`;
 }
 
-export function breadcrumbs(items) {
-  return html`<nav class="crumbs" aria-label="Migas de pan"><ol>${items.map((it, i) => (i === items.length - 1 ? html`<li aria-current="page">${it.name}</li>` : html`<li><a href="${it.url}">${it.name}</a></li>`))}</ol></nav>`;
+export function breadcrumbs(items, site = {}) {
+  return html`<nav class="crumbs" aria-label="${t(site, 'breadcrumbs')}"><ol>${items.map((it, i) => (i === items.length - 1 ? html`<li aria-current="page">${it.name}</li>` : html`<li><a href="${it.url}">${it.name}</a></li>`))}</ol></nav>`;
 }
 
 function shareLinks(site, url, title, slug = '') {
@@ -425,7 +434,7 @@ function shareLinks(site, url, title, slug = '') {
     { net: 'whatsapp', name: 'WhatsApp', href: `https://wa.me/?text=${t}%20${u('whatsapp')}` },
     { net: 'telegram', name: 'Telegram', href: `https://t.me/share/url?url=${u('telegram')}&text=${t}` },
   ];
-  return html`<div class="share" aria-label="Compartir"><strong>Compartir:</strong>${links.map((l) => html`<a href="${l.href}" data-net="${l.net}" rel="noopener noreferrer nofollow" target="_blank">${l.name}</a>`)}</div>`;
+  return html`<div class="share" aria-label="${t(site, 'share')}"><strong>${t(site, 'shareColon')}</strong>${links.map((l) => html`<a href="${l.href}" data-net="${l.net}" rel="noopener noreferrer nofollow" target="_blank">${l.name}</a>`)}</div>`;
 }
 
 export function articleBody(ctx, post, { contentHtml, toc, minutes, infographic, related, url }) {
@@ -438,8 +447,8 @@ export function articleBody(ctx, post, { contentHtml, toc, minutes, infographic,
   const infographicHtml = infographic
     ? html`<figure class="infografia">
 <img src="${infographic.src}" alt="${infographic.title}" width="${infographic.width}" height="${infographic.height}" loading="lazy" decoding="async">
-<details><summary>Ver datos de la infografía</summary>
-<table><caption>${infographic.title}</caption><thead><tr><th scope="col">Concepto</th><th scope="col">Valor${infographic.unit ? ` (${infographic.unit})` : ''}</th></tr></thead>
+<details><summary>${t(site, 'infographicData')}</summary>
+<table><caption>${infographic.title}</caption><thead><tr><th scope="col">${t(site, 'concept')}</th><th scope="col">${t(site, 'value')}${infographic.unit ? ` (${infographic.unit})` : ''}</th></tr></thead>
 <tbody>${infographic.items.map((it) => html`<tr><td>${it.label}</td><td>${String(it.value)}</td></tr>`)}</tbody></table>
 </details></figure>`
     : '';
@@ -456,7 +465,7 @@ export function articleBody(ctx, post, { contentHtml, toc, minutes, infographic,
   const slot = (name) => (post.seo?.noindex ? '' : adSlot(ctx, name));
   const initials = authorInitials(author?.name || site.name);
   return html`<div class="article wrap">
-${breadcrumbs([{ name: 'Portada', url: '/' }, { name: cat?.name || 'Artículos', url: `/categoria/${post.category}/` }, { name: truncate(post.title, 60), url: `/${post.slug}/` }])}
+${breadcrumbs([{ name: t(site, 'home'), url: '/' }, { name: cat?.name || t(site, 'articles'), url: categoryPath(site, post.category) }, { name: truncate(post.title, 60), url: `/${post.slug}/` }], site)}
 <article class="art">
 ${coverInfo ? html`<figure class="cover">${picture(coverInfo, post.cover?.alt || post.title, { sizes: '(max-width: 800px) 100vw, 760px', eager: true })}${post.cover?.caption || post.cover?.credit ? html`<figcaption>${post.cover.caption}${post.cover.caption && post.cover.credit ? ' · ' : ''}${post.cover.credit}</figcaption>` : ''}</figure>` : ''}
 <div class="in">
@@ -464,53 +473,53 @@ ${coverInfo ? html`<figure class="cover">${picture(coverInfo, post.cover?.alt ||
 <div>${categoryPill(site, post.category)}</div>
 <h1>${post.title}</h1>
 ${post.excerpt ? html`<p class="lead">${post.excerpt}</p>` : ''}
-<div class="who"><span class="av" aria-hidden="true">${initials}</span><div><strong><a href="/autor/${authorSlug}/" rel="author">${author.name}</a></strong>${author.type === 'pen-name' ? html` <span class="role">· Firma editorial de ${site.categories[post.category]?.short || site.categories[post.category]?.name || site.name}</span>` : ''}
-<div class="meta"><time datetime="${toIsoWithOffset(post.publishedAt, site.timezone)}">${formatDateEs(post.publishedAt, site.timezone)}</time>${modified ? html`<span>· Actualizado el <time datetime="${toIsoWithOffset(post.updatedAt, site.timezone)}">${formatDateEs(post.updatedAt, site.timezone)}</time></span>` : ''}<span>· ${String(minutes)} min de lectura</span></div></div>
-<button type="button" class="copy" data-copy data-url="${url}">Copiar enlace</button></div>
+<div class="who"><span class="av" aria-hidden="true">${initials}</span><div><strong><a href="${authorPath(site, authorSlug)}" rel="author">${author.name}</a></strong>${author.type === 'pen-name' ? html` <span class="role">· ${t(site, 'penRole', { section: site.categories[post.category]?.short || site.categories[post.category]?.name || site.name })}</span>` : ''}
+<div class="meta"><time datetime="${toIsoWithOffset(post.publishedAt, site.timezone)}">${fdate(site, post.publishedAt)}</time>${modified ? html`<span>· ${t(site, 'updatedOn')} <time datetime="${toIsoWithOffset(post.updatedAt, site.timezone)}">${fdate(site, post.updatedAt)}</time></span>` : ''}<span>· ${t(site, 'minRead', { n: minutes })}</span></div></div>
+<button type="button" class="copy" data-copy data-url="${url}">${t(site, 'copyLink')}</button></div>
 </header>
-${toc.length >= 2 ? html`<nav class="keys" aria-label="Contenido del artículo"><b>Lo que vas a leer</b><ol>${toc.map((h) => html`<li class="l${String(h.level)}"><a href="#${h.id}">${h.text}</a></li>`)}</ol></nav>` : ''}
+${toc.length >= 2 ? html`<nav class="keys" aria-label="${t(site, 'articleContents')}"><b>${t(site, 'whatYouWillRead')}</b><ol>${toc.map((h) => html`<li class="l${String(h.level)}"><a href="#${h.id}">${h.text}</a></li>`)}</ol></nav>` : ''}
 <div class="content">${raw(insertAfterParagraph(bodyHtml, slot('inArticle')))}</div>
-${post.faq?.length ? html`<section class="box faq"><h2>Preguntas frecuentes</h2>${post.faq.map((f) => html`<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</section>` : ''}
-${post.sources?.length ? html`<section class="box"><h2>Fuentes consultadas</h2><ul>${post.sources.map((s) => html`<li><a href="${s.url}" rel="noopener noreferrer nofollow" target="_blank">${s.title || s.url}</a>${s.name ? html` · ${s.name}` : ''}</li>`)}</ul></section>` : ''}
-${post.tags.length ? html`<div class="tags">${post.tags.map((t) => html`<a class="pill" href="/etiqueta/${slugify(t)}/" rel="tag">#${t}</a>`)}</div>` : ''}
+${post.faq?.length ? html`<section class="box faq"><h2>${t(site, 'faq')}</h2>${post.faq.map((f) => html`<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</section>` : ''}
+${post.sources?.length ? html`<section class="box"><h2>${t(site, 'sources')}</h2><ul>${post.sources.map((s) => html`<li><a href="${s.url}" rel="noopener noreferrer nofollow" target="_blank">${s.title || s.url}</a>${s.name ? html` · ${s.name}` : ''}</li>`)}</ul></section>` : ''}
+${post.tags.length ? html`<div class="tags">${post.tags.map((tg) => html`<a class="pill" href="${tagPath(site, slugify(tg))}" rel="tag">#${tg}</a>`)}</div>` : ''}
 ${shareLinks(site, url, post.title, post.slug)}
-${cat?.disclaimer ? html`<p class="disclosure disclaimer" role="note"><strong>Aviso:</strong> ${cat.disclaimer}</p>` : ''}
-${post.origin === 'auto' ? html`<p class="disclosure">Este artículo${author.type === 'pen-name' ? html`, firmado con el seudónimo editorial ${author.name},` : ''} ha sido elaborado por la redacción de ${site.name} con ayuda de herramientas de inteligencia artificial, a partir de las fuentes citadas, y sus datos se han contrastado con ellas antes de publicarlo. Así trabajamos: <a href="/politica-editorial/">política editorial</a>. ¿Ves un error? <a href="/contacto/">Avísanos</a>.</p>` : ''}
+${cat?.disclaimer ? html`<p class="disclosure disclaimer" role="note"><strong>${t(site, 'notice')}</strong> ${cat.disclaimer}</p>` : ''}
+${post.origin === 'auto' ? html`<p class="disclosure">${raw(t(site, 'aiNote', { pen: author.type === 'pen-name' ? t(site, 'aiNotePen', { name: escapeHtml(author.name) }) : '', site: escapeHtml(site.name), editorial: pagePath(site, 'editorial'), contact: pagePath(site, 'contact') }))}</p>` : ''}
 </div>
 </article>
 ${slot('articleEnd')}
 </div>
-${related.length ? html`<section class="related wrap" aria-label="Artículos relacionados"><div class="sec-h"><h2>Te puede interesar</h2><a href="/categoria/${post.category}/">Ver más</a></div><div class="feed">${related.map((p) => postCard(ctx, p, { heading: 'h3' }))}</div></section>` : ''}`;
+${related.length ? html`<section class="related wrap" aria-label="${t(site, 'related')}"><div class="sec-h"><h2>${t(site, 'youMayLike')}</h2><a href="${categoryPath(site, post.category)}">${t(site, 'seeMore')}</a></div><div class="feed">${related.map((p) => postCard(ctx, p, { heading: 'h3' }))}</div></section>` : ''}`;
 }
 
 export function staticPageBody(ctx, page, contentHtml) {
-  return html`<div class="wrap">${breadcrumbs([{ name: 'Portada', url: '/' }, { name: page.title, url: `/${page.slug}/` }])}
+  return html`<div class="wrap">${breadcrumbs([{ name: t(ctx.site, 'home'), url: '/' }, { name: page.title, url: `/${page.slug}/` }], ctx.site)}
 <article class="prose">
 <h1 class="page-title">${page.title}</h1>
 <div class="content">${raw(contentHtml)}</div>
 </article></div>`;
 }
 
-export function searchBody() {
+export function searchBody(site = {}) {
   return html`<div class="wrap"><div class="prose">
-<h1 class="page-title">Buscar</h1>
-<form id="search-form" class="search-form" role="search" action="/buscar/" method="get">
-<label for="q" class="skip">Términos de búsqueda</label>
-<input id="q" name="q" type="search" placeholder="Busca noticias: IA, Tesla, chips…" autocomplete="off" maxlength="100" required>
-<button type="submit">Buscar</button>
+<h1 class="page-title">${t(site, 'search')}</h1>
+<form id="search-form" class="search-form" role="search" action="${searchPath(site)}" method="get">
+<label for="q" class="skip">${t(site, 'searchTerms')}</label>
+<input id="q" name="q" type="search" placeholder="${t(site, 'searchPlaceholder')}" autocomplete="off" maxlength="100" required>
+<button type="submit">${t(site, 'search')}</button>
 </form>
 <p id="search-status" role="status" aria-live="polite"></p>
 <ul id="results" class="results"></ul>
-<noscript><p>El buscador necesita JavaScript. También puedes navegar por <a href="/">la portada</a> o por secciones.</p></noscript>
+<noscript><p>${raw(t(site, 'searchNoJs'))}</p></noscript>
 </div></div>`;
 }
 
 export function notFoundBody(ctx, latest) {
   return html`<div class="wrap"><div class="prose">
-<h1 class="page-title">Página no encontrada</h1>
-<p>Lo sentimos, la página que buscas no existe o se ha movido.</p>
-<p><a class="btn" href="/">Volver a la portada</a> <a href="/buscar/">Ir al buscador</a></p>
-${latest.length ? html`<h2>Últimas noticias</h2><ul>${latest.map((p) => html`<li><a href="/${p.slug}/">${p.title}</a></li>`)}</ul>` : ''}
+<h1 class="page-title">${t(ctx.site, 'notFound')}</h1>
+<p>${t(ctx.site, 'notFoundText')}</p>
+<p><a class="btn" href="/">${t(ctx.site, 'backHome')}</a> <a href="${searchPath(ctx.site)}">${t(ctx.site, 'goSearch')}</a></p>
+${latest.length ? html`<h2>${t(ctx.site, 'latestNews')}</h2><ul>${latest.map((p) => html`<li><a href="/${p.slug}/">${p.title}</a></li>`)}</ul>` : ''}
 </div></div>`;
 }
 
