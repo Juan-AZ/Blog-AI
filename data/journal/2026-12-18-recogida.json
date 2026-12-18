@@ -1,0 +1,31 @@
+[
+  {
+    "at": "2026-12-18T11:56:08.830Z",
+    "type": "recogida",
+    "title": "516 noticias nuevas, 46 temas candidatos",
+    "reason": "Se preparan como máximo 2 temas en esta tanda (límite diario de 3 artículos). Se eligen los que más medios cuentan y más recientes son, sin repetir temas ya publicados.",
+    "details": [
+      "Siguientes en la lista (no elegidos esta vez): «Bitcoin holds above $45K as tech stocks rally, ECB raises rates» (2 fuentes); «Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters» (1 fuentes); «Claude's new Quick Write feature lets you dictate into almost any desktop app»"
+    ]
+  },
+  {
+    "at": "2026-12-18T11:56:08.830Z",
+    "type": "tema-elegido",
+    "title": "Thinking Machines launches its real-time AI model in limited preview",
+    "reason": "Lo cuentan 3 fuentes distintas; la noticia más reciente es de hace 6 h; es el tema nº 1 de 46 candidatos por relevancia (puntuación 35.8).",
+    "details": [
+      "Sección: Artificial intelligence",
+      "Fuentes: TechCrunch AI, Dealroom, TechCrunch"
+    ]
+  },
+  {
+    "at": "2026-12-18T11:56:08.830Z",
+    "type": "tema-elegido",
+    "title": "BYD takes Nürburgring production EV record back from Porsche in 6:50",
+    "reason": "Lo cuentan 2 fuentes distintas; la noticia más reciente es de hace 5 h; es el tema nº 2 de 46 candidatos por relevancia (puntuación 26.7).",
+    "details": [
+      "Sección: Electric cars",
+      "Fuentes: Electrek, Motor1.com"
+    ]
+  }
+]

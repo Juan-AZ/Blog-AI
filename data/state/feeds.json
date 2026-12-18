@@ -21,52 +21,52 @@
     "lastError": null
   },
   "techcrunch-ai": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
-    "etag": "W/\"d1acf0297caf0cf0d64818ff448fb5ed\"",
-    "lastModified": "Sat, 05 Dec 2026 15:18:50 GMT",
+    "etag": "W/\"43dcebeb2fb8cced2759cf9428269394\"",
+    "lastModified": "Fri, 18 Dec 2026 11:56:04 GMT",
     "lastError": null
   },
   "mit-tr-ai": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
-    "lastStatus": 304,
-    "etag": "W/\"64448dc49dc3ebc9f19d1a9d85691c19\"",
-    "lastModified": "Fri, 04 Dec 2026 20:48:31 GMT",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "W/\"3cf7545e0da846c7d7b1663f860a1c06\"",
+    "lastModified": "Fri, 18 Dec 2026 10:56:36 GMT",
     "lastError": null
   },
   "the-verge-ai": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
-    "etag": "W/\"c273ec9ab7a147236433f6f548b74684\"",
+    "etag": "W/\"d32d317e10b25e3196d949422aacf8d0\"",
     "lastModified": "",
     "lastError": null
   },
   "electrek": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
-    "etag": "W/\"ce733d9c1fdcddc2f494cd1abd54f4b6\"",
-    "lastModified": "Sat, 05 Dec 2026 15:14:39 GMT",
+    "etag": "W/\"86fec2f8ac4b8dac448c1c6f738ef5b4\"",
+    "lastModified": "Thu, 17 Dec 2026 23:48:02 GMT",
     "lastError": null
   },
   "insideevs": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "cleantechnica": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
-    "etag": "\"c0c8d8ff746fd6fbc0081625f6441e7d\"",
-    "lastModified": "Sat, 05 Dec 2026 14:49:40 GMT",
+    "etag": "\"ed7c5dc2ce88195315b5f95b298a279e\"",
+    "lastModified": "Fri, 18 Dec 2026 04:08:29 GMT",
     "lastError": null
   },
   "arstechnica-ai": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
-    "etag": "\"d6df4de2ad5d95b173ac843787379c73\"",
-    "lastModified": "Sat, 05 Dec 2026 12:00:40 GMT",
+    "etag": "\"75f17e020f6f48a59c3bd46a68fffac4\"",
+    "lastModified": "Thu, 17 Dec 2026 21:45:45 GMT",
     "lastError": null
   },
   "forococheselectricos": {
@@ -77,7 +77,7 @@
     "lastError": null
   },
   "openai-news": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
@@ -98,30 +98,30 @@
     "lastError": null
   },
   "deepmind-blog": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
-    "etag": "\"JUDKTA\"",
+    "etag": "\"7A8M1w\"",
     "lastModified": "",
     "lastError": null
   },
   "google-ai-blog": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "nvidia-blog": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
-    "lastStatus": 304,
-    "etag": "\"2d9f3ed841bd1defdef46cf69889d31d-gzip\"",
-    "lastModified": "Sat, 05 Dec 2026 01:05:33 GMT",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "\"e3eec9554d43ee1c86de6ecf2eb9b926-gzip\"",
+    "lastModified": "Thu, 17 Dec 2026 22:11:16 GMT",
     "lastError": null
   },
   "huggingface-blog": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
-    "lastStatus": 304,
-    "etag": "W/\"430e4-vG2SBhQE5uJ3a8bpagxU+kSTGQo\"",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "W/\"44441-+0lsDv3bi9moO1No6qi0dXff6R0\"",
     "lastModified": "",
     "lastError": null
   },
@@ -140,35 +140,35 @@
     "lastError": null
   },
   "jon-hernandez": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "gn-ev-en": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "gn-anthropic": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "gn-ia-en": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "dotcsv": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
@@ -182,7 +182,7 @@
     "lastError": null
   },
   "ai-explained": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
@@ -210,49 +210,49 @@
     "lastError": null
   },
   "matthew-berman": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "ai-daily-brief": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "wes-roth": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "fireship": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "matt-wolfe": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "theaigrid": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "two-minute-papers": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
@@ -280,7 +280,7 @@
     "lastError": null
   },
   "everything-electric": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
@@ -308,31 +308,31 @@
     "lastError": null
   },
   "electrek-yt": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
     "lastError": null
   },
   "marketwatch": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
-    "etag": "W/\"1f68-jNNAhbfzzqhQBUwk5Zl0ufFcsqA\"",
+    "etag": "W/\"20ac-2nqcQcec5m9Ufs/hli6+JhfFRyw\"",
     "lastModified": "",
     "lastError": null
   },
   "techcrunch-fintech": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
-    "etag": "W/\"d1acf0297caf0cf0d64818ff448fb5ed\"",
-    "lastModified": "Sat, 05 Dec 2026 15:18:50 GMT",
+    "etag": "W/\"0a25d234dd20cc8c254476413768e63f\"",
+    "lastModified": "Fri, 18 Dec 2026 07:35:58 GMT",
     "lastError": null
   },
   "coindesk": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
-    "etag": "",
-    "lastModified": "",
+    "etag": "W/\"4aQl6_weVt9X1up4rZtfILzMwjH\"",
+    "lastModified": "Fri, 18 Dec 2026 10:37:46 GMT",
     "lastError": null
   },
   "cincodias": {
@@ -350,7 +350,7 @@
     "lastError": null
   },
   "gn-fin-en": {
-    "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
@@ -358,6 +358,87 @@
   },
   "gn-cripto-es": {
     "lastFetchedAt": "2026-12-05T15:44:11.426Z",
+    "lastStatus": 200,
+    "etag": "",
+    "lastModified": "",
+    "lastError": null
+  },
+  "the-verge": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "W/\"de5c535bba7eb64f8b39044d6410e1e7\"",
+    "lastModified": "",
+    "lastError": null
+  },
+  "arstechnica": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "\"75f17e020f6f48a59c3bd46a68fffac4\"",
+    "lastModified": "Thu, 17 Dec 2026 21:45:45 GMT",
+    "lastError": null
+  },
+  "venturebeat-ai": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastError": "HTTP 429"
+  },
+  "techcrunch-transportation": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "W/\"0361341692b11c04a64524b93c6d1416\"",
+    "lastModified": "Fri, 18 Dec 2026 11:53:53 GMT",
+    "lastError": null
+  },
+  "ieee-spectrum": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "\"f49946fcc7928e8d4825b5e780c9e2f5\"",
+    "lastModified": "Wed, 16 Dec 2026 21:39:20 GMT",
+    "lastError": null
+  },
+  "cnbc-tech": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "",
+    "lastModified": "",
+    "lastError": null
+  },
+  "cointelegraph": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "",
+    "lastModified": "Fri, 18 Dec 2026 11:56:05 GMT",
+    "lastError": null
+  },
+  "gn-tech-en": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "",
+    "lastModified": "",
+    "lastError": null
+  },
+  "the-decoder": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "\"63096d7d5ac3cc5973eeaa0de67bb8c6\"",
+    "lastModified": "Fri, 18 Dec 2026 11:49:29 GMT",
+    "lastError": null
+  },
+  "gn-ev-uk": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "",
+    "lastModified": "",
+    "lastError": null
+  },
+  "jon-hernandez-en": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
+    "lastStatus": 200,
+    "etag": "",
+    "lastModified": "",
+    "lastError": null
+  },
+  "gn-crypto-en": {
+    "lastFetchedAt": "2026-12-18T11:56:06.942Z",
     "lastStatus": 200,
     "etag": "",
     "lastModified": "",
