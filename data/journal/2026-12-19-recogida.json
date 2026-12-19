@@ -1,0 +1,21 @@
+[
+  {
+    "at": "2026-12-19T11:26:34.153Z",
+    "type": "recogida",
+    "title": "773 noticias nuevas, 42 temas candidatos",
+    "reason": "Se preparan como máximo 1 temas en esta tanda (límite diario de 3 artículos). Se eligen los que más medios cuentan y más recientes son, sin repetir temas ya publicados.",
+    "details": [
+      "Siguientes en la lista (no elegidos esta vez): «Bitcoin holds above $45K as tech stocks rally, ECB raises rates» (2 fuentes); «Google launches Gemini Helium AI model that can cut coding costs» (4 fuentes); «Market beyond your means» (1 fuentes)"
+    ]
+  },
+  {
+    "at": "2026-12-19T11:26:34.153Z",
+    "type": "tema-elegido",
+    "title": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
+    "reason": "Lo cuentan 2 fuentes distintas; la noticia más reciente es de hace 18 h; es el tema nº 1 de 42 candidatos por relevancia (puntuación 20.1).",
+    "details": [
+      "Sección: Technology",
+      "Fuentes: CNBC Technology, The Guardian"
+    ]
+  }
+]
