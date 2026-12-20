@@ -1,0 +1,31 @@
+[
+  {
+    "at": "2026-12-20T11:35:22.280Z",
+    "type": "recogida",
+    "title": "879 noticias nuevas, 35 temas candidatos",
+    "reason": "Se preparan como máximo 2 temas en esta tanda (límite diario de 3 artículos). Se eligen los que más medios cuentan y más recientes son, sin repetir temas ya publicados.",
+    "details": [
+      "Siguientes en la lista (no elegidos esta vez): «Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?» (2 fuentes); «Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning» (2 fuentes); «Try the new Google Finance app on iOS for real-time mar"
+    ]
+  },
+  {
+    "at": "2026-12-20T11:35:22.280Z",
+    "type": "tema-elegido",
+    "title": "Google launches Gemini Helium AI model that can cut coding costs",
+    "reason": "Lo cuentan 4 fuentes distintas; la noticia más reciente es de hace 40 h; es el tema nº 1 de 35 candidatos por relevancia (puntuación 28.9).",
+    "details": [
+      "Sección: Artificial intelligence",
+      "Fuentes: CNBC Technology, The Decoder, Seeking Alpha, CNBC"
+    ]
+  },
+  {
+    "at": "2026-12-20T11:35:22.280Z",
+    "type": "tema-elegido",
+    "title": "Market beyond your means",
+    "reason": "Lo cuentan 1 fuente distinta; la noticia más reciente es de hace 60 h; es el tema nº 2 de 35 candidatos por relevancia (puntuación -0.8).",
+    "details": [
+      "Sección: Finance and investing",
+      "Fuentes: OpenAI News"
+    ]
+  }
+]
